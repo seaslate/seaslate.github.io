@@ -12,4 +12,4 @@ window.SEASLATE_FIREBASE = {
 
 // SeaSlate's email sender (the Google Apps Script web app, run by seaslate.app@gmail.com).
 // Paste its Web app URL between the quotes. Leave it empty to use Firebase's plain emails.
-window.SEASLATE_MAILER = "";
+window.SEASLATE_MAILER = "https://script.google.com/macros/s/AKfycbzOSi2YQoL4CvbH3vQBtwr8tIvorW27SMiaIpGAvZFqNXV0FzxDUNuf3k0g1eUMr9s70A/exec";

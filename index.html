@@ -506,7 +506,7 @@ function friendly(e,fallback){const c=e&&e.code||'';
     'auth/network-request-failed':"Can't reach SeaSlate's server. Check your connection.",
     'auth/admin-restricted-operation':'Guest mode is switched off in Firebase. Turn on Anonymous sign-in (README step 2).',
     'auth/operation-not-allowed':'This sign-in method is switched off in Firebase (README step 2).',
-    'app/too-soon':'Wait a minute before sending another email.','permission-denied':"SeaSlate's database rules blocked that. Check README step 3."};
+    'app/too-soon':"You've just been sent an email. Check your inbox and spam, or wait a little before asking for another.",'permission-denied':"SeaSlate's database rules blocked that. Check README step 3."};
   return M[c]||fallback||'Something went wrong. Try again.'}
 function busy(el,on){const f=el&&el.closest('form,.welcome');if(f)f.classList.toggle('busy',on)}
 async function startGuest(btn){busy(btn,true);try{await F.signInAnonymously(F.auth)}catch(e){$('#aErr0').textContent=friendly(e)}finally{busy(btn,false)}}
