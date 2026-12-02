@@ -49,9 +49,10 @@ button{cursor:pointer;border:0;background:none}
 .net{background:var(--teal);color:var(--on);border-radius:24px;padding:18px 18px 20px;position:relative;overflow:hidden;isolation:isolate}
 .waves{position:absolute;left:0;right:0;bottom:0;width:100%;height:120px;z-index:-1;pointer-events:none;overflow:visible}
 .nethead{display:flex;align-items:center;justify-content:space-between}
-.nethead button{width:44px;height:44px;border-radius:50%;color:var(--on);font-size:22px;line-height:1}
-.nethead button:disabled{opacity:.3;cursor:default}
-.nethead .mid{text-align:center;font-size:14px;opacity:.85}
+.nethead>button{width:44px;flex:none;height:44px;border-radius:50%;color:var(--on);font-size:22px;line-height:1}
+.nethead>button:disabled{opacity:.3;cursor:default}
+.nethead .mid{text-align:center;font-size:14px;flex:1;min-width:0}
+.nethead #wkName{opacity:.85}
 .netbig{font-size:clamp(40px,12vw,52px);font-weight:700;line-height:1.05;text-align:center;margin:10px 0 2px;letter-spacing:-.02em}
 .netlbl{text-align:center;font-size:14px;opacity:.8}
 .inout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
@@ -212,10 +213,18 @@ select.dd-native{position:absolute!important;width:1px!important;height:1px!impo
 /* app controls aren't text you select */
 button,nav,.word,.tile,.seg,.nethead,.netlbl,.inout span,.badge,.avatar,.avbtn,.legend,h1,h2,.gmeta,.dayh,.wdays,.chip,.dd-btn,.dd-opt,label,.ghead,.tide{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body{-webkit-tap-highlight-color:transparent}
-.wdays{display:flex;justify-content:center;gap:6px;margin-top:8px}
-.wd{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;position:relative;color:var(--on);opacity:.72}
-.wd.now{background:color-mix(in srgb,#000 30%,var(--teal));opacity:1;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--on) 45%,transparent)}
-.wd.has::after{content:"";position:absolute;bottom:-5px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--on);opacity:.8}
+.wdays{display:flex;justify-content:center;gap:4px;margin-top:10px}
+.wd{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--on);background:transparent;opacity:.7;transition:background .15s,color .15s}
+.wd.has{background:color-mix(in srgb,var(--on) 15%,transparent);opacity:1}
+.wd.now{background:color-mix(in srgb,#000 32%,var(--teal));opacity:1}
+.wd[aria-pressed=true]{background:var(--on);color:var(--teal);opacity:1}
+.wd:disabled{opacity:.3;cursor:default;background:transparent}
+.nethead>button:disabled{visibility:hidden}
+.dayhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dayhead h2{margin:0}
+.daysum{display:flex;gap:16px;font-size:14px;color:var(--mute);margin:6px 0 4px}.daysum b{color:var(--ink);font-weight:600}
+.xbtn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--mute);font-size:20px;line-height:1}
+.xbtn:hover{background:var(--bg)}
 .sechead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.sechead h2{margin:0}
 .cat .cname{flex:1;font-size:16px;padding:8px 0;min-height:40px;display:flex;align-items:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dotbtn{width:30px;height:30px;border-radius:50%;flex:none;border:3px solid var(--soft);box-shadow:0 0 0 1.5px var(--line)}
@@ -291,7 +300,7 @@ body{-webkit-tap-highlight-color:transparent}
   <section id="v-overview">
     <div class="net"><svg class="waves" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><g class="bob b1"><path class="slide s1" d="M0 68 Q50.0 54 100.0 68 T200 68 T300 68 T400 68 T500 68 T600 68 T700 68 T800 68 V140 H0Z" fill="var(--on)" opacity=".08"/></g><g class="bob b2"><path class="slide s2" d="M0 90 Q40.0 80 80.0 90 T160 90 T240 90 T320 90 T400 90 T480 90 T560 90 T640 90 T720 90 T800 90 V140 H0Z" fill="var(--on)" opacity=".09"/></g></svg>
       <div class="nethead">
-        <button data-act="wk" data-d="-1" aria-label="Previous week">‹</button>
+        <button data-act="wk" data-d="-1" aria-label="Previous week" id="wkPrev">‹</button>
         <div class="mid"><div id="wkName">This week</div><div class="wdays" id="wkDays" role="list"></div></div>
         <button data-act="wk" data-d="1" aria-label="Next week" id="wkNext">›</button>
       </div>
@@ -301,6 +310,8 @@ body{-webkit-tap-highlight-color:transparent}
       <div class="meter" id="meter" title="Spent as a share of money in"><i style="width:0"></i></div>
     </div>
     <div class="gap"></div>
+    <div class="card" id="dayCard" hidden></div>
+    <div class="gap" id="dayGap" hidden></div>
     <div class="card" id="pinCard" hidden></div>
     <div class="gap" id="pinGap" hidden></div>
     <div class="card">
@@ -443,6 +454,7 @@ const PAL=['#0f766e','#14b8a6','#0891b2','#4f7fe0','#8b7cf6','#c25a8a','#d97757'
 const DEF={cats:[{id:'food',name:'Food',color:'#0f766e'},{id:'transport',name:'Transport',color:'#0891b2'},{id:'shopping',name:'Shopping',color:'#8b7cf6'},{id:'fun',name:'Fun',color:'#d97757'},{id:'bills',name:'Bills',color:'#e0a030'},{id:'other',name:'Other',color:'#6b7a78'}],cur:'$',ws:1};
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 let S={settings:JSON.parse(JSON.stringify(DEF)),entries:[],goals:[]};
+let selDay=null;
 let catEdit=false,catColor=null,flow='out';
 let gOpen=null,gMode=null,gEdit=null,gColor='#0f766e',gArm=null,gDelArm=false;
 let F=null,user=null,loaded=false,authMode='login',formKind='signin',mergeFrom=null,logoutArm=false,unsubs=[],view='overview',period='week',weekOff=0,ctype='line',hType='all',hCat='all',editing=null,aType='out',aCat=null,newColor=PAL[1],delArm=false,catArm=null,chart=null,aDay=0,aPick=false,calM=0;
@@ -505,10 +517,11 @@ function renderOverview(){const now=Date.now();
   const showSave=!isGuest()&&(S.goals.length>0||sv!==0);$('#wkSaveBox').hidden=!showSave;$('#inout').classList.toggle('three',showSave);$('#wkSave').textContent=money(sv);
   $('#wkName').textContent=weekOff===0?'This week':weekOff===-1?'Last week':Math.abs(weekOff)+' weeks ago';
   const today=sod(now);
-  $('#wkDays').innerHTML=[0,1,2,3,4,5,6].map(k=>{const d=addD(ws,k),de=addD(d,1),has=S.entries.some(e=>(e.type==='out'||e.type==='in')&&e.ts>=d&&e.ts<de);
-    return`<span class="wd${d===today?' now':''}${has?' has':''}" role="listitem" aria-label="${esc(fd(d,{weekday:'long',day:'numeric',month:'long'}))}${d===today?' (today)':''}${has?', has entries':''}" title="${esc(fd(d,{weekday:'short',day:'numeric',month:'short'}))}">${esc(fd(d,{weekday:'narrow'}))}</span>`}).join('');
+  $('#wkDays').innerHTML=[0,1,2,3,4,5,6].map(k=>{const d=addD(ws,k),de=addD(d,1),has=S.entries.some(e=>(e.type==='out'||e.type==='in')&&e.ts>=d&&e.ts<de),fut=d>today;
+    return`<button class="wd${d===today?' now':''}${has?' has':''}" data-act="day" data-v="${d}" aria-pressed="${selDay===d}"${fut?' disabled':''} aria-label="${esc(fd(d,{weekday:'long',day:'numeric',month:'long'}))}${d===today?' (today)':''}${has?', has entries':''}" title="${esc(fd(d,{weekday:'short',day:'numeric',month:'short'}))}">${esc(fd(d,{weekday:'narrow'}))}</button>`}).join('');
   $('#wkDays').setAttribute('aria-label',fd(ws,{day:'numeric',month:'short'})+' to '+fd(addD(we,-1),{day:'numeric',month:'short'}));
-  $('#wkNext').disabled=weekOff>=0;
+  $('#wkNext').disabled=weekOff>=0;$('#wkPrev').disabled=weekOff<=minWeekOff();
+  renderDayCard();
   $('#netBig').textContent=money(n,true);$('#wkIn').textContent=money(i);$('#wkOut').textContent=money(o);
   const used=o+Math.max(0,sv);const m=$('#meter');m.classList.toggle('over',used>i);m.firstElementChild.style.width=(i>0?Math.min(100,used/i*100):used>0?100:0)+'%';
   renderPinned();
@@ -531,6 +544,19 @@ function renderOverview(){const now=Date.now();
   const rows=Object.entries(by).sort((x,y)=>y[1]-x[1]);
   $('#catRows').innerHTML=rows.length?rows.map(([id,v])=>{const c=catOf(id),p=v/tot*100;return`<div class="crow"><span><span class="dot" style="background:${c.color}"></span>${esc(c.name)}</span><span class="num">${esc(money(v))} <span class="note">${Math.round(p)}%</span></span><div class="bar"><i style="width:${p}%;background:${c.color}"></i></div></div>`}).join('')
     :`<div class="empty">${S.entries.length?'No spending '+(period==='all'?'yet':lbl.toLowerCase()==='today'?'today':'in '+lbl.toLowerCase())+'.':'Nothing logged yet. Tap + to add a purchase or your pay.'}</div>`}
+// how far back the week arrows go: the week of your first entry (or this week)
+function minWeekOff(){const ts=S.entries.filter(e=>e.type==='in'||e.type==='out').map(e=>e.ts);if(!ts.length)return 0;
+  return -Math.round((sow(Date.now())-sow(Math.min(...ts)))/(7*864e5))}
+function renderDayCard(){const c=$('#dayCard');c.hidden=selDay==null;$('#dayGap').hidden=selDay==null;if(selDay==null)return;
+  const d=selDay,de=addD(d,1),list=S.entries.filter(e=>(e.type==='out'||e.type==='in')&&e.ts>=d&&e.ts<de).sort((a,b)=>b.ts-a.ts);
+  const o=list.reduce((t,e)=>e.type==='out'?t+e.amount:t,0),i=list.reduce((t,e)=>e.type==='in'?t+e.amount:t,0);
+  const title=d===sod(Date.now())?'Today':d===addD(sod(Date.now()),-1)?'Yesterday':fd(d,{weekday:'long',day:'numeric',month:'long'});
+  c.innerHTML=`<div class="dayhead"><h2>${esc(title)}</h2><button class="xbtn" data-act="day-close" aria-label="Close">×</button></div>
+    <div class="daysum"><span>Spent <b class="num">${esc(money(o))}</b></span><span>Money in <b class="num">${esc(money(i))}</b></span></div>`+
+    (list.length?list.map(e=>{const cc=e.type==='in'?{name:'Money in',color:'var(--teal)'}:catOf(e.cat);
+      return`<button class="ent" data-act="edit" data-v="${esc(e.id)}"><span class="dot" style="background:${cc.color}"></span><span class="t"><b>${esc(e.note||cc.name)}</b><span>${esc(cc.name)} · ${new Date(e.ts).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}</span></span><span class="a num${e.type==='in'?' in':''}">${esc(money(e.type==='in'?e.amount:-e.amount))}</span></button>`}).join('')
+      :`<div class="empty">Nothing logged on this day.</div>`)+
+    `<button class="gbtn" data-act="day-add" data-v="${d}" style="margin-top:12px;width:100%">Log something for this day</button>`}
 function setReadout(i){if(!chart)return;const o=chart.out[i]||0,n=chart.inc[i]||0;
   $('#readout').innerHTML=`${esc(chart.full[i]||'')} · <b class="num">${esc(money(o))}</b> ${chart.mainWord}`+(chart.showIn?` · <span class="num">${esc(money(n))}</span> ${chart.otherWord}`:'')}
 function nice(v){if(v<=0)return 10;const p=10**Math.floor(Math.log10(v)),m=v/p;return(m<=1?1:m<=2?2:m<=5?5:10)*p}
@@ -747,7 +773,10 @@ function toast(t,undo){$('#toastT').textContent=t;undoFn=undo||null;$('#toastB')
 $('#toastB').addEventListener('click',()=>{if(undoFn)undoFn();undoFn=null;$('#toast').classList.remove('on')});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
   if(a==='nav'){if(v==='add')openAdd();else{editing=null;go(v)}}
-  else if(a==='wk'){weekOff=Math.min(0,weekOff+ +b.dataset.d);renderOverview()}
+  else if(a==='wk'){weekOff=Math.max(minWeekOff(),Math.min(0,weekOff+ +b.dataset.d));selDay=null;renderOverview()}
+  else if(a==='day'){const d=+v;selDay=selDay===d?null:d;renderOverview();if(selDay!=null)setTimeout(()=>{try{$('#dayCard').scrollIntoView({behavior:'smooth',block:'nearest'})}catch(_){}},30)}
+  else if(a==='day-close'){selDay=null;renderOverview()}
+  else if(a==='day-add'){const d=+v;openAdd();aDay=d;aPick=d<addD(sod(Date.now()),-1);calM=som(d);renderAdd()}
   else if(a==='flow'){flow=v;renderOverview()}
   else if(a==='period'){period=v;renderOverview()}
   else if(a==='ctype'){ctype=v;document.querySelectorAll('[data-act=ctype]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v));drawChart();setReadout(chart.L.length-1)}
