@@ -62,6 +62,7 @@ button{cursor:pointer;border:0;background:none}
 .meter{height:6px;border-radius:6px;background:color-mix(in srgb,var(--on) 22%,transparent);margin-top:14px;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--on);border-radius:6px;transition:width .4s}
 .meter.over i{background:#ffd2c4}
+.spentrow{margin-top:18px}.meterhead{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:6px}.meterhead span{opacity:.85}.meterhead b{font-weight:600}.spentrow.over .meterhead b{color:#ffd2c4}.spentrow .meter{margin-top:0}.spentrow+.inout{margin-top:14px}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .tile{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:left;min-height:64px}
 .tile span{display:block;font-size:13px;color:var(--mute)}
@@ -247,6 +248,16 @@ body{-webkit-tap-highlight-color:transparent}
 .daygrid button{min-height:44px;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;white-space:nowrap}
 .daygrid button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--on);font-weight:600}
 .onbnav{display:flex;gap:10px}.onbnav .primary{flex:1}.onbnav .secbtn{width:auto;padding:0 18px}
+.addhero{position:relative;overflow:hidden;isolation:isolate;background:var(--teal);color:var(--on);border-radius:22px;padding:16px 18px 22px;margin-bottom:12px}
+.addhero .seg{display:flex;width:100%;background:color-mix(in srgb,var(--on) 14%,transparent);border-color:transparent;margin-bottom:16px}
+.addhero .seg button{flex:1;color:color-mix(in srgb,var(--on) 82%,transparent)}.addhero .seg button[aria-pressed=true]{background:var(--on);color:var(--teal)}
+.addhero .field{margin:0}.addhero .field>span{color:color-mix(in srgb,var(--on) 82%,transparent)}
+.addhero .amt{border-bottom-color:color-mix(in srgb,var(--on) 40%,transparent)}.addhero .amt:focus-within{border-bottom-color:var(--on)}
+.addhero .amt em,.addhero .amt input{color:var(--on);caret-color:var(--on)}.addhero .amt input::placeholder{color:color-mix(in srgb,var(--on) 50%,transparent)}
+.addbox{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.addbox>span{color:var(--ink);font-weight:600}.addbox .txt,.addbox .chip:not([aria-pressed=true]){background:var(--bg)}
+#v-add #fDays .chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}#v-add #fCats .chip[aria-pressed=true]{background:var(--tealsoft);border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);font-weight:600}
+#addForm>.primary{margin-top:4px}.addbox .cal{background:var(--bg)}
 .addhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px}.addhead h2{margin:0}
 /* currency picker */
 .cpk{display:block;width:100%}#sCurPick,#onbCur{scroll-margin:16px 0 100px}
@@ -347,9 +358,9 @@ body{-webkit-tap-highlight-color:transparent}
       </div>
       <div class="netbig num" id="netBig">$0</div>
       <div class="netlbl">Net for the week</div>
+      <div class="spentrow" id="spentRow"><div class="meterhead"><span id="meterTxt">Spent so far</span><b class="num" id="meterPct"></b></div><div class="meter" id="meter" aria-hidden="true"><i style="width:0"></i></div></div>
       <div class="inout" id="inout"><div><span>Money in</span><b class="num" id="wkIn">$0</b></div><div><span>Spent</span><b class="num" id="wkOut">$0</b></div><div id="wkSaveBox" hidden><span>Saved</span><b class="num" id="wkSave">$0</b></div></div>
-      <div class="meter" id="meter" title="Spent as a share of money in"><i style="width:0"></i></div>
-    </div>
+          </div>
     <div class="gap"></div>
     <div class="card" id="dayCard" hidden></div>
     <div class="gap" id="dayGap" hidden></div>
@@ -370,13 +381,14 @@ body{-webkit-tap-highlight-color:transparent}
   <!-- ADD -->
   <section id="v-add" hidden>
     <div class="addhead"><h2 id="addTitle" style="font-size:20px">Add</h2><button type="button" class="xbtn" data-act="add-close" aria-label="Close and go back"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="seg" style="margin-bottom:22px"><button data-act="atype" data-v="out" aria-pressed="true">Spent</button><button data-act="atype" data-v="in" aria-pressed="false">Money in</button></div>
     <form id="addForm" autocomplete="off">
-      <label class="field"><span>Price</span><div class="amt"><em id="curSym">$</em><input id="fAmt" inputmode="decimal" placeholder="0" aria-label="Amount"></div></label>
-      <div class="field" id="catField"><span>Category</span><div class="chips" id="fCats"></div></div>
-      <label class="field"><span id="noteLbl">What was it for?</span><input class="txt" id="fNote" maxlength="80" placeholder="e.g. Lunch with friends"></label>
-      <div class="field"><span>Date</span><div class="chips" id="fDays"></div><div class="cal" id="fCal" hidden></div></div>
-      <p class="note" id="whenNote"></p>
+      <div class="addhero"><svg class="waves" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><g class="bob b1"><path class="slide s1" d="M0 68 Q50.0 54 100.0 68 T200 68 T300 68 T400 68 T500 68 T600 68 T700 68 T800 68 V140 H0Z" fill="var(--on)" opacity=".08"/></g><g class="bob b2"><path class="slide s2" d="M0 90 Q40.0 80 80.0 90 T160 90 T240 90 T320 90 T400 90 T480 90 T560 90 T640 90 T720 90 T800 90 V140 H0Z" fill="var(--on)" opacity=".09"/></g></svg>
+        <div class="seg"><button type="button" data-act="atype" data-v="out" aria-pressed="true">Spent</button><button type="button" data-act="atype" data-v="in" aria-pressed="false">Money in</button></div>
+        <label class="field"><span id="amtLbl">Price</span><div class="amt"><em id="curSym">$</em><input id="fAmt" inputmode="decimal" placeholder="0" aria-label="Amount"></div></label>
+      </div>
+      <div class="field addbox" id="catField"><span>Category</span><div class="chips" id="fCats"></div></div>
+      <label class="field addbox"><span id="noteLbl">What was it for?</span><input class="txt" id="fNote" maxlength="80" placeholder="e.g. Lunch with friends"></label>
+      <div class="field addbox"><span>Date</span><div class="chips" id="fDays"></div><div class="cal" id="fCal" hidden></div><p class="note" id="whenNote" style="margin:10px 0 0"></p></div>
       <button class="primary" id="saveBtn" type="submit">Save</button>
       <div class="btnrow" id="editBtns" hidden><button type="button" class="ghostbtn" data-act="cancel">Cancel</button><button type="button" class="ghostbtn danger" data-act="del" id="delBtn">Delete</button></div>
     </form>
@@ -575,6 +587,9 @@ function renderOverview(){const now=Date.now();
   renderDayCard();
   $('#netBig').textContent=money(n,true);$('#wkIn').textContent=money(i);$('#wkOut').textContent=money(o);
   const used=o+Math.max(0,sv);const m=$('#meter');m.classList.toggle('over',used>i);m.firstElementChild.style.width=(i>0?Math.min(100,used/i*100):used>0?100:0)+'%';
+  {const row=$('#spentRow'),show=i>0||used>0;row.hidden=!show;row.classList.toggle('over',used>i);
+   if(show){const cur=weekOff===0;$('#meterTxt').textContent=used>i&&i>0?'Spent more than came in':(sv>0?(cur?'Spent and saved so far':'Spent and saved'):(cur?'Spent so far':'Spent'));
+     $('#meterPct').textContent=i>0?Math.round(used/i*100)+'% of money in':'No money in yet';row.title=sv>0?'Includes money moved into goals':''}}
   renderPinned();
   const R=ranges();
   $('#flowTitle').textContent=flow==='in'?'Money in':'Spending';document.querySelectorAll('[data-act=flow]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===flow));
@@ -636,12 +651,12 @@ function openAdd(entry){editing=entry||null;delArm=false;aDay=sod(entry?entry.ts
   $('#fAmt').value=entry?String(entry.amount):'';$('#fNote').value=entry?entry.note:'';go('add');setTimeout(()=>{try{$('#fAmt').focus()}catch(e){}},50)}
 function renderAdd(){$('#addTitle').textContent=editing?'Edit entry':aType==='out'?'Add a spend':'Add money in';
   document.querySelectorAll('[data-act=atype]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===aType));
-  $('#curSym').textContent=S.settings.cur;$('#catField').hidden=aType!=='out';
+  $('#curSym').textContent=S.settings.cur;$('#catField').hidden=aType!=='out';$('#amtLbl').textContent=aType==='out'?'Price':'Amount';
   $('#noteLbl').textContent=aType==='out'?'What was it for?':'Where is it from?';$('#fNote').placeholder=aType==='out'?'e.g. Lunch with friends':'e.g. Weekly pay';
   const cats=S.settings.cats.filter(c=>!c.hidden||c.id===aCat);
   $('#fCats').innerHTML=cats.map(c=>`<button type="button" class="chip" data-act="acat" data-v="${esc(c.id)}" aria-pressed="${c.id===aCat}"><span class="dot" style="background:${c.color}"></span>${esc(c.name)}</button>`).join('')+`<button type="button" class="chip ghost" data-act="nav" data-v="cats">+ New category</button>`;
   const td=sod(Date.now()),yd=addD(td,-1),older=aDay<yd;
-  $('#fDays').innerHTML=`<button type="button" class="chip" data-act="aday" data-v="0" aria-pressed="${aDay===td}">Today</button><button type="button" class="chip" data-act="aday" data-v="1" aria-pressed="${aDay===yd}">Yesterday</button><button type="button" class="chip" data-act="aday" data-v="pick" aria-pressed="${older||aPick}">${older?esc(fd(aDay,{weekday:'short',day:'numeric',month:'short'})):'Earlier day'}</button>`;
+  $('#fDays').innerHTML=`<button type="button" class="chip" data-act="aday" data-v="0" aria-pressed="${aDay===td&&!aPick}">Today</button><button type="button" class="chip" data-act="aday" data-v="1" aria-pressed="${aDay===yd&&!aPick}">Yesterday</button><button type="button" class="chip" data-act="aday" data-v="pick" aria-pressed="${older||aPick}">${older?esc(fd(aDay,{weekday:'short',day:'numeric',month:'short'})):'Earlier day'}</button>`;
   const cal=$('#fCal');cal.hidden=!(older||aPick);if(!cal.hidden){
     const ws=S.settings.ws,lead=(new Date(calM).getDay()-ws+7)%7,dim=new Date(new Date(calM).getFullYear(),new Date(calM).getMonth()+1,0).getDate();
     let g='';for(let i=0;i<7;i++)g+=`<span>${DAYS[(ws+i)%7].slice(0,2)}</span>`;for(let i=0;i<lead;i++)g+='<i></i>';
