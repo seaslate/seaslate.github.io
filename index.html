@@ -209,6 +209,25 @@ body.authing nav,body.authing .top,body.authing .app>section:not(#v-auth){displa
 .dd-opt[aria-selected=true]{background:var(--tealsoft);color:var(--teal);font-weight:600}
 .dd-opt[aria-selected=true]::after{content:"";width:12px;height:7px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg) translate(1px,-2px)}
 select.dd-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important}
+/* app controls aren't text you select */
+button,nav,.word,.tile,.seg,.nethead,.netlbl,.inout span,.badge,.avatar,.avbtn,.legend,h1,h2,.gmeta,.dayh,.wdays,.chip,.dd-btn,.dd-opt,label,.ghead,.tide{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{-webkit-tap-highlight-color:transparent}
+.wdays{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.wd{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;position:relative;color:var(--on);opacity:.72}
+.wd.now{background:color-mix(in srgb,#000 30%,var(--teal));opacity:1;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--on) 45%,transparent)}
+.wd.has::after{content:"";position:absolute;bottom:-5px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--on);opacity:.8}
+.sechead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.sechead h2{margin:0}
+.cat .cname{flex:1;font-size:16px;padding:8px 0;min-height:40px;display:flex;align-items:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dotbtn{width:30px;height:30px;border-radius:50%;flex:none;border:3px solid var(--soft);box-shadow:0 0 0 1.5px var(--line)}
+.dotbtn[aria-expanded=true]{box-shadow:0 0 0 2px var(--teal)}
+.catsw{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 12px 40px;border-bottom:1px solid var(--line)}
+.catsw button{width:30px;height:30px;border-radius:50%;border:3px solid transparent}
+.catsw button[aria-pressed=true]{border-color:var(--ink)}
+.cat .dot.big{width:14px;height:14px;margin:0 4px 0 0}
+.modal{position:fixed;inset:0;z-index:80;background:rgb(6 30 27 / .45);display:flex;align-items:center;justify-content:center;padding:20px}
+.modal[hidden]{display:none!important}
+.sheet{width:100%;max-width:420px;background:var(--soft);border-radius:22px;padding:24px 22px 20px;box-shadow:0 20px 50px rgb(0 0 0 / .25);display:grid;gap:12px}
+.sheet h2{margin:0;font-size:20px}.sheet p{margin:0}
 .danger-zone{border:1px solid light-dark(#efd3c9,#4a2a22)}
 .cal{margin-top:12px;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:12px}
 .calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
@@ -273,7 +292,7 @@ select.dd-native{position:absolute!important;width:1px!important;height:1px!impo
     <div class="net"><svg class="waves" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><g class="bob b1"><path class="slide s1" d="M0 68 Q50.0 54 100.0 68 T200 68 T300 68 T400 68 T500 68 T600 68 T700 68 T800 68 V140 H0Z" fill="var(--on)" opacity=".08"/></g><g class="bob b2"><path class="slide s2" d="M0 90 Q40.0 80 80.0 90 T160 90 T240 90 T320 90 T400 90 T480 90 T560 90 T640 90 T720 90 T800 90 V140 H0Z" fill="var(--on)" opacity=".09"/></g></svg>
       <div class="nethead">
         <button data-act="wk" data-d="-1" aria-label="Previous week">‹</button>
-        <div class="mid"><div id="wkName">This week</div><div id="wkRange" class="num"></div></div>
+        <div class="mid"><div id="wkName">This week</div><div class="wdays" id="wkDays" role="list"></div></div>
         <button data-act="wk" data-d="1" aria-label="Next week" id="wkNext">›</button>
       </div>
       <div class="netbig num" id="netBig">$0</div>
@@ -285,7 +304,7 @@ select.dd-native{position:absolute!important;width:1px!important;height:1px!impo
     <div class="card" id="pinCard" hidden></div>
     <div class="gap" id="pinGap" hidden></div>
     <div class="card">
-      <h2>Spending</h2>
+      <div class="sechead"><h2 id="flowTitle">Spending</h2><div class="seg"><button data-act="flow" data-v="out" aria-pressed="true">Spent</button><button data-act="flow" data-v="in" aria-pressed="false">Money in</button></div></div>
       <div class="tiles" id="tiles"></div>
       <div class="chhead"><div class="readout" id="readout"></div>
         <div class="seg"><button data-act="ctype" data-v="line" aria-pressed="true">Line</button><button data-act="ctype" data-v="bar" aria-pressed="false">Bars</button></div></div>
@@ -327,9 +346,9 @@ select.dd-native{position:absolute!important;width:1px!important;height:1px!impo
   <!-- CATEGORIES -->
   <section id="v-cats" hidden>
     <div class="card" id="guestCats" hidden><h2>Make your own categories</h2>
-      <p style="margin:0 0 16px">Create a free account to add, rename and colour your own categories. Everything you've logged as a guest comes with you.</p>
+      <p style="margin:0 0 16px">Create a free account to add, rename and colour your own categories. Creating an account keeps everything you've logged as a guest.</p>
       <div class="ctarow"><button class="primary" data-act="upgrade">Create an account</button><button class="secbtn" data-act="upgrade-login">Log in</button></div></div>
-    <div class="card" id="catsCard"><h2>Your categories</h2><div id="catList"></div>
+    <div class="card" id="catsCard"><div class="sechead"><h2>Your categories</h2><button class="linkbtn" data-act="cat-edit" id="catEditBtn">Edit</button></div><div id="catList"></div>
       <form id="catForm" style="margin-top:16px" autocomplete="off">
         <input class="txt" id="cName" maxlength="24" placeholder="New category name" aria-label="New category name">
         <div class="sw" id="cSw"></div>
@@ -369,7 +388,7 @@ select.dd-native{position:absolute!important;width:1px!important;height:1px!impo
     <div class="card" id="pGuest" hidden><h2>Save your data</h2>
       <p style="margin:0 0 16px">You're using SeaSlate as a guest. Your entries are saved to this guest session on this device only. Create a free account to keep them safe, use SeaSlate on your other devices and make your own categories.</p>
       <div class="ctarow"><button class="primary" data-act="upgrade">Create an account</button><button class="secbtn" data-act="upgrade-login">Log in</button></div>
-      <p class="note" style="margin:10px 0 0">Already have an account? Log in and your guest entries are added to it.</p></div>
+      <p class="note" style="margin:10px 0 0">Already have an account? Log in and SeaSlate will ask whether to add your guest data to it.</p></div>
     <div class="card" id="pNameCard"><h2>Your name</h2>
       <form id="pNameForm" class="row" autocomplete="off"><input class="txt" id="pNameIn" maxlength="40" placeholder="Your name" aria-label="Your name"><button class="small-btn" type="submit">Save</button></form>
     </div>
@@ -405,6 +424,13 @@ select.dd-native{position:absolute!important;width:1px!important;height:1px!impo
   <button data-act="nav" data-v="cats"><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg>Categories</button>
   <button data-act="nav" data-v="goals"><svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg>Goals</button>
 </div></nav>
+<div class="modal" id="mergeModal" role="dialog" aria-modal="true" aria-labelledby="mergeTitle" hidden><div class="sheet">
+  <h2 id="mergeTitle">Bring your guest data?</h2>
+  <p id="mergeText"></p>
+  <button class="primary" data-act="merge-yes" id="mergeYes">Add it to my account</button>
+  <button class="secbtn" data-act="merge-no" id="mergeNo">Leave it behind</button>
+  <p class="note" id="mergeNote">If you leave it behind, the guest data can't be recovered.</p>
+</div></div>
 <div class="toast" id="toast" role="status"><span id="toastT"></span><button id="toastB" hidden>Undo</button></div>
 
 <script src="config.js"></script>
@@ -417,6 +443,7 @@ const PAL=['#0f766e','#14b8a6','#0891b2','#4f7fe0','#8b7cf6','#c25a8a','#d97757'
 const DEF={cats:[{id:'food',name:'Food',color:'#0f766e'},{id:'transport',name:'Transport',color:'#0891b2'},{id:'shopping',name:'Shopping',color:'#8b7cf6'},{id:'fun',name:'Fun',color:'#d97757'},{id:'bills',name:'Bills',color:'#e0a030'},{id:'other',name:'Other',color:'#6b7a78'}],cur:'$',ws:1};
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 let S={settings:JSON.parse(JSON.stringify(DEF)),entries:[],goals:[]};
+let catEdit=false,catColor=null,flow='out';
 let gOpen=null,gMode=null,gEdit=null,gColor='#0f766e',gArm=null,gDelArm=false;
 let F=null,user=null,loaded=false,authMode='login',formKind='signin',mergeFrom=null,logoutArm=false,unsubs=[],view='overview',period='week',weekOff=0,ctype='line',hType='all',hCat='all',editing=null,aType='out',aCat=null,newColor=PAL[1],delArm=false,catArm=null,chart=null,aDay=0,aPick=false,calM=0;
 
@@ -470,28 +497,42 @@ function chartData(){const now=Date.now(),L=[],out=[],inc=[];let pts=[];
   else{let first=period==='month'?addM(now,-11):S.entries.length?som(Math.min(...S.entries.map(e=>e.ts))):som(now);if(period==='all'&&first>addM(now,-1))first=addM(now,-1);
     for(let a=som(first);a<=som(now);a=addM(a,1))pts.push([a,addM(a,1),fd(a,{month:'short'}),fd(a,{month:'long',year:'numeric'})])}
   for(const p of pts){L.push(p[2]);out.push(sum(p[0],p[1],'out'));inc.push(sum(p[0],p[1],'in'))}
-  return{L,full:pts.map(p=>p[3]),out,inc,showIn:period!=='day'&&inc.some(v=>v>0)}}
+  // main line = the chosen flow; the dashed line = the other one, for comparison
+  const main=flow==='in'?inc:out,other=flow==='in'?out:inc;
+  return{L,full:pts.map(p=>p[3]),out:main,inc:other,showIn:period!=='day'&&other.some(v=>v>0),mainName:flow==='in'?'Money in':'Spent',otherName:flow==='in'?'Spent':'Money in',mainWord:flow==='in'?'in':'spent',otherWord:flow==='in'?'spent':'in'}}
 function renderOverview(){const now=Date.now();
   const ws=addD(sow(now),7*weekOff),we=addD(ws,7),i=sum(ws,we,'in'),o=sum(ws,we,'out'),sv=sum(ws,we,'save')-sum(ws,we,'take'),n=i-o-sv;
   const showSave=!isGuest()&&(S.goals.length>0||sv!==0);$('#wkSaveBox').hidden=!showSave;$('#inout').classList.toggle('three',showSave);$('#wkSave').textContent=money(sv);
   $('#wkName').textContent=weekOff===0?'This week':weekOff===-1?'Last week':Math.abs(weekOff)+' weeks ago';
-  $('#wkRange').textContent=fd(ws,{day:'numeric',month:'short'})+' – '+fd(addD(we,-1),{day:'numeric',month:'short'});
+  const today=sod(now);
+  $('#wkDays').innerHTML=[0,1,2,3,4,5,6].map(k=>{const d=addD(ws,k),de=addD(d,1),has=S.entries.some(e=>(e.type==='out'||e.type==='in')&&e.ts>=d&&e.ts<de);
+    return`<span class="wd${d===today?' now':''}${has?' has':''}" role="listitem" aria-label="${esc(fd(d,{weekday:'long',day:'numeric',month:'long'}))}${d===today?' (today)':''}${has?', has entries':''}" title="${esc(fd(d,{weekday:'short',day:'numeric',month:'short'}))}">${esc(fd(d,{weekday:'narrow'}))}</span>`}).join('');
+  $('#wkDays').setAttribute('aria-label',fd(ws,{day:'numeric',month:'short'})+' to '+fd(addD(we,-1),{day:'numeric',month:'short'}));
   $('#wkNext').disabled=weekOff>=0;
   $('#netBig').textContent=money(n,true);$('#wkIn').textContent=money(i);$('#wkOut').textContent=money(o);
   const used=o+Math.max(0,sv);const m=$('#meter');m.classList.toggle('over',used>i);m.firstElementChild.style.width=(i>0?Math.min(100,used/i*100):used>0?100:0)+'%';
   renderPinned();
   const R=ranges();
-  $('#tiles').innerHTML=['day','week','month','all'].map(k=>`<button class="tile" data-act="period" data-v="${k}" aria-pressed="${k===period}"><span>${R[k][2]}</span><b class="num">${esc(money(sum(R[k][0],R[k][1],'out')))}</b></button>`).join('');
+  $('#flowTitle').textContent=flow==='in'?'Money in':'Spending';document.querySelectorAll('[data-act=flow]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===flow));
+  $('#tiles').innerHTML=['day','week','month','all'].map(k=>`<button class="tile" data-act="period" data-v="${k}" aria-pressed="${k===period}"><span>${R[k][2]}</span><b class="num">${esc(money(sum(R[k][0],R[k][1],flow)))}</b></button>`).join('');
   chart=chartData();drawChart();setReadout(chart.L.length-1);
-  $('#legend').innerHTML=`<span><i style="background:var(--teal)"></i>Spent</span>`+(chart.showIn?`<span><i style="background:var(--mute)"></i>Money in</span>`:'');
+  $('#legend').innerHTML=`<span><i style="background:var(--teal)"></i>${chart.mainName}</span>`+(chart.showIn?`<span><i style="background:var(--mute)"></i>${chart.otherName}</span>`:'');
   const [a,b,lbl]=R[period],by={};let tot=0;
+  if(flow==='in'){
+    const SRC=['#0f766e','#14b8a6','#0891b2','#4f7fe0','#7a9e3b','#6b7a78'],src={};
+    for(const e of S.entries)if(e.type==='in'&&e.ts>=a&&e.ts<b){const k=(e.note||'Other').trim()||'Other',key=k.toLowerCase();if(!src[key])src[key]={name:k,v:0};src[key].v+=e.amount;tot+=e.amount}
+    const rs=Object.values(src).sort((x,y)=>y.v-x.v);
+    $('#catTitle').textContent='By source · '+lbl.toLowerCase();
+    $('#catRows').innerHTML=rs.length?rs.map((r,i)=>{const col=SRC[i%SRC.length],p=r.v/tot*100;return`<div class="crow"><span><span class="dot" style="background:${col}"></span>${esc(r.name)}</span><span class="num">${esc(money(r.v))} <span class="note">${Math.round(p)}%</span></span><div class="bar"><i style="width:${p}%;background:${col}"></i></div></div>`}).join('')
+      :`<div class="empty">No money in ${period==='all'?'yet':lbl.toLowerCase()==='today'?'today':'in '+lbl.toLowerCase()}. Add your pay with + and choose Money in.</div>`;
+    return}
   for(const e of S.entries)if(e.type==='out'&&e.ts>=a&&e.ts<b){by[e.cat]=(by[e.cat]||0)+e.amount;tot+=e.amount}
   $('#catTitle').textContent='By category · '+lbl.toLowerCase();
   const rows=Object.entries(by).sort((x,y)=>y[1]-x[1]);
   $('#catRows').innerHTML=rows.length?rows.map(([id,v])=>{const c=catOf(id),p=v/tot*100;return`<div class="crow"><span><span class="dot" style="background:${c.color}"></span>${esc(c.name)}</span><span class="num">${esc(money(v))} <span class="note">${Math.round(p)}%</span></span><div class="bar"><i style="width:${p}%;background:${c.color}"></i></div></div>`}).join('')
     :`<div class="empty">${S.entries.length?'No spending '+(period==='all'?'yet':lbl.toLowerCase()==='today'?'today':'in '+lbl.toLowerCase())+'.':'Nothing logged yet. Tap + to add a purchase or your pay.'}</div>`}
 function setReadout(i){if(!chart)return;const o=chart.out[i]||0,n=chart.inc[i]||0;
-  $('#readout').innerHTML=`${esc(chart.full[i]||'')} · <b class="num">${esc(money(o))}</b> spent`+(chart.showIn?` · <span class="num">${esc(money(n))}</span> in`:'')}
+  $('#readout').innerHTML=`${esc(chart.full[i]||'')} · <b class="num">${esc(money(o))}</b> ${chart.mainWord}`+(chart.showIn?` · <span class="num">${esc(money(n))}</span> ${chart.otherWord}`:'')}
 function nice(v){if(v<=0)return 10;const p=10**Math.floor(Math.log10(v)),m=v/p;return(m<=1?1:m<=2?2:m<=5?5:10)*p}
 function drawChart(){const s=$('#chart');if(!chart||!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
   const {L,out,inc,showIn}=chart,n=L.length,pl=44,pr=8,pt=10,pb=24,cw=W-pl-pr,ch=H-pt-pb;
@@ -538,7 +579,7 @@ function entryTs(){if(editing&&sod(editing.ts)===aDay)return editing.ts;if(!edit
   const b=new Date(editing?editing.ts:Date.now()),d=new Date(aDay);d.setHours(b.getHours(),b.getMinutes(),b.getSeconds());return d.getTime()}
 $('#addForm').addEventListener('submit',e=>{e.preventDefault();const a=Math.round(parseFloat($('#fAmt').value.replace(',','.'))*100)/100;if(!(a>0)||(aType==='out'&&!aCat)||!loaded)return;
   const ent={id:editing?editing.id:uid(),type:aType,amount:a,cat:aType==='out'?aCat:'',note:$('#fNote').value.trim().slice(0,80),ts:entryTs()};
-  const was=editing;putEntry(ent);toast(was?'Changes saved':(aType==='out'?'Spend':'Money in')+' of '+money(a)+' saved'+(aDay===sod(Date.now())?'':' to '+fd(aDay,{weekday:'short',day:'numeric',month:'short'})));editing=null;go(was?'history':'overview')});
+  const was=editing;putEntry(ent);toast(was?'Changes saved':'Logged '+money(a)+(aType==='out'?' spent':' money in')+(aDay===sod(Date.now())?'':' to '+fd(aDay,{weekday:'short',day:'numeric',month:'short'})));editing=null;go(was?'history':'overview')});
 
 /* ---------- history ---------- */
 function renderHistory(){const s=$('#hSearch').value.trim().toLowerCase();
@@ -563,10 +604,12 @@ $('#hSearch').addEventListener('input',renderHistory);
 $('#hCat').addEventListener('change',e=>{hCat=e.target.value;renderHistory()});
 
 /* ---------- categories & settings ---------- */
-function renderCats(){const ms=som(Date.now());
+function renderCats(){const ms=som(Date.now());$('#catEditBtn').textContent=catEdit?'Done':'Edit';
   const vis=S.settings.cats.filter(c=>!c.hidden);
   $('#catList').innerHTML=vis.length?vis.map(c=>{const m=S.entries.reduce((t,e)=>e.type==='out'&&e.cat===c.id&&e.ts>=ms?t+e.amount:t,0);
-    return`<div class="cat"><span class="dot" style="background:${c.color}"></span><input value="${esc(c.name)}" data-cat="${esc(c.id)}" maxlength="24" aria-label="Category name"><small class="num">${esc(money(m))} this month</small><button class="ghostbtn danger" data-act="catdel" data-v="${esc(c.id)}">${catArm===c.id?'Remove?':'Remove'}</button></div>`}).join(''):'<div class="empty">No categories yet. Add one below.</div>';
+    if(!catEdit)return`<div class="cat"><span class="dot big" style="background:${c.color}"></span><span class="cname">${esc(c.name)}</span><small class="num">${esc(money(m))} this month</small></div>`;
+    return`<div class="cat"><button class="dotbtn" data-act="cat-color" data-v="${esc(c.id)}" style="background:${c.color}" aria-label="Change colour of ${esc(c.name)}" aria-expanded="${catColor===c.id}"></button><input value="${esc(c.name)}" data-cat="${esc(c.id)}" maxlength="24" aria-label="Category name"><button class="ghostbtn danger" data-act="catdel" data-v="${esc(c.id)}">${catArm===c.id?'Remove?':'Remove'}</button></div>`+
+      (catColor===c.id?`<div class="catsw">${PAL.map(p=>`<button type="button" data-act="cat-setcolor" data-v="${esc(c.id)}" data-c="${p}" style="background:${p}" aria-label="Colour ${p}" aria-pressed="${p===c.color}"></button>`).join('')}</div>`:'')}).join(''):'<div class="empty">No categories yet. Add one below.</div>';
   $('#cSw').innerHTML=PAL.map(p=>`<button type="button" data-act="sw" data-v="${p}" style="background:${p}" aria-label="Colour ${p}" aria-pressed="${p===newColor}"></button>`).join('');
   renderAccount()}
 function initial(){const n=(user&&(user.displayName||user.email))||'';return isGuest()||!n?'G':n.trim()[0].toUpperCase()}
@@ -695,7 +738,7 @@ document.addEventListener('click',ev=>{if(!ev.target.closest('.dd'))document.que
 ['#sWs','#hCat','#gfMonth','#gfYear'].forEach(s=>enhanceSelect($(s)));
 
 /* ---------- shell ---------- */
-function go(v){view=v;logoutArm=false;if(v!=='cats')catArm=null;if(v!=='profile')delReset();if(v!=='goals'){gArm=null;gDelArm=false}for(const k of['overview','add','history','cats','profile','goals'])$('#v-'+k).hidden=k!==v;
+function go(v){view=v;logoutArm=false;if(v!=='cats'){catArm=null;catEdit=false;catColor=null}if(v!=='profile')delReset();if(v!=='goals'){gArm=null;gDelArm=false}for(const k of['overview','add','history','cats','profile','goals'])$('#v-'+k).hidden=k!==v;
   $('#avBtn').setAttribute('aria-current',v==='profile');
   document.querySelectorAll('nav [data-act=nav]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));window.scrollTo(0,0);render()}
 function render(){if(view==='overview')renderOverview();else if(view==='add')renderAdd();else if(view==='history')renderHistory();else if(view==='profile')renderProfile();else if(view==='goals')renderGoals();else renderCats()}
@@ -705,6 +748,7 @@ $('#toastB').addEventListener('click',()=>{if(undoFn)undoFn();undoFn=null;$('#to
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
   if(a==='nav'){if(v==='add')openAdd();else{editing=null;go(v)}}
   else if(a==='wk'){weekOff=Math.min(0,weekOff+ +b.dataset.d);renderOverview()}
+  else if(a==='flow'){flow=v;renderOverview()}
   else if(a==='period'){period=v;renderOverview()}
   else if(a==='ctype'){ctype=v;document.querySelectorAll('[data-act=ctype]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v));drawChart();setReadout(chart.L.length-1)}
   else if(a==='atype'){aType=v;renderAdd()}
@@ -729,6 +773,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='cancel'){editing=null;go('history')}
   else if(a==='del'&&editing){if(!delArm){delArm=true;renderAdd();return}const old=editing;editing=null;dropEntry(old.id);go('history');toast('Entry deleted',()=>putEntry(old))}
   else if(a==='sw'){newColor=v;renderCats()}
+  else if(a==='cat-edit'){catEdit=!catEdit;catColor=null;catArm=null;renderCats()}
+  else if(a==='cat-color'){catColor=catColor===v?null:v;renderCats()}
+  else if(a==='cat-setcolor'){const c=S.settings.cats.find(x=>x.id===v);if(c&&c.color!==b.dataset.c){c.color=b.dataset.c;putSettings()}catColor=null;renderCats()}
   else if(a==='catdel'){if(catArm!==v){catArm=v;renderCats();return}const c=S.settings.cats.find(x=>x.id===v);if(c){c.hidden=true;catArm=null;if(aCat===c.id)aCat=null;putSettings();toast('Removed '+c.name+' (past entries keep it)',()=>{c.hidden=false;putSettings()})}}
   else if(a==='pw-reset')pwReset(b)
   else if(a==='del-start'){$('#delStart').hidden=true;$('#delForm').hidden=false;$('#delErr').textContent='';setTimeout(()=>{try{(isGuest()?$('#delSure'):$('#delPass')).focus()}catch(_){}},50)}
@@ -742,6 +789,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='auth-resend')resend()
   else if(a==='logout-now')F.signOut(F.auth)
   else if(a==='upgrade'){if(isGuest()){authMode='upgrade';formKind='signup';showAuth('form')}}
+  else if(a==='merge-yes')mergeChoice(true)
+  else if(a==='merge-no')mergeChoice(false)
   else if(a==='upgrade-login'){if(isGuest()){authMode='upgrade';formKind='signin';showAuth('form')}}
   else if(a==='logout'){if(!logoutArm){logoutArm=true;renderAccount();return}logoutArm=false;F.signOut(F.auth).catch(()=>{})}
 });
@@ -825,7 +874,7 @@ async function onUser(u){document.body.classList.remove('booting');const prev=us
   if(!u){stopData();$('#aEmail').value='';$('#aPass').value='';S.entries=[];S.settings=JSON.parse(JSON.stringify(DEF));loaded=false;authMode='login';showAuth('welcome');return}
   if(!u.isAnonymous&&!u.emailVerified){stopData();showAuth('verify');return}
   closeAuth();renderAccount();
-  if(mergeFrom){const m=mergeFrom;mergeFrom=null;try{await mergeGuest(m);toast('Logged in. Your guest entries were added.')}catch(e){toast("Couldn't move your guest entries.")}}
+  if(mergeFrom){const m=mergeFrom;mergeFrom=null;if(guestHasData(m))askMerge(m)}
   if(prev!==u.uid||!unsubs.length)startData()}
 $('#aForm').addEventListener('submit',e=>{e.preventDefault();submitForm()});
 
@@ -862,6 +911,20 @@ async function silentVerifyCheck(){if(authStepNow!=='verify'||!F||!F.auth.curren
   try{await F.auth.currentUser.reload();const u=F.auth.currentUser;if(u&&u.emailVerified){await u.getIdToken(true);toast('Email confirmed. Welcome to SeaSlate.');onUser(u)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')silentVerifyCheck()});
 setInterval(silentVerifyCheck,8000);
+
+/* ---------- ask before adding guest data to an account ---------- */
+let pendingMerge=null,mergeNoArm=false;
+function guestHasData(m){return m&&(m.entries.length||(m.goals||[]).length||m.settings.cats.some(c=>!DEF.cats.some(d=>d.id===c.id)))}
+function askMerge(m){pendingMerge=m;mergeNoArm=false;
+  const n=m.entries.filter(e=>e.type==='in'||e.type==='out').length,g=(m.goals||[]).length,c=m.settings.cats.filter(x=>!DEF.cats.some(d=>d.id===x.id)&&!x.hidden).length;
+  const parts=[];if(n)parts.push(n+(n===1?' entry':' entries'));if(g)parts.push(g+(g===1?' goal':' goals'));if(c)parts.push(c+(c===1?' custom category':' custom categories'));
+  $('#mergeText').textContent=`While you were a guest you logged ${parts.join(', ').replace(/, ([^,]*)$/,' and $1')}. Do you want to add ${parts.length>1||n>1||g>1?'them':'it'} to ${user&&user.email?user.email:'this account'}?`;
+  $('#mergeNo').textContent='Leave it behind';$('#mergeNote').textContent="If you leave it behind, the guest data can't be recovered.";
+  $('#mergeModal').hidden=false;setTimeout(()=>{try{$('#mergeYes').focus()}catch(e){}},50)}
+async function mergeChoice(add){const m=pendingMerge;if(!m)return;
+  if(!add&&!mergeNoArm){mergeNoArm=true;$('#mergeNo').textContent='Tap again to leave it behind';return}
+  $('#mergeModal').hidden=true;pendingMerge=null;
+  if(add){try{await mergeGuest(m);toast('Your guest data was added.')}catch(e){toast("Couldn't add your guest data.")}}else toast('Guest data left behind.')}
 
 /* ---------- start ---------- */
 render();
