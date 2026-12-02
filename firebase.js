@@ -3,7 +3,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import {
   getAuth, onAuthStateChanged, signInAnonymously, createUserWithEmailAndPassword,
   signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail,
-  EmailAuthProvider, linkWithCredential, signOut
+  EmailAuthProvider, linkWithCredential, signOut,
+  updateProfile, deleteUser, reauthenticateWithCredential,
+  setPersistence, browserLocalPersistence, browserSessionPersistence
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
   initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
@@ -28,6 +30,8 @@ if (!cfg.apiKey || /YOUR-/.test(cfg.apiKey + cfg.projectId)) {
     onAuthStateChanged, signInAnonymously, createUserWithEmailAndPassword,
     signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail,
     EmailAuthProvider, linkWithCredential, signOut,
+    updateProfile, deleteUser, reauthenticateWithCredential,
+    setPersistence, browserLocalPersistence, browserSessionPersistence,
     doc, collection, query, orderBy, onSnapshot, setDoc, deleteDoc, getDoc, writeBatch
   };
   window.dispatchEvent(new Event("fb-ready"));

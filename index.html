@@ -127,6 +127,9 @@ nav .add span.pl svg{stroke-width:2.4}
 .toast button{color:var(--tealsoft);font-weight:600;min-height:36px;padding:0 6px}
 [hidden]{display:none!important}
 .app{padding-top:max(20px,env(safe-area-inset-top))}
+#splash{display:none}
+body.booting #splash{display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 60px)}
+body.booting nav,body.booting .top,body.booting .app>section:not(#splash),body.booting #toast{display:none!important}
 body.authing nav,body.authing .top,body.authing .app>section:not(#v-auth){display:none!important}
 .auth{min-height:calc(100vh - 60px);display:flex;flex-direction:column;gap:22px;justify-content:center;padding:20px 0 40px}
 .hero{padding:34px 22px 64px;text-align:center}
@@ -140,7 +143,27 @@ body.authing nav,body.authing .top,body.authing .app>section:not(#v-auth){displa
 .linkbtn{color:var(--teal);font-weight:600;min-height:44px;padding:0 4px}
 .chipbtn{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--ink);min-height:34px}
 .chipbtn b{color:var(--teal);font-weight:600}
+.chipbtn{white-space:nowrap}
 .busy{opacity:.6;pointer-events:none}
+#topRight{display:flex;align-items:center;gap:8px}
+.avbtn{width:40px;height:40px;border-radius:50%;background:var(--teal);color:var(--on);font-weight:600;font-size:16px;display:grid;place-items:center;flex:none}
+.avbtn[aria-current=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--teal)}
+.phead{display:flex;align-items:center;gap:14px}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--teal);color:var(--on);display:grid;place-items:center;font-size:26px;font-weight:600;flex:none;font-family:'EB Garamond',Georgia,serif;font-style:italic}
+.phead h2{margin:0;font-size:20px}.phead p{margin:2px 0 0;color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.badge{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--tealsoft);color:var(--teal)}
+.badge.warn{background:light-dark(#f6e3d6,#3a2a1a);color:var(--warm)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.stat{background:var(--bg);border-radius:14px;padding:10px 12px}.stat b{display:block;font-size:18px;font-weight:600}.stat span{font-size:12px;color:var(--mute)}
+.row{display:flex;gap:8px;align-items:center}.row .txt{flex:1}
+.small-btn{min-height:48px;padding:0 16px;border-radius:12px;background:var(--teal);color:var(--on);font-weight:600;flex:none}
+.small-btn:disabled{opacity:.45}
+.check{display:flex;align-items:flex-start;gap:10px;font-size:15px;cursor:pointer;padding:6px 0}
+.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--teal);flex:none}
+.check small{display:block;color:var(--mute);font-size:13px}
+.linkrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.linkrow:first-of-type{border-top:0}
+.danger-zone{border:1px solid light-dark(#efd3c9,#4a2a22)}
 .cal{margin-top:12px;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:12px}
 .calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 .calh b{font-weight:600}
@@ -157,9 +180,15 @@ body.authing nav,body.authing .top,body.authing .app>section:not(#v-auth){displa
 @media(max-width:479px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:0;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 6px;padding:12px}}
 </style>
 </head>
-<body>
+<body class="booting">
 <main class="app">
-  <div class="top"><h1 aria-label="SeaSlate"><span class="word">SeaSlate</span></h1><span id="topRight"><span class="note" id="status"></span><button class="chipbtn" id="guestChip" data-act="upgrade" hidden>Guest · <b>Save my data</b></button></span></div>
+  <div class="top"><h1 aria-label="SeaSlate"><span class="word">SeaSlate</span></h1><span id="topRight"><span class="note" id="status"></span><button class="chipbtn" id="guestChip" data-act="upgrade" hidden><b>Save my data</b></button><button class="avbtn" id="avBtn" data-act="nav" data-v="profile" aria-label="Your profile" hidden>E</button></span></div>
+
+  <!-- LOADING (shown until the login check finishes) -->
+  <section id="splash" aria-live="polite">
+    <div class="net hero splashcard"><svg class="waves" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><g class="bob b1"><path class="slide s1" d="M0 68 Q50.0 54 100.0 68 T200 68 T300 68 T400 68 T500 68 T600 68 T700 68 T800 68 V140 H0Z" fill="var(--on)" opacity=".08"/></g><g class="bob b2"><path class="slide s2" d="M0 90 Q40.0 80 80.0 90 T160 90 T240 90 T320 90 T400 90 T480 90 T560 90 T640 90 T720 90 T800 90 V140 H0Z" fill="var(--on)" opacity=".09"/></g></svg><div class="word">SeaSlate</div><p>See where your money goes, week by week.</p></div>
+    <p class="note" id="splashNote" style="text-align:center;margin-top:16px">Loading…</p>
+  </section>
 
   <!-- AUTH -->
   <section id="v-auth" hidden>
@@ -178,6 +207,7 @@ body.authing nav,body.authing .top,body.authing .app>section:not(#v-auth){displa
         <p class="note" id="aNote"></p>
         <label class="field" style="margin:0"><span>Email</span><input class="txt" id="aEmail" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"></label>
         <label class="field" style="margin:0"><span>Password</span><input class="txt" id="aPass" type="password" autocomplete="current-password" placeholder="At least 6 characters"></label>
+        <label class="check" style="padding:0"><input type="checkbox" id="aKeep" checked><span>Keep me logged in on this device<small>Untick on shared computers. You'll be logged out when you close the browser.</small></span></label>
         <button class="primary" type="submit" id="aSubmit">Log in</button>
         <p class="err" id="aErr1"></p>
         <div class="btnrow" style="margin:0"><button type="button" class="ghostbtn" data-act="auth-back">Back</button><button type="button" class="linkbtn" data-act="auth-forgot" id="aForgot">Forgot password?</button></div>
@@ -258,16 +288,46 @@ body.authing nav,body.authing .top,body.authing .app>section:not(#v-auth){displa
         <button class="primary" type="submit">Add category</button>
       </form>
     </div>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="v-profile" hidden>
+    <div class="card">
+      <div class="phead"><div class="avatar" id="pAv">E</div><div><h2 id="pName">Your profile</h2><p id="pEmail"></p><span class="badge" id="pBadge"></span></div></div>
+      <div class="stats"><div class="stat"><b class="num" id="pEntries">0</b><span>entries logged</span></div><div class="stat"><b class="num" id="pSince">—</b><span>tracking since</span></div><div class="stat"><b class="num" id="pCats">0</b><span>categories</span></div></div>
+    </div>
+    <div class="gap"></div>
+    <div class="card" id="pGuest" hidden><h2>Save your data</h2>
+      <p style="margin:0 0 16px">You're using SeaSlate as a guest. Your entries are saved to this guest session on this device only. Create a free account to keep them safe, use SeaSlate on your other devices and make your own categories.</p>
+      <button class="primary" data-act="upgrade">Create an account</button></div>
+    <div class="card" id="pNameCard"><h2>Your name</h2>
+      <form id="pNameForm" class="row" autocomplete="off"><input class="txt" id="pNameIn" maxlength="40" placeholder="Your name" aria-label="Your name"><button class="small-btn" type="submit">Save</button></form>
+    </div>
     <div class="gap"></div>
     <div class="card"><h2>Settings</h2>
       <div class="set"><label for="sCur">Currency symbol</label><input class="sel" id="sCur" maxlength="4"></div>
       <div class="set"><label for="sWs">Week starts on</label><select class="sel" id="sWs"></select></div>
     </div>
     <div class="gap"></div>
+    <div class="card" id="pSecurity"><h2>Login and security</h2>
+      <label class="check"><input type="checkbox" id="pKeep"><span>Keep me logged in on this device<small>When this is off, you're logged out when you close the browser.</small></span></label>
+      <div class="linkrow"><span>Password</span><button class="linkbtn" data-act="pw-reset" id="pwBtn">Send me a reset email</button></div>
+    </div>
+    <div class="gap"></div>
     <div class="card"><h2>Account</h2>
-      <p id="accText" style="margin:0 0 14px"></p>
-      <button class="primary" data-act="upgrade" id="accUpgrade" hidden>Create an account</button>
+      <p id="accText" style="margin:0 0 6px"></p>
       <div class="btnrow"><span></span><button class="ghostbtn danger" data-act="logout" id="logoutBtn">Log out</button></div>
+    </div>
+    <div class="gap"></div>
+    <div class="card danger-zone"><h2>Delete account</h2>
+      <p class="note" style="margin:0 0 12px" id="delText">This permanently deletes your account and every entry, category and setting in it. It can't be undone.</p>
+      <div id="delStart"><button class="ghostbtn danger" data-act="del-start" style="padding-left:0">Delete my account…</button></div>
+      <form id="delForm" hidden autocomplete="off">
+        <label class="field" id="delPassWrap" style="margin:0 0 10px"><span>Enter your password to confirm</span><input class="txt" type="password" id="delPass" autocomplete="current-password"></label>
+        <label class="check" style="padding:0 0 10px"><input type="checkbox" id="delSure"><span>I understand everything will be deleted forever</span></label>
+        <p class="err" id="delErr"></p>
+        <div class="btnrow" style="margin:0"><button type="button" class="ghostbtn" data-act="del-cancel">Cancel</button><button type="submit" class="ghostbtn danger" style="font-weight:600">Delete forever</button></div>
+      </form>
     </div>
   </section>
 </main>
@@ -428,12 +488,30 @@ function renderCats(){const ms=som(Date.now());
   $('#catList').innerHTML=vis.length?vis.map(c=>{const m=S.entries.reduce((t,e)=>e.type==='out'&&e.cat===c.id&&e.ts>=ms?t+e.amount:t,0);
     return`<div class="cat"><span class="dot" style="background:${c.color}"></span><input value="${esc(c.name)}" data-cat="${esc(c.id)}" maxlength="24" aria-label="Category name"><small class="num">${esc(money(m))} this month</small><button class="ghostbtn danger" data-act="catdel" data-v="${esc(c.id)}">${catArm===c.id?'Remove?':'Remove'}</button></div>`}).join(''):'<div class="empty">No categories yet. Add one below.</div>';
   $('#cSw').innerHTML=PAL.map(p=>`<button type="button" data-act="sw" data-v="${p}" style="background:${p}" aria-label="Colour ${p}" aria-pressed="${p===newColor}"></button>`).join('');
+  renderAccount()}
+function initial(){const n=(user&&(user.displayName||user.email))||'';return isGuest()||!n?'G':n.trim()[0].toUpperCase()}
+function renderProfile(){if(!user)return;const g=isGuest();
+  $('#pAv').textContent=initial();
+  $('#pName').textContent=g?'Guest':(user.displayName||'Your profile');
+  $('#pEmail').textContent=g?'Not signed in with an email':(user.email||'');
+  const b=$('#pBadge');b.textContent=g?'Guest':user.emailVerified?'Email confirmed':'Email not confirmed';b.classList.toggle('warn',g||!user.emailVerified);
+  $('#pEntries').textContent=S.entries.length;
+  const first=S.entries.length?Math.min(...S.entries.map(e=>e.ts)):(user.metadata&&Date.parse(user.metadata.creationTime))||Date.now();
+  $('#pSince').textContent=fd(first,{month:'short',year:'numeric'});
+  $('#pCats').textContent=S.settings.cats.filter(c=>!c.hidden).length;
+  $('#pGuest').hidden=!g;$('#pNameCard').hidden=g;$('#pSecurity').hidden=g;
+  if(document.activeElement!==$('#pNameIn'))$('#pNameIn').value=user.displayName||'';
   if(document.activeElement!==$('#sCur'))$('#sCur').value=S.settings.cur;
   $('#sWs').innerHTML=DAYS.map((d,i)=>`<option value="${i}"${i===S.settings.ws?' selected':''}>${d}</option>`).join('');
+  $('#pKeep').checked=keepLoggedIn();
+  $('#delPassWrap').hidden=g;
+  $('#delText').textContent=g?"This deletes your guest session and everything you've logged in it. It can't be undone.":"This permanently deletes your account and every entry, category and setting in it. It can't be undone.";
   renderAccount()}
 function renderAccount(){const g=isGuest();
-  $('#guestCats').hidden=!g;$('#catsCard').hidden=g;$('#accUpgrade').hidden=!g;
+  $('#guestCats').hidden=!g;$('#catsCard').hidden=g;
+  const av=$('#avBtn');av.hidden=!user;av.textContent=initial();av.setAttribute('aria-current',view==='profile');
   $('#accText').textContent=!user?'':g?"You're using SeaSlate as a guest. Your entries are saved to this guest session on this device. Create an account to keep them safe if you lose your phone, use SeaSlate on other devices and make your own categories.":'Signed in as '+(user.email||'your account')+'. Your entries sync across all your devices.';
+  if(g)$('#accText').textContent="Logging out of a guest session loses access to everything in it. Create an account first if you want to keep it.";
   $('#logoutBtn').textContent=logoutArm?(g?'Log out and lose guest data?':'Tap again to log out'):'Log out';
   $('#guestChip').hidden=!g}
 $('#catList').addEventListener('change',e=>{const id=e.target.dataset.cat;if(!id)return;const c=S.settings.cats.find(x=>x.id===id),v=e.target.value.trim();if(c&&v&&v!==c.name){c.name=v.slice(0,24);putSettings()}else e.target.value=c?c.name:''});
@@ -446,9 +524,9 @@ $('#sCur').addEventListener('change',e=>{const v=e.target.value.trim().slice(0,4
 $('#sWs').addEventListener('change',e=>{S.settings.ws=+e.target.value;putSettings()});
 
 /* ---------- shell ---------- */
-function go(v){view=v;logoutArm=false;if(v!=='cats')catArm=null;for(const k of['overview','add','history','cats'])$('#v-'+k).hidden=k!==v;
+function go(v){view=v;logoutArm=false;if(v!=='cats')catArm=null;if(v!=='profile')delReset();for(const k of['overview','add','history','cats','profile'])$('#v-'+k).hidden=k!==v;
   document.querySelectorAll('nav [data-act=nav]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));window.scrollTo(0,0);render()}
-function render(){if(view==='overview')renderOverview();else if(view==='add')renderAdd();else if(view==='history')renderHistory();else renderCats()}
+function render(){if(view==='overview')renderOverview();else if(view==='add')renderAdd();else if(view==='history')renderHistory();else if(view==='profile')renderProfile();else renderCats()}
 let tt=null,undoFn=null;
 function toast(t,undo){$('#toastT').textContent=t;undoFn=undo||null;$('#toastB').hidden=!undo;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),undo?5000:2400)}
 $('#toastB').addEventListener('click',()=>{if(undoFn)undoFn();undoFn=null;$('#toast').classList.remove('on')});
@@ -467,6 +545,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='cancel'){editing=null;go('history')}
   else if(a==='del'&&editing){if(!delArm){delArm=true;renderAdd();return}const old=editing;editing=null;dropEntry(old.id);go('history');toast('Entry deleted',()=>putEntry(old))}
   else if(a==='sw'){newColor=v;renderCats()}
+  else if(a==='catdel'){if(catArm!==v){catArm=v;renderCats();return}const c=S.settings.cats.find(x=>x.id===v);if(c){c.hidden=true;catArm=null;if(aCat===c.id)aCat=null;putSettings();toast('Removed '+c.name+' (past entries keep it)',()=>{c.hidden=false;putSettings()})}}
+  else if(a==='pw-reset')pwReset(b)
+  else if(a==='del-start'){$('#delStart').hidden=true;$('#delForm').hidden=false;$('#delErr').textContent='';setTimeout(()=>{try{(isGuest()?$('#delSure'):$('#delPass')).focus()}catch(_){}},50)}
+  else if(a==='del-cancel')delReset()
   else if(a==='auth-email'){authMode='login';formKind='signin';showAuth('form')}
   else if(a==='auth-guest')startGuest(b)
   else if(a==='akind'){formKind=v;renderForm();$('#aErr1').textContent=''}
@@ -494,6 +576,7 @@ function renderForm(){const up=formKind==='signup';
   $('#aTitle').textContent=authMode==='upgrade'?(up?'Create your account':'Log in to your account'):(up?'Create your account':'Welcome back');
   $('#aNote').textContent=authMode==='upgrade'?(up?"Everything you've logged as a guest moves into your new account.":"Your guest entries will be added to this account."):(up?"We'll email you a link to confirm it's really you.":'');
   $('#aNote').hidden=!$('#aNote').textContent;
+  $('#aKeep').checked=keepLoggedIn();
   $('#aSubmit').textContent=up?'Create account':'Log in';$('#aForgot').hidden=up;
   $('#aPass').setAttribute('autocomplete',up?'new-password':'current-password')}
 function closeAuth(){document.body.classList.remove('authing');$('#v-auth').hidden=true;go(view==='add'?'overview':view)}
@@ -509,12 +592,13 @@ function friendly(e,fallback){const c=e&&e.code||'';
     'app/too-soon':"You've just been sent an email. Check your inbox and spam, or wait a little before asking for another.",'permission-denied':"SeaSlate's database rules blocked that. Check README step 3."};
   return M[c]||fallback||'Something went wrong. Try again.'}
 function busy(el,on){const f=el&&el.closest('form,.welcome');if(f)f.classList.toggle('busy',on)}
-async function startGuest(btn){busy(btn,true);try{await F.signInAnonymously(F.auth)}catch(e){$('#aErr0').textContent=friendly(e)}finally{busy(btn,false)}}
+async function startGuest(btn){busy(btn,true);try{await applyKeep(true);await F.signInAnonymously(F.auth)}catch(e){$('#aErr0').textContent=friendly(e)}finally{busy(btn,false)}}
 async function submitForm(){const email=$('#aEmail').value.trim(),pass=$('#aPass').value,err=$('#aErr1');err.textContent='';
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Enter a valid email address.';return}
   if(pass.length<6){err.textContent=formKind==='signup'?'Use a password with at least 6 characters.':'Enter your password.';return}
   busy($('#aForm'),true);
   try{
+    await applyKeep($('#aKeep').checked);
     if(formKind==='signup'){
       if(isGuest()){
         try{const r=await F.linkWithCredential(F.auth.currentUser,F.EmailAuthProvider.credential(email,pass));user=r.user}
@@ -551,13 +635,42 @@ async function mergeGuest(m){const me=user.uid;
   const base=d&&Array.isArray(d.cats)&&d.cats.length?d.cats:JSON.parse(JSON.stringify(DEF.cats));
   for(const c of m.settings.cats)if(!base.some(b=>b.id===c.id||String(b.name).toLowerCase()===c.name.toLowerCase()))base.push(c);
   await F.setDoc(F.doc(F.db,'users',me),{cats:base,cur:d&&d.cur||m.settings.cur,ws:d&&typeof d.ws==='number'?d.ws:m.settings.ws,updated:Date.now()},{merge:true})}
-async function onUser(u){const prev=user&&user.uid;user=u;logoutArm=false;
+async function onUser(u){document.body.classList.remove('booting');const prev=user&&user.uid;user=u;logoutArm=false;delReset();
   if(!u){stopData();$('#aEmail').value='';$('#aPass').value='';S.entries=[];S.settings=JSON.parse(JSON.stringify(DEF));loaded=false;authMode='login';showAuth('welcome');return}
   if(!u.isAnonymous&&!u.emailVerified){stopData();showAuth('verify');return}
   closeAuth();renderAccount();
   if(mergeFrom){const m=mergeFrom;mergeFrom=null;try{await mergeGuest(m);toast('Logged in. Your guest entries were added.')}catch(e){toast("Couldn't move your guest entries.")}}
   if(prev!==u.uid||!unsubs.length)startData()}
 $('#aForm').addEventListener('submit',e=>{e.preventDefault();submitForm()});
+
+/* ---------- profile: name, login persistence, password, delete ---------- */
+function keepLoggedIn(){try{return localStorage.getItem('seaslate-keep')!=='0'}catch(e){return true}}
+async function applyKeep(keep){try{localStorage.setItem('seaslate-keep',keep?'1':'0')}catch(e){}
+  try{await F.setPersistence(F.auth,keep?F.browserLocalPersistence:F.browserSessionPersistence)}catch(e){}}
+$('#pKeep').addEventListener('change',async e=>{await applyKeep(e.target.checked);toast(e.target.checked?"You'll stay logged in on this device":"You'll be logged out when you close the browser")});
+$('#pNameForm').addEventListener('submit',async e=>{e.preventDefault();const n=$('#pNameIn').value.trim().slice(0,40);
+  if(!user||isGuest())return;
+  try{await F.updateProfile(F.auth.currentUser,{displayName:n||null});user=F.auth.currentUser;$('#pNameIn').blur();renderProfile();toast(n?'Name saved':'Name removed')}
+  catch(err){toast(friendly(err,"Couldn't save your name. Try again."))}});
+async function pwReset(btn){if(!user||!user.email)return;btn.disabled=true;
+  try{const m=await mailer({type:'reset',email:user.email.toLowerCase()});if(!(m&&m.ok))await F.sendPasswordResetEmail(F.auth,user.email);toast('Reset email sent to '+user.email)}
+  catch(err){toast(friendly(err))}finally{setTimeout(()=>{btn.disabled=false},30000)}}
+function delReset(){const f=$('#delForm');if(!f)return;f.hidden=true;$('#delStart').hidden=false;$('#delPass').value='';$('#delSure').checked=false;$('#delErr').textContent=''}
+$('#delForm').addEventListener('submit',async e=>{e.preventDefault();const err=$('#delErr');err.textContent='';
+  if(!$('#delSure').checked){err.textContent='Tick the box to confirm.';return}
+  const u=F.auth.currentUser;if(!u)return;const g=u.isAnonymous;
+  if(!g&&!$('#delPass').value){err.textContent='Enter your password.';return}
+  busy($('#delForm'),true);
+  try{
+    if(!g)await F.reauthenticateWithCredential(u,F.EmailAuthProvider.credential(u.email,$('#delPass').value));
+    const ids=S.entries.map(x=>x.id);
+    for(let i=0;i<ids.length;i+=400){const bt=F.writeBatch(F.db);for(const id of ids.slice(i,i+400))bt.delete(F.doc(F.db,'users',u.uid,'entries',id));await bt.commit()}
+    await F.deleteDoc(F.doc(F.db,'users',u.uid)).catch(()=>{});
+    stopData();
+    try{await F.deleteUser(u)}catch(x){await F.signOut(F.auth)}
+    toast('Your account has been deleted')}
+  catch(x){err.textContent=x&&x.code==='auth/requires-recent-login'?'For safety, log out and back in, then try again.':friendly(x)}
+  finally{busy($('#delForm'),false)}});
 async function silentVerifyCheck(){if(authStepNow!=='verify'||!F||!F.auth.currentUser||$('#v-auth').hidden)return;
   try{await F.auth.currentUser.reload();const u=F.auth.currentUser;if(u&&u.emailVerified){await u.getIdToken(true);toast('Email confirmed. Welcome to SeaSlate.');onUser(u)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')silentVerifyCheck()});
@@ -565,7 +678,7 @@ setInterval(silentVerifyCheck,8000);
 
 /* ---------- start ---------- */
 render();
-function noConfig(msg){showAuth('welcome');$('#aCfg').hidden=false;if(msg)$('#aCfg').textContent=msg;document.querySelectorAll('#aWelcome button').forEach(b=>b.disabled=true)}
+function noConfig(msg){document.body.classList.remove('booting');showAuth('welcome');$('#aCfg').hidden=false;if(msg)$('#aCfg').textContent=msg;document.querySelectorAll('#aWelcome button').forEach(b=>b.disabled=true)}
 function boot(){if(F)return;F=window.FB;
   F.onAuthStateChanged(F.auth,u=>onUser(u));
   window.addEventListener('beforeunload',stopData)}
