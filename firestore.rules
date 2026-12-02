@@ -1,0 +1,50 @@
+rules_version = '2';
+
+// SeaSlate's privacy rules.
+// Paste this into Firebase console → Firestore Database → Rules, then press Publish.
+//
+// - Each person (guests included) can only read and write their own data.
+// - Email accounts must have confirmed their email first.
+// - Entries must look like real SeaSlate entries (right types, sensible sizes).
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(userId) {
+      return request.auth != null
+        && request.auth.uid == userId
+        && (request.auth.token.firebase.sign_in_provider == 'anonymous'
+            || request.auth.token.email_verified == true);
+    }
+
+    function validEntry() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['type', 'amount', 'cat', 'note', 'ts'])
+        && d.type in ['in', 'out']
+        && d.amount is number && d.amount > 0 && d.amount < 1000000000
+        && d.cat is string && d.cat.size() <= 40
+        && d.note is string && d.note.size() <= 80
+        && d.ts is number;
+    }
+
+    function validSettings() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['cats', 'cur', 'ws', 'updated'])
+        && (!('cats' in d) || (d.cats is list && d.cats.size() <= 100))
+        && (!('cur' in d) || (d.cur is string && d.cur.size() <= 4))
+        && (!('ws' in d) || (d.ws is int && d.ws >= 0 && d.ws <= 6));
+    }
+
+    // Settings: categories, currency symbol, week start day
+    match /users/{userId} {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId) && validSettings();
+
+      // Spending and money-in entries
+      match /entries/{entryId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && validEntry();
+      }
+    }
+  }
+}

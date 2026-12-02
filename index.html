@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SeaSlate">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>SeaSlate</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CclipPath id='f'%3E%3Ccircle cx='32' cy='32' r='32'/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='32' fill='%230f766e'/%3E%3Cg clip-path='url(%23f)'%3E%3Cpath d='M-4 47 Q0.5 43.5 5.0 47 T14 47 T23 47 T32 47 T41 47 T50 47 T59 47 T68 47 T77 47 V70 H-4Z' fill='%23d4eeea' opacity='.55'/%3E%3Cpath d='M-4 53 Q-0.5 50 3.0 53 T10 53 T17 53 T24 53 T31 53 T38 53 T45 53 T52 53 T59 53 T66 53 T73 53 V70 H-4Z' fill='%23d4eeea'/%3E%3C/g%3E%3Ctext x='31' y='43' font-family='EB Garamond,Georgia,serif' font-style='italic' font-weight='600' text-anchor='middle' font-size='36' fill='white'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=EB+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, personal, quiet confidence — a pocket notebook, not a bank.
+   IDEA: a tide chart — money comes in weekly, flows out daily.
+   PICTURE: the weekly net figure and the spending line are the picture.
+   COLOUR and TYPE: white with deep teal; one warm tone only for "over". Figtree.
+   LAYOUT: single phone column, bottom tab bar, centred on wide screens. */
+:root{color-scheme:light dark;
+--bg:light-dark(#e3f0ec,#0b1615);--soft:light-dark(#ffffff,#12201e);--line:light-dark(#d2e3df,#20322f);
+--ink:light-dark(#0e2926,#e2eeeb);--mute:light-dark(#5a736f,#8ea7a2);
+--teal:light-dark(#0f766e,#2ec4b0);--tealsoft:light-dark(#d4eeea,#163833);--on:light-dark(#ffffff,#03201c);
+--warm:light-dark(#b4533c,#e58f78)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.app{max-width:520px;margin:0 auto;padding:20px 18px 112px}
+h1{margin:0;display:flex;align-items:center;gap:9px;font-weight:400}
+.mark{width:34px;height:34px;flex:none}
+.slide{animation:slide linear infinite}.s1{animation-duration:14s;--d:-200px}.s2{animation-duration:9s;--d:-160px}
+.m1{animation-duration:6s;--d:-20px}.m2{animation-duration:4s;--d:-16px}
+.bob{animation:bob ease-in-out infinite alternate}.b1{animation-duration:6s}.b2{animation-duration:4.5s;animation-delay:-2s}
+@keyframes slide{to{transform:translateX(var(--d))}}
+@keyframes bob{from{transform:translateY(-5px)}to{transform:translateY(6px)}}
+.word{font-family:'EB Garamond',Garamond,Georgia,serif;font-style:italic;font-weight:600;font-size:44px;letter-spacing:.01em;line-height:1;color:var(--teal);padding:0 4px 0 0;transform:translateY(.06em)}
+h2{font-size:17px;font-weight:600;margin:0 0 12px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.note{font-size:13px;color:var(--mute)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.card{background:var(--soft);border-radius:20px;padding:18px;box-shadow:0 1px 2px rgb(15 60 55 / .06)}
+.gap{height:22px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.net{background:var(--teal);color:var(--on);border-radius:24px;padding:18px 18px 20px;position:relative;overflow:hidden;isolation:isolate}
+.waves{position:absolute;left:0;right:0;bottom:0;width:100%;height:120px;z-index:-1;pointer-events:none;overflow:visible}
+.nethead{display:flex;align-items:center;justify-content:space-between}
+.nethead button{width:44px;height:44px;border-radius:50%;color:var(--on);font-size:22px;line-height:1}
+.nethead button:disabled{opacity:.3;cursor:default}
+.nethead .mid{text-align:center;font-size:14px;opacity:.85}
+.netbig{font-size:clamp(40px,12vw,52px);font-weight:700;line-height:1.05;text-align:center;margin:10px 0 2px;letter-spacing:-.02em}
+.netlbl{text-align:center;font-size:14px;opacity:.8}
+.inout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.inout div{background:color-mix(in srgb,var(--on) 14%,transparent);border-radius:14px;padding:10px 12px}
+.inout span{display:block;font-size:13px;opacity:.85}.inout b{font-size:19px;font-weight:600}
+.meter{height:6px;border-radius:6px;background:color-mix(in srgb,var(--on) 22%,transparent);margin-top:14px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--on);border-radius:6px;transition:width .4s}
+.meter.over i{background:#ffd2c4}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:left;min-height:64px}
+.tile span{display:block;font-size:13px;color:var(--mute)}
+.tile b{display:block;font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.tile[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}.tile[aria-pressed=true] span{color:inherit;opacity:.85}
+.chhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 6px}
+.readout{font-size:14px;color:var(--mute);min-height:21px}.readout b{color:var(--ink);font-weight:600}
+.seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:3px;flex:none}
+.seg button{padding:6px 12px;border-radius:9px;font-size:14px;color:var(--mute);min-height:34px}
+.seg button[aria-pressed=true]{background:var(--tealsoft);color:var(--ink);font-weight:600}
+.fig{position:relative;height:190px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;touch-action:pan-y}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.rows{display:grid;gap:12px}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px}
+.crow .bar{grid-column:1/-1;height:6px;border-radius:6px;background:var(--bg)}.crow .bar i{display:block;height:100%;border-radius:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:0;flex:none}
+.empty{color:var(--mute);font-size:15px;padding:8px 0}
+/* add */
+.field{display:block;margin-bottom:18px}.field>span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.amt{display:flex;align-items:center;gap:6px;border-bottom:2px solid var(--line);padding-bottom:4px}
+.amt:focus-within{border-color:var(--teal)}
+.amt em{font-style:normal;font-size:28px;color:var(--mute)}
+.amt input{border:0;background:none;font-size:40px;font-weight:700;width:100%;outline:none;padding:0}
+.txt{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:12px 14px;font-size:16px;min-height:48px}
+.txt:focus{outline:2px solid var(--teal);outline-offset:-1px;border-color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;font-size:15px;background:var(--soft);display:inline-flex;align-items:center}
+.chip[aria-pressed=true]{background:var(--tealsoft);border-color:var(--teal);font-weight:600}
+.chip.ghost{color:var(--teal);border-style:dashed}
+.primary{width:100%;min-height:52px;border-radius:14px;background:var(--teal);color:var(--on);font-weight:600;font-size:17px}
+.primary:disabled{opacity:.45;cursor:default}
+.ghostbtn{min-height:44px;padding:0 14px;border-radius:12px;color:var(--mute)}
+.danger{color:var(--warm)}
+.btnrow{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+/* history */
+.filters{display:grid;gap:10px;margin-bottom:16px}
+.frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sel{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:0 12px;min-height:40px;font-size:15px;flex:1}
+.day{margin-bottom:18px}
+.dayh{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);padding:0 2px 6px;border-bottom:1px solid var(--line)}
+.ent{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 2px;border-bottom:1px solid var(--line);min-height:56px}
+.ent .t{flex:1;overflow:hidden}.ent .t b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ent .t span{font-size:13px;color:var(--mute)}
+.ent .a{font-weight:600}.ent .a.in{color:var(--teal)}
+/* categories */
+.cat{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.cat input{flex:1;border:0;background:none;font-size:16px;padding:8px 0;min-height:40px}
+.cat input:focus{outline:none;border-bottom:1px solid var(--teal)}
+.cat small{color:var(--mute);font-size:13px;white-space:nowrap}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.sw button{width:32px;height:32px;border-radius:50%;border:3px solid transparent}
+.sw button[aria-pressed=true]{border-color:var(--ink)}
+.set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0}
+.set .sel{flex:none;width:140px}
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+nav .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);align-items:center}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--mute);min-height:52px;justify-content:center}
+nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current=true]{color:var(--teal);font-weight:600}
+nav .add span.pl{width:48px;height:48px;border-radius:16px;background:var(--teal);color:var(--on);display:grid;place-items:center}
+nav .add span.pl svg{stroke-width:2.4}
+.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;opacity:0;pointer-events:none;transition:.2s;font-size:15px;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{color:var(--tealsoft);font-weight:600;min-height:36px;padding:0 6px}
+[hidden]{display:none!important}
+.app{padding-top:max(20px,env(safe-area-inset-top))}
+body.authing nav,body.authing .top,body.authing .app>section:not(#v-auth){display:none!important}
+.auth{min-height:calc(100vh - 60px);display:flex;flex-direction:column;gap:22px;justify-content:center;padding:20px 0 40px}
+.hero{padding:34px 22px 64px;text-align:center}
+.hero .word{color:var(--on);font-size:64px}
+.hero p{margin:10px 0 0;font-size:17px;opacity:.9}
+.auth form,.auth .welcome{display:grid;gap:12px}
+.auth h2{font-size:20px;margin:0}
+.secbtn{width:100%;min-height:52px;border-radius:14px;background:var(--soft);border:1px solid var(--line);font-weight:600;font-size:17px;color:var(--ink)}
+.err{color:var(--warm);font-size:14px;margin:0;min-height:20px}
+.code{font-size:26px;letter-spacing:.3em;text-align:center;font-variant-numeric:tabular-nums}
+.linkbtn{color:var(--teal);font-weight:600;min-height:44px;padding:0 4px}
+.chipbtn{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--ink);min-height:34px}
+.chipbtn b{color:var(--teal);font-weight:600}
+.busy{opacity:.6;pointer-events:none}
+.cal{margin-top:12px;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:12px}
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.calh b{font-weight:600}
+.calh button{width:40px;height:40px;border-radius:50%;font-size:20px;color:var(--teal)}
+.calh button:disabled{opacity:.25;cursor:default}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.calg span{font-size:12px;color:var(--mute);padding:4px 0}
+.calg button{aspect-ratio:1;max-height:44px;width:100%;border-radius:50%;font-size:15px;font-variant-numeric:tabular-nums}
+.calg button:hover:not(:disabled){background:var(--tealsoft)}
+.calg button.td{box-shadow:inset 0 0 0 1.5px var(--teal);color:var(--teal);font-weight:600}
+.calg button[aria-pressed=true],.calg button[aria-pressed=true]:hover{background:var(--teal);color:var(--on);font-weight:600;box-shadow:none}
+.calg button:disabled{color:var(--line);cursor:default}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:479px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:0;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 6px;padding:12px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="top"><h1 aria-label="SeaSlate"><span class="word">SeaSlate</span></h1><span id="topRight"><span class="note" id="status"></span><button class="chipbtn" id="guestChip" data-act="upgrade" hidden>Guest · <b>Save my data</b></button></span></div>
+
+  <!-- AUTH -->
+  <section id="v-auth" hidden>
+    <div class="auth">
+      <div class="net hero"><svg class="waves" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><g class="bob b1"><path class="slide s1" d="M0 68 Q50.0 54 100.0 68 T200 68 T300 68 T400 68 T500 68 T600 68 T700 68 T800 68 V140 H0Z" fill="var(--on)" opacity=".08"/></g><g class="bob b2"><path class="slide s2" d="M0 90 Q40.0 80 80.0 90 T160 90 T240 90 T320 90 T400 90 T480 90 T560 90 T640 90 T720 90 T800 90 V140 H0Z" fill="var(--on)" opacity=".09"/></g></svg><div class="word">SeaSlate</div><p>See where your money goes, week by week.</p></div>
+      <div class="welcome" id="aWelcome">
+        <p class="err" id="aCfg" hidden>SeaSlate isn't connected to Firebase yet. Paste your Firebase config into config.js (see the README).</p>
+        <button class="primary" data-act="auth-email">Continue with email</button>
+        <button class="secbtn" data-act="auth-guest" id="guestBtn">Continue as guest</button>
+        <p class="note">Guests can start logging straight away. Your entries are saved, and you can create an account later to keep them on all your devices and make your own categories.</p>
+        <p class="err" id="aErr0"></p>
+      </div>
+      <form id="aForm" autocomplete="on" hidden novalidate>
+        <h2 id="aTitle">Welcome back</h2>
+        <div class="seg" id="aKind" style="width:max-content"><button type="button" data-act="akind" data-v="signin" aria-pressed="true">Log in</button><button type="button" data-act="akind" data-v="signup" aria-pressed="false">Sign up</button></div>
+        <p class="note" id="aNote"></p>
+        <label class="field" style="margin:0"><span>Email</span><input class="txt" id="aEmail" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"></label>
+        <label class="field" style="margin:0"><span>Password</span><input class="txt" id="aPass" type="password" autocomplete="current-password" placeholder="At least 6 characters"></label>
+        <button class="primary" type="submit" id="aSubmit">Log in</button>
+        <p class="err" id="aErr1"></p>
+        <div class="btnrow" style="margin:0"><button type="button" class="ghostbtn" data-act="auth-back">Back</button><button type="button" class="linkbtn" data-act="auth-forgot" id="aForgot">Forgot password?</button></div>
+      </form>
+      <div class="welcome" id="aVerify" hidden>
+        <h2>Confirm your email</h2>
+        <p style="margin:0" id="aVerifyNote"></p>
+        <button class="primary" data-act="auth-verified">I've confirmed it</button>
+        <p class="err" id="aErr2"></p>
+        <div class="btnrow" style="margin:0"><button type="button" class="ghostbtn danger" data-act="logout-now">Log out</button><button type="button" class="linkbtn" data-act="auth-resend">Resend email</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section id="v-overview">
+    <div class="net"><svg class="waves" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><g class="bob b1"><path class="slide s1" d="M0 68 Q50.0 54 100.0 68 T200 68 T300 68 T400 68 T500 68 T600 68 T700 68 T800 68 V140 H0Z" fill="var(--on)" opacity=".08"/></g><g class="bob b2"><path class="slide s2" d="M0 90 Q40.0 80 80.0 90 T160 90 T240 90 T320 90 T400 90 T480 90 T560 90 T640 90 T720 90 T800 90 V140 H0Z" fill="var(--on)" opacity=".09"/></g></svg>
+      <div class="nethead">
+        <button data-act="wk" data-d="-1" aria-label="Previous week">‹</button>
+        <div class="mid"><div id="wkName">This week</div><div id="wkRange" class="num"></div></div>
+        <button data-act="wk" data-d="1" aria-label="Next week" id="wkNext">›</button>
+      </div>
+      <div class="netbig num" id="netBig">$0</div>
+      <div class="netlbl">Net for the week</div>
+      <div class="inout"><div><span>Money in</span><b class="num" id="wkIn">$0</b></div><div><span>Spent</span><b class="num" id="wkOut">$0</b></div></div>
+      <div class="meter" id="meter" title="Spent as a share of money in"><i style="width:0"></i></div>
+    </div>
+    <div class="gap"></div>
+    <div class="card">
+      <h2>Spending</h2>
+      <div class="tiles" id="tiles"></div>
+      <div class="chhead"><div class="readout" id="readout"></div>
+        <div class="seg"><button data-act="ctype" data-v="line" aria-pressed="true">Line</button><button data-act="ctype" data-v="bar" aria-pressed="false">Bars</button></div></div>
+      <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Spending over time"></svg></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="gap"></div>
+    <div class="card"><h2 id="catTitle">By category</h2><div class="rows" id="catRows"></div></div>
+  </section>
+
+  <!-- ADD -->
+  <section id="v-add" hidden>
+    <h2 id="addTitle" style="font-size:20px">Add</h2>
+    <div class="seg" style="margin-bottom:22px"><button data-act="atype" data-v="out" aria-pressed="true">Spent</button><button data-act="atype" data-v="in" aria-pressed="false">Money in</button></div>
+    <form id="addForm" autocomplete="off">
+      <label class="field"><span>Price</span><div class="amt"><em id="curSym">$</em><input id="fAmt" inputmode="decimal" placeholder="0" aria-label="Amount"></div></label>
+      <div class="field" id="catField"><span>Category</span><div class="chips" id="fCats"></div></div>
+      <label class="field"><span id="noteLbl">What was it for?</span><input class="txt" id="fNote" maxlength="80" placeholder="e.g. Lunch with friends"></label>
+      <div class="field"><span>Date</span><div class="chips" id="fDays"></div><div class="cal" id="fCal" hidden></div></div>
+      <p class="note" id="whenNote"></p>
+      <button class="primary" id="saveBtn" type="submit">Save</button>
+      <div class="btnrow" id="editBtns" hidden><button type="button" class="ghostbtn" data-act="cancel">Cancel</button><button type="button" class="ghostbtn danger" data-act="del" id="delBtn">Delete</button></div>
+    </form>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="v-history" hidden>
+    <div class="filters">
+      <input class="txt" id="hSearch" placeholder="Search notes" aria-label="Search notes">
+      <div class="frow">
+        <div class="seg" id="hTypes"><button data-act="htype" data-v="all" aria-pressed="true">All</button><button data-act="htype" data-v="out" aria-pressed="false">Spent</button><button data-act="htype" data-v="in" aria-pressed="false">In</button></div>
+        <select class="sel" id="hCat" aria-label="Filter by category"></select>
+      </div>
+      <div class="note" id="hSum"></div>
+    </div>
+    <div id="hList"></div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section id="v-cats" hidden>
+    <div class="card" id="guestCats" hidden><h2>Make your own categories</h2>
+      <p style="margin:0 0 16px">Create a free account to add, rename and colour your own categories. Everything you've logged as a guest comes with you.</p>
+      <button class="primary" data-act="upgrade">Create an account</button></div>
+    <div class="card" id="catsCard"><h2>Your categories</h2><div id="catList"></div>
+      <form id="catForm" style="margin-top:16px" autocomplete="off">
+        <input class="txt" id="cName" maxlength="24" placeholder="New category name" aria-label="New category name">
+        <div class="sw" id="cSw"></div>
+        <button class="primary" type="submit">Add category</button>
+      </form>
+    </div>
+    <div class="gap"></div>
+    <div class="card"><h2>Settings</h2>
+      <div class="set"><label for="sCur">Currency symbol</label><input class="sel" id="sCur" maxlength="4"></div>
+      <div class="set"><label for="sWs">Week starts on</label><select class="sel" id="sWs"></select></div>
+    </div>
+    <div class="gap"></div>
+    <div class="card"><h2>Account</h2>
+      <p id="accText" style="margin:0 0 14px"></p>
+      <button class="primary" data-act="upgrade" id="accUpgrade" hidden>Create an account</button>
+      <div class="btnrow"><span></span><button class="ghostbtn danger" data-act="logout" id="logoutBtn">Log out</button></div>
+    </div>
+  </section>
+</main>
+
+<nav><div class="in">
+  <button data-act="nav" data-v="overview" aria-current="true"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 7-9"/><path d="M3 21h18"/></svg>Overview</button>
+  <button data-act="nav" data-v="history"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>History</button>
+  <button data-act="nav" data-v="add" class="add" aria-label="Add"><span class="pl"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+  <button data-act="nav" data-v="cats"><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg>Categories</button>
+</div></nav>
+<div class="toast" id="toast" role="status"><span id="toastT"></span><button id="toastB" hidden>Undo</button></div>
+
+<script src="config.js"></script>
+<script type="module" src="firebase.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PAL=['#0f766e','#14b8a6','#0891b2','#4f7fe0','#8b7cf6','#c25a8a','#d97757','#e0a030','#7a9e3b','#6b7a78'];
+const DEF={cats:[{id:'food',name:'Food',color:'#0f766e'},{id:'transport',name:'Transport',color:'#0891b2'},{id:'shopping',name:'Shopping',color:'#8b7cf6'},{id:'fun',name:'Fun',color:'#d97757'},{id:'bills',name:'Bills',color:'#e0a030'},{id:'other',name:'Other',color:'#6b7a78'}],cur:'$',ws:1};
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+let S={settings:JSON.parse(JSON.stringify(DEF)),entries:[]};
+let F=null,user=null,loaded=false,authMode='login',formKind='signin',mergeFrom=null,logoutArm=false,unsubs=[],view='overview',period='week',weekOff=0,ctype='line',hType='all',hCat='all',editing=null,aType='out',aCat=null,newColor=PAL[1],delArm=false,catArm=null,chart=null,aDay=0,aPick=false,calM=0;
+
+/* ---------- storage (Firebase Firestore) ---------- */
+function clean(v){if(!v)return null;const a=Number(v.amount),t=Number(v.ts);if(!isFinite(a)||!isFinite(t))return null;return{id:String(v.id),type:v.type==='in'?'in':'out',amount:a,cat:String(v.cat||''),note:String(v.note||''),ts:t}}
+function applySettings(st){if(!st)return;S.settings={cats:Array.isArray(st.cats)&&st.cats.length?st.cats.map(c=>({id:String(c.id),name:String(c.name),color:/^#[0-9a-f]{6}$/i.test(c.color)?c.color:'#6b7a78',hidden:!!c.hidden})):JSON.parse(JSON.stringify(DEF.cats)),cur:typeof st.cur==='string'?st.cur.slice(0,4):'$',ws:[0,1,2,3,4,5,6].includes(st.ws)?st.ws:1}}
+const saveFail=e=>toast(friendly(e,"Couldn't save. It will retry when you're back online."));
+const entryRef=id=>F.doc(F.db,'users',user.uid,'entries',id);
+const row=e=>({type:e.type,amount:e.amount,cat:e.cat,note:e.note,ts:e.ts});
+function putEntry(e){if(!user)return;const i=S.entries.findIndex(x=>x.id===e.id);if(i>=0)S.entries[i]=e;else S.entries.push(e);render();
+  F.setDoc(entryRef(e.id),row(e)).catch(saveFail)}
+function dropEntry(id){if(!user)return;S.entries=S.entries.filter(x=>x.id!==id);render();F.deleteDoc(entryRef(id)).catch(saveFail)}
+function putSettings(){render();if(!user)return;const st=S.settings;
+  F.setDoc(F.doc(F.db,'users',user.uid),{cats:st.cats,cur:st.cur,ws:st.ws,updated:Date.now()},{merge:true}).catch(saveFail)}
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10));
+function stopData(){unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[]}
+function startData(){stopData();const me=user.uid;loaded=false;S.entries=[];S.settings=JSON.parse(JSON.stringify(DEF));status('Loading…');render();
+  let gotE=false;const t=setTimeout(()=>{if(!gotE)status("Can't reach SeaSlate's server yet. Still trying…")},10000);
+  unsubs.push(F.onSnapshot(F.doc(F.db,'users',me),s=>{if(!user||user.uid!==me)return;S.settings=JSON.parse(JSON.stringify(DEF));if(s.exists())applySettings(s.data());render()},e=>status("Couldn't load your settings.")));
+  unsubs.push(F.onSnapshot(F.query(F.collection(F.db,'users',me,'entries'),F.orderBy('ts','desc')),s=>{if(!user||user.uid!==me)return;gotE=true;clearTimeout(t);
+    S.entries=s.docs.map(d=>clean({...d.data(),id:d.id})).filter(Boolean);loaded=true;status('');render()},
+    e=>{clearTimeout(t);loaded=true;status("Couldn't load your entries.");render()}))}
+
+/* ---------- dates & money ---------- */
+const sod=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
+const addD=(t,n)=>{const d=new Date(t);d.setDate(d.getDate()+n);return d.getTime()};
+const sow=t=>{const d=new Date(sod(t));return addD(d.getTime(),-((d.getDay()-S.settings.ws+7)%7))};
+const som=t=>{const d=new Date(t);return new Date(d.getFullYear(),d.getMonth(),1).getTime()};
+const addM=(t,n)=>{const d=new Date(t);return new Date(d.getFullYear(),d.getMonth()+n,1).getTime()};
+const sum=(a,b,type)=>S.entries.reduce((s,e)=>e.type===type&&e.ts>=a&&e.ts<b?s+e.amount:s,0);
+const nf=new Intl.NumberFormat(undefined,{maximumFractionDigits:2}),cf=new Intl.NumberFormat(undefined,{notation:'compact',maximumFractionDigits:1});
+const money=(n,sign)=>(n<0?'−':sign&&n>0?'+':'')+S.settings.cur+nf.format(Math.abs(n));
+const fd=(t,o)=>new Date(t).toLocaleDateString(undefined,o);
+const catOf=id=>S.settings.cats.find(c=>c.id===id)||{name:'Uncategorised',color:'#9aa9a6'};
+
+/* ---------- overview ---------- */
+function ranges(){const now=Date.now();return{
+  day:[sod(now),addD(sod(now),1),'Today'],week:[sow(now),addD(sow(now),7),'This week'],
+  month:[som(now),addM(now,1),'This month'],all:[-Infinity,Infinity,'All time']}}
+function chartData(){const now=Date.now(),L=[],out=[],inc=[];let pts=[];
+  if(period==='day'){for(let i=13;i>=0;i--){const a=addD(sod(now),-i);pts.push([a,addD(a,1),fd(a,{weekday:'short',day:'numeric'}),i===0?'Today':fd(a,{weekday:'short',day:'numeric',month:'short'})])}}
+  else if(period==='week'){for(let i=11;i>=0;i--){const a=addD(sow(now),-7*i);pts.push([a,addD(a,7),fd(a,{day:'numeric',month:'short'}),i===0?'This week':'Week of '+fd(a,{day:'numeric',month:'short'})])}}
+  else{let first=period==='month'?addM(now,-11):S.entries.length?som(Math.min(...S.entries.map(e=>e.ts))):som(now);if(period==='all'&&first>addM(now,-1))first=addM(now,-1);
+    for(let a=som(first);a<=som(now);a=addM(a,1))pts.push([a,addM(a,1),fd(a,{month:'short'}),fd(a,{month:'long',year:'numeric'})])}
+  for(const p of pts){L.push(p[2]);out.push(sum(p[0],p[1],'out'));inc.push(sum(p[0],p[1],'in'))}
+  return{L,full:pts.map(p=>p[3]),out,inc,showIn:period!=='day'&&inc.some(v=>v>0)}}
+function renderOverview(){const now=Date.now();
+  const ws=addD(sow(now),7*weekOff),we=addD(ws,7),i=sum(ws,we,'in'),o=sum(ws,we,'out'),n=i-o;
+  $('#wkName').textContent=weekOff===0?'This week':weekOff===-1?'Last week':Math.abs(weekOff)+' weeks ago';
+  $('#wkRange').textContent=fd(ws,{day:'numeric',month:'short'})+' – '+fd(addD(we,-1),{day:'numeric',month:'short'});
+  $('#wkNext').disabled=weekOff>=0;
+  $('#netBig').textContent=money(n,true);$('#wkIn').textContent=money(i);$('#wkOut').textContent=money(o);
+  const m=$('#meter');m.classList.toggle('over',o>i);m.firstElementChild.style.width=(i>0?Math.min(100,o/i*100):o>0?100:0)+'%';
+  const R=ranges();
+  $('#tiles').innerHTML=['day','week','month','all'].map(k=>`<button class="tile" data-act="period" data-v="${k}" aria-pressed="${k===period}"><span>${R[k][2]}</span><b class="num">${esc(money(sum(R[k][0],R[k][1],'out')))}</b></button>`).join('');
+  chart=chartData();drawChart();setReadout(chart.L.length-1);
+  $('#legend').innerHTML=`<span><i style="background:var(--teal)"></i>Spent</span>`+(chart.showIn?`<span><i style="background:var(--mute)"></i>Money in</span>`:'');
+  const [a,b,lbl]=R[period],by={};let tot=0;
+  for(const e of S.entries)if(e.type==='out'&&e.ts>=a&&e.ts<b){by[e.cat]=(by[e.cat]||0)+e.amount;tot+=e.amount}
+  $('#catTitle').textContent='By category · '+lbl.toLowerCase();
+  const rows=Object.entries(by).sort((x,y)=>y[1]-x[1]);
+  $('#catRows').innerHTML=rows.length?rows.map(([id,v])=>{const c=catOf(id),p=v/tot*100;return`<div class="crow"><span><span class="dot" style="background:${c.color}"></span>${esc(c.name)}</span><span class="num">${esc(money(v))} <span class="note">${Math.round(p)}%</span></span><div class="bar"><i style="width:${p}%;background:${c.color}"></i></div></div>`}).join('')
+    :`<div class="empty">${S.entries.length?'No spending '+(period==='all'?'yet':lbl.toLowerCase()==='today'?'today':'in '+lbl.toLowerCase())+'.':'Nothing logged yet. Tap + to add a purchase or your pay.'}</div>`}
+function setReadout(i){if(!chart)return;const o=chart.out[i]||0,n=chart.inc[i]||0;
+  $('#readout').innerHTML=`${esc(chart.full[i]||'')} · <b class="num">${esc(money(o))}</b> spent`+(chart.showIn?` · <span class="num">${esc(money(n))}</span> in`:'')}
+function nice(v){if(v<=0)return 10;const p=10**Math.floor(Math.log10(v)),m=v/p;return(m<=1?1:m<=2?2:m<=5?5:10)*p}
+function drawChart(){const s=$('#chart');if(!chart||!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const {L,out,inc,showIn}=chart,n=L.length,pl=44,pr=8,pt=10,pb=24,cw=W-pl-pr,ch=H-pt-pb;
+  const mx=nice(Math.max(...out,...(showIn?inc:[0]))),Y=v=>pt+ch-(v/mx)*ch,X=i=>pl+(n===1?cw/2:ctype==='bar'?(i+.5)*cw/n:i*cw/(n-1));
+  let g='';for(const f of[0,.5,1]){const y=Y(mx*f);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="12" fill="var(--mute)">${esc(cf.format(mx*f))}</text>`}
+  const step=Math.ceil(n/(W<420?4:6));for(let i=0;i<n;i++)if((n-1-i)%step===0)g+=`<text x="${X(i)}" y="${H-6}" text-anchor="${i===0&&ctype==='line'?'start':i===n-1&&ctype==='line'?'end':'middle'}" font-size="12" fill="var(--mute)">${esc(L[i])}</text>`;
+  if(ctype==='bar'){const bw=Math.max(3,Math.min(26,cw/n*(showIn?.36:.6)));
+    for(let i=0;i<n;i++){const x=X(i);if(showIn)g+=`<rect x="${x-bw-1}" y="${Y(inc[i])}" width="${bw}" height="${Y(0)-Y(inc[i])}" rx="3" fill="var(--mute)" opacity=".45"/>`;
+      g+=`<rect x="${showIn?x+1:x-bw/2}" y="${Y(out[i])}" width="${bw}" height="${Y(0)-Y(out[i])}" rx="3" fill="var(--teal)"/>`}}
+  else{const path=a=>a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('');
+    if(showIn)g+=`<path d="${path(inc)}" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="4 4" opacity=".8"/>`;
+    g+=`<path d="${path(out)}L${X(n-1)} ${Y(0)}L${X(0)} ${Y(0)}Z" fill="var(--teal)" opacity=".1"/><path d="${path(out)}" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linejoin="round"/>`;
+    g+=`<circle cx="${X(n-1)}" cy="${Y(out[n-1])}" r="4.5" fill="var(--teal)"/>`}
+  g+=`<line id="cur" x1="0" x2="0" y1="${pt}" y2="${pt+ch}" stroke="var(--teal)" opacity="0"/>`;
+  for(let i=0;i<n;i++){const w=cw/Math.max(n-(ctype==='line'?1:0),1),x=ctype==='line'?X(i)-w/2:pl+i*w;g+=`<rect data-i="${i}" x="${x}" y="${pt}" width="${w}" height="${ch}" fill="transparent"/>`}
+  s.innerHTML=g}
+const fig=$('#chart');
+fig.addEventListener('pointermove',e=>{const i=e.target.dataset&&e.target.dataset.i;if(i==null)return;setReadout(+i);const c=$('#cur'),r=e.target;if(c){const x=+r.getAttribute('x')+ +r.getAttribute('width')/2;c.setAttribute('x1',x);c.setAttribute('x2',x);c.setAttribute('opacity',.35)}});
+fig.addEventListener('pointerleave',()=>{if(chart)setReadout(chart.L.length-1);const c=$('#cur');if(c)c.setAttribute('opacity',0)});
+const ro=new ResizeObserver(drawChart);ro.observe($('#fig'));
+
+/* ---------- add / edit ---------- */
+function openAdd(entry){editing=entry||null;delArm=false;aDay=sod(entry?entry.ts:Date.now());aPick=false;calM=som(aDay);aType=entry?entry.type:'out';aCat=entry?entry.cat:null;
+  $('#fAmt').value=entry?String(entry.amount):'';$('#fNote').value=entry?entry.note:'';go('add');setTimeout(()=>{try{$('#fAmt').focus()}catch(e){}},50)}
+function renderAdd(){$('#addTitle').textContent=editing?'Edit entry':aType==='out'?'Add a spend':'Add money in';
+  document.querySelectorAll('[data-act=atype]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===aType));
+  $('#curSym').textContent=S.settings.cur;$('#catField').hidden=aType!=='out';
+  $('#noteLbl').textContent=aType==='out'?'What was it for?':'Where is it from?';$('#fNote').placeholder=aType==='out'?'e.g. Lunch with friends':'e.g. Weekly pay';
+  const cats=S.settings.cats.filter(c=>!c.hidden||c.id===aCat);
+  $('#fCats').innerHTML=cats.map(c=>`<button type="button" class="chip" data-act="acat" data-v="${esc(c.id)}" aria-pressed="${c.id===aCat}"><span class="dot" style="background:${c.color}"></span>${esc(c.name)}</button>`).join('')+`<button type="button" class="chip ghost" data-act="nav" data-v="cats">+ New category</button>`;
+  const td=sod(Date.now()),yd=addD(td,-1),older=aDay<yd;
+  $('#fDays').innerHTML=`<button type="button" class="chip" data-act="aday" data-v="0" aria-pressed="${aDay===td}">Today</button><button type="button" class="chip" data-act="aday" data-v="1" aria-pressed="${aDay===yd}">Yesterday</button><button type="button" class="chip" data-act="aday" data-v="pick" aria-pressed="${older||aPick}">${older?esc(fd(aDay,{weekday:'short',day:'numeric',month:'short'})):'Earlier day'}</button>`;
+  const cal=$('#fCal');cal.hidden=!(older||aPick);if(!cal.hidden){
+    const ws=S.settings.ws,lead=(new Date(calM).getDay()-ws+7)%7,dim=new Date(new Date(calM).getFullYear(),new Date(calM).getMonth()+1,0).getDate();
+    let g='';for(let i=0;i<7;i++)g+=`<span>${DAYS[(ws+i)%7].slice(0,2)}</span>`;for(let i=0;i<lead;i++)g+='<i></i>';
+    for(let d=1;d<=dim;d++){const t=addD(calM,d-1);g+=`<button type="button" data-act="cday" data-v="${t}" class="${t===td?'td':''}" aria-pressed="${t===aDay}"${t>td?' disabled':''} aria-label="${esc(fd(t,{weekday:'long',day:'numeric',month:'long'}))}">${d}</button>`}
+    cal.innerHTML=`<div class="calh"><button type="button" data-act="cmon" data-v="-1" aria-label="Previous month">‹</button><b>${esc(fd(calM,{month:'long',year:'numeric'}))}</b><button type="button" data-act="cmon" data-v="1" aria-label="Next month"${calM>=som(td)?' disabled':''}>›</button></div><div class="calg">${g}</div>`}
+  $('#whenNote').textContent=editing?'Originally logged at '+new Date(editing.ts).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'.':aDay===td?'The time is added automatically.':'Saved to '+fd(aDay,{weekday:'long',day:'numeric',month:'long'})+'.';
+  $('#editBtns').hidden=!editing;$('#delBtn').textContent=delArm?'Tap again to delete':'Delete';$('#saveBtn').textContent=editing?'Save changes':'Save';
+  const a=parseFloat($('#fAmt').value.replace(',','.'));$('#saveBtn').disabled=!loaded||!(a>0)||(aType==='out'&&!aCat)}
+$('#fAmt').addEventListener('input',renderAdd);
+const iso=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function entryTs(){if(editing&&sod(editing.ts)===aDay)return editing.ts;if(!editing&&aDay===sod(Date.now()))return Date.now();
+  const b=new Date(editing?editing.ts:Date.now()),d=new Date(aDay);d.setHours(b.getHours(),b.getMinutes(),b.getSeconds());return d.getTime()}
+$('#addForm').addEventListener('submit',e=>{e.preventDefault();const a=Math.round(parseFloat($('#fAmt').value.replace(',','.'))*100)/100;if(!(a>0)||(aType==='out'&&!aCat)||!loaded)return;
+  const ent={id:editing?editing.id:uid(),type:aType,amount:a,cat:aType==='out'?aCat:'',note:$('#fNote').value.trim().slice(0,80),ts:entryTs()};
+  const was=editing;putEntry(ent);toast(was?'Changes saved':(aType==='out'?'Spend':'Money in')+' of '+money(a)+' saved'+(aDay===sod(Date.now())?'':' to '+fd(aDay,{weekday:'short',day:'numeric',month:'short'})));editing=null;go(was?'history':'overview')});
+
+/* ---------- history ---------- */
+function renderHistory(){const s=$('#hSearch').value.trim().toLowerCase();
+  const opts=[['all','All categories'],...S.settings.cats.map(c=>[c.id,c.name+(c.hidden?' (removed)':'')])];
+  $('#hCat').innerHTML=opts.map(([v,t])=>`<option value="${esc(v)}"${v===hCat?' selected':''}>${esc(t)}</option>`).join('');
+  $('#hCat').disabled=hType==='in';
+  document.querySelectorAll('[data-act=htype]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===hType));
+  const list=S.entries.filter(e=>(hType==='all'||e.type===hType)&&(hCat==='all'||hType==='in'||(e.type==='out'&&e.cat===hCat))&&(!s||e.note.toLowerCase().includes(s)||catOf(e.cat).name.toLowerCase().includes(s))).sort((a,b)=>b.ts-a.ts);
+  const out=list.reduce((t,e)=>e.type==='out'?t+e.amount:t,0),inn=list.reduce((t,e)=>e.type==='in'?t+e.amount:t,0);
+  $('#hSum').textContent=list.length?`${list.length} ${list.length===1?'entry':'entries'} · ${money(out)} spent`+(inn?` · ${money(inn)} in`:''):'';
+  if(!list.length){$('#hList').innerHTML=`<div class="empty">${S.entries.length?'Nothing matches these filters.':'Your history will show up here once you add something.'}</div>`;return}
+  const groups=new Map();for(const e of list){const k=sod(e.ts);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e)}
+  const today=sod(Date.now());let h='';
+  for(const [k,es] of groups){const name=k===today?'Today':k===addD(today,-1)?'Yesterday':fd(k,{weekday:'short',day:'numeric',month:'short',year:new Date(k).getFullYear()!==new Date().getFullYear()?'numeric':undefined});
+    const dt=es.reduce((t,e)=>e.type==='out'?t+e.amount:t,0);
+    h+=`<div class="day"><div class="dayh"><span>${esc(name)}</span><span class="num">${dt?esc(money(dt))+' spent':''}</span></div>`+es.map(e=>{const c=e.type==='in'?{name:'Money in',color:'var(--teal)'}:catOf(e.cat);
+      return`<button class="ent" data-act="edit" data-v="${esc(e.id)}"><span class="dot" style="background:${c.color}"></span><span class="t"><b>${esc(e.note||c.name)}</b><span>${esc(c.name)} · ${new Date(e.ts).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}</span></span><span class="a num${e.type==='in'?' in':''}">${esc(money(e.type==='in'?e.amount:-e.amount))}</span></button>`}).join('')+`</div>`}
+  $('#hList').innerHTML=h}
+$('#hSearch').addEventListener('input',renderHistory);
+$('#hCat').addEventListener('change',e=>{hCat=e.target.value;renderHistory()});
+
+/* ---------- categories & settings ---------- */
+function renderCats(){const ms=som(Date.now());
+  const vis=S.settings.cats.filter(c=>!c.hidden);
+  $('#catList').innerHTML=vis.length?vis.map(c=>{const m=S.entries.reduce((t,e)=>e.type==='out'&&e.cat===c.id&&e.ts>=ms?t+e.amount:t,0);
+    return`<div class="cat"><span class="dot" style="background:${c.color}"></span><input value="${esc(c.name)}" data-cat="${esc(c.id)}" maxlength="24" aria-label="Category name"><small class="num">${esc(money(m))} this month</small><button class="ghostbtn danger" data-act="catdel" data-v="${esc(c.id)}">${catArm===c.id?'Remove?':'Remove'}</button></div>`}).join(''):'<div class="empty">No categories yet. Add one below.</div>';
+  $('#cSw').innerHTML=PAL.map(p=>`<button type="button" data-act="sw" data-v="${p}" style="background:${p}" aria-label="Colour ${p}" aria-pressed="${p===newColor}"></button>`).join('');
+  if(document.activeElement!==$('#sCur'))$('#sCur').value=S.settings.cur;
+  $('#sWs').innerHTML=DAYS.map((d,i)=>`<option value="${i}"${i===S.settings.ws?' selected':''}>${d}</option>`).join('');
+  renderAccount()}
+function renderAccount(){const g=isGuest();
+  $('#guestCats').hidden=!g;$('#catsCard').hidden=g;$('#accUpgrade').hidden=!g;
+  $('#accText').textContent=!user?'':g?"You're using SeaSlate as a guest. Your entries are saved to this guest session on this device. Create an account to keep them safe if you lose your phone, use SeaSlate on other devices and make your own categories.":'Signed in as '+(user.email||'your account')+'. Your entries sync across all your devices.';
+  $('#logoutBtn').textContent=logoutArm?(g?'Log out and lose guest data?':'Tap again to log out'):'Log out';
+  $('#guestChip').hidden=!g}
+$('#catList').addEventListener('change',e=>{const id=e.target.dataset.cat;if(!id)return;const c=S.settings.cats.find(x=>x.id===id),v=e.target.value.trim();if(c&&v&&v!==c.name){c.name=v.slice(0,24);putSettings()}else e.target.value=c?c.name:''});
+$('#catForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#cName').value.trim();if(!n)return;
+  const ex=S.settings.cats.find(c=>c.name.toLowerCase()===n.toLowerCase());
+  if(ex&&!ex.hidden){toast(n+' already exists');return}
+  if(ex){ex.hidden=false;ex.color=newColor}else S.settings.cats.push({id:'c'+Date.now().toString(36),name:n.slice(0,24),color:newColor});
+  $('#cName').value='';putSettings();toast('Added '+n)});
+$('#sCur').addEventListener('change',e=>{const v=e.target.value.trim().slice(0,4);if(v!==S.settings.cur){S.settings.cur=v;putSettings()}});
+$('#sWs').addEventListener('change',e=>{S.settings.ws=+e.target.value;putSettings()});
+
+/* ---------- shell ---------- */
+function go(v){view=v;logoutArm=false;if(v!=='cats')catArm=null;for(const k of['overview','add','history','cats'])$('#v-'+k).hidden=k!==v;
+  document.querySelectorAll('nav [data-act=nav]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));window.scrollTo(0,0);render()}
+function render(){if(view==='overview')renderOverview();else if(view==='add')renderAdd();else if(view==='history')renderHistory();else renderCats()}
+let tt=null,undoFn=null;
+function toast(t,undo){$('#toastT').textContent=t;undoFn=undo||null;$('#toastB').hidden=!undo;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),undo?5000:2400)}
+$('#toastB').addEventListener('click',()=>{if(undoFn)undoFn();undoFn=null;$('#toast').classList.remove('on')});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
+  if(a==='nav'){if(v==='add')openAdd();else{editing=null;go(v)}}
+  else if(a==='wk'){weekOff=Math.min(0,weekOff+ +b.dataset.d);renderOverview()}
+  else if(a==='period'){period=v;renderOverview()}
+  else if(a==='ctype'){ctype=v;document.querySelectorAll('[data-act=ctype]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v));drawChart();setReadout(chart.L.length-1)}
+  else if(a==='atype'){aType=v;renderAdd()}
+  else if(a==='acat'){aCat=v;renderAdd()}
+  else if(a==='aday'){const td=sod(Date.now());if(v==='pick'){aPick=true;if(aPick&&aDay<addD(td,-1)){renderAdd();return}aPick=true;calM=som(aDay);renderAdd()}else{aPick=false;aDay=addD(td,-v);calM=som(aDay);renderAdd()}}
+  else if(a==='cday'){const t=+v;if(t<=sod(Date.now())){aDay=t;aPick=true;renderAdd()}}
+  else if(a==='cmon'){calM=addM(calM,+v);renderAdd()}
+  else if(a==='htype'){hType=v;renderHistory()}
+  else if(a==='edit'){const en=S.entries.find(x=>x.id===v);if(en)openAdd(en)}
+  else if(a==='cancel'){editing=null;go('history')}
+  else if(a==='del'&&editing){if(!delArm){delArm=true;renderAdd();return}const old=editing;editing=null;dropEntry(old.id);go('history');toast('Entry deleted',()=>putEntry(old))}
+  else if(a==='sw'){newColor=v;renderCats()}
+  else if(a==='auth-email'){authMode='login';formKind='signin';showAuth('form')}
+  else if(a==='auth-guest')startGuest(b)
+  else if(a==='akind'){formKind=v;renderForm();$('#aErr1').textContent=''}
+  else if(a==='auth-back'){if(authMode==='upgrade')closeAuth();else showAuth('welcome')}
+  else if(a==='auth-forgot')forgot()
+  else if(a==='auth-verified')checkVerified(b)
+  else if(a==='auth-resend')resend()
+  else if(a==='logout-now')F.signOut(F.auth)
+  else if(a==='upgrade'){if(isGuest()){authMode='upgrade';formKind='signup';showAuth('form')}}
+  else if(a==='logout'){if(!logoutArm){logoutArm=true;renderAccount();return}logoutArm=false;F.signOut(F.auth).catch(()=>{})}
+});
+function status(t){$('#status').textContent=t}
+
+/* ---------- auth ---------- */
+const isGuest=()=>!!(user&&user.isAnonymous);
+let authStepNow='welcome';
+function showAuth(step){authStepNow=step;document.body.classList.add('authing');$('#v-auth').hidden=false;
+  $('#aWelcome').hidden=step!=='welcome';$('#aForm').hidden=step!=='form';$('#aVerify').hidden=step!=='verify';
+  for(const k of['#aErr0','#aErr1','#aErr2'])$(k).textContent='';
+  if(step==='form')renderForm();
+  if(step==='verify')$('#aVerifyNote').textContent=`We sent a link to ${user&&user.email||'your email'}. Tap it to confirm you're signing up to SeaSlate, then come back here. Check your spam folder if you can't see it.`;
+  window.scrollTo(0,0)}
+function renderForm(){const up=formKind==='signup';
+  document.querySelectorAll('[data-act=akind]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===formKind));
+  $('#aTitle').textContent=authMode==='upgrade'?(up?'Create your account':'Log in to your account'):(up?'Create your account':'Welcome back');
+  $('#aNote').textContent=authMode==='upgrade'?(up?"Everything you've logged as a guest moves into your new account.":"Your guest entries will be added to this account."):(up?"We'll email you a link to confirm it's really you.":'');
+  $('#aNote').hidden=!$('#aNote').textContent;
+  $('#aSubmit').textContent=up?'Create account':'Log in';$('#aForgot').hidden=up;
+  $('#aPass').setAttribute('autocomplete',up?'new-password':'current-password')}
+function closeAuth(){document.body.classList.remove('authing');$('#v-auth').hidden=true;go(view==='add'?'overview':view)}
+function friendly(e,fallback){const c=e&&e.code||'';
+  const M={'auth/invalid-email':'Enter a valid email address.','auth/missing-email':'Enter your email.','auth/missing-password':'Enter your password.',
+    'auth/weak-password':'Use a password with at least 6 characters.','auth/email-already-in-use':'That email already has a SeaSlate account. Log in instead.',
+    'auth/credential-already-in-use':'That email already has a SeaSlate account. Log in instead.',
+    'auth/invalid-credential':"That email or password isn't right.",'auth/wrong-password':"That email or password isn't right.",'auth/user-not-found':"That email or password isn't right.",
+    'auth/invalid-login-credentials':"That email or password isn't right.",'auth/too-many-requests':'Too many tries. Wait a few minutes, then try again.',
+    'auth/network-request-failed':"Can't reach SeaSlate's server. Check your connection.",
+    'auth/admin-restricted-operation':'Guest mode is switched off in Firebase. Turn on Anonymous sign-in (README step 2).',
+    'auth/operation-not-allowed':'This sign-in method is switched off in Firebase (README step 2).',
+    'permission-denied':"SeaSlate's database rules blocked that. Check README step 3."};
+  return M[c]||fallback||'Something went wrong. Try again.'}
+function busy(el,on){const f=el&&el.closest('form,.welcome');if(f)f.classList.toggle('busy',on)}
+async function startGuest(btn){busy(btn,true);try{await F.signInAnonymously(F.auth)}catch(e){$('#aErr0').textContent=friendly(e)}finally{busy(btn,false)}}
+async function submitForm(){const email=$('#aEmail').value.trim(),pass=$('#aPass').value,err=$('#aErr1');err.textContent='';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Enter a valid email address.';return}
+  if(pass.length<6){err.textContent=formKind==='signup'?'Use a password with at least 6 characters.':'Enter your password.';return}
+  busy($('#aForm'),true);
+  try{
+    if(formKind==='signup'){
+      if(isGuest()){
+        try{const r=await F.linkWithCredential(F.auth.currentUser,F.EmailAuthProvider.credential(email,pass));user=r.user}
+        catch(e){if(e.code==='auth/email-already-in-use'||e.code==='auth/credential-already-in-use'){formKind='signin';renderForm();$('#aErr1').textContent='That email already has a SeaSlate account. Enter its password to log in, and your guest entries will be added to it.';return}throw e}
+        await F.sendEmailVerification(user).catch(()=>{});showAuth('verify')}
+      else{const r=await F.createUserWithEmailAndPassword(F.auth,email,pass);await F.sendEmailVerification(r.user).catch(()=>{})}
+    }else{
+      if(isGuest())mergeFrom={entries:S.entries.slice(),settings:JSON.parse(JSON.stringify(S.settings))};
+      try{await F.signInWithEmailAndPassword(F.auth,email,pass)}catch(e){mergeFrom=null;throw e}
+    }
+    $('#aPass').value=''}
+  catch(e){err.textContent=friendly(e)}
+  finally{busy($('#aForm'),false)}}
+async function forgot(){const email=$('#aEmail').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$('#aErr1').textContent='Enter your email above first, then tap Forgot password.';return}
+  try{await F.sendPasswordResetEmail(F.auth,email);$('#aErr1').textContent='';toast('If that email has an account, a reset link is on its way.')}catch(e){$('#aErr1').textContent=friendly(e)}}
+async function checkVerified(btn){busy(btn,true);$('#aErr2').textContent='';
+  try{await F.auth.currentUser.reload();const u=F.auth.currentUser;
+    if(u&&u.emailVerified){await u.getIdToken(true);toast('Email confirmed. Welcome to SeaSlate.');onUser(u)}
+    else $('#aErr2').textContent="It's not confirmed yet. Tap the link in the email first, then try again."}
+  catch(e){$('#aErr2').textContent=friendly(e)}finally{busy(btn,false)}}
+async function resend(){try{await F.sendEmailVerification(F.auth.currentUser);toast('Email sent again')}catch(e){$('#aErr2').textContent=friendly(e)}}
+async function mergeGuest(m){const me=user.uid;
+  const ents=m.entries;for(let i=0;i<ents.length;i+=400){const b=F.writeBatch(F.db);for(const e of ents.slice(i,i+400))b.set(F.doc(F.db,'users',me,'entries',uid()),row(e));await b.commit()}
+  const cur=await F.getDoc(F.doc(F.db,'users',me));const d=cur.exists()?cur.data():null;
+  const base=d&&Array.isArray(d.cats)&&d.cats.length?d.cats:JSON.parse(JSON.stringify(DEF.cats));
+  for(const c of m.settings.cats)if(!base.some(b=>b.id===c.id||String(b.name).toLowerCase()===c.name.toLowerCase()))base.push(c);
+  await F.setDoc(F.doc(F.db,'users',me),{cats:base,cur:d&&d.cur||m.settings.cur,ws:d&&typeof d.ws==='number'?d.ws:m.settings.ws,updated:Date.now()},{merge:true})}
+async function onUser(u){const prev=user&&user.uid;user=u;logoutArm=false;
+  if(!u){stopData();$('#aEmail').value='';$('#aPass').value='';S.entries=[];S.settings=JSON.parse(JSON.stringify(DEF));loaded=false;authMode='login';showAuth('welcome');return}
+  if(!u.isAnonymous&&!u.emailVerified){stopData();showAuth('verify');return}
+  closeAuth();renderAccount();
+  if(mergeFrom){const m=mergeFrom;mergeFrom=null;try{await mergeGuest(m);toast('Logged in. Your guest entries were added.')}catch(e){toast("Couldn't move your guest entries.")}}
+  if(prev!==u.uid||!unsubs.length)startData()}
+$('#aForm').addEventListener('submit',e=>{e.preventDefault();submitForm()});
+async function silentVerifyCheck(){if(authStepNow!=='verify'||!F||!F.auth.currentUser||$('#v-auth').hidden)return;
+  try{await F.auth.currentUser.reload();const u=F.auth.currentUser;if(u&&u.emailVerified){await u.getIdToken(true);toast('Email confirmed. Welcome to SeaSlate.');onUser(u)}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')silentVerifyCheck()});
+setInterval(silentVerifyCheck,8000);
+
+/* ---------- start ---------- */
+render();
+function noConfig(msg){showAuth('welcome');$('#aCfg').hidden=false;if(msg)$('#aCfg').textContent=msg;document.querySelectorAll('#aWelcome button').forEach(b=>b.disabled=true)}
+function boot(){if(F)return;F=window.FB;
+  F.onAuthStateChanged(F.auth,u=>onUser(u));
+  window.addEventListener('beforeunload',stopData)}
+if(window.FB)boot();
+window.addEventListener('fb-ready',boot);
+window.addEventListener('fb-missing',()=>noConfig());
+setTimeout(()=>{if(!F&&$('#aCfg').hidden)noConfig("Couldn't load Firebase. Check your connection and refresh.")},10000);
+}
+</script>
+</body>
+</html>
