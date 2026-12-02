@@ -233,11 +233,36 @@ body{-webkit-tap-highlight-color:transparent}
 .catsw button{width:30px;height:30px;border-radius:50%;border:3px solid transparent}
 .catsw button[aria-pressed=true]{border-color:var(--ink)}
 .cat .dot.big{width:14px;height:14px;margin:0 4px 0 0}
-.modal{position:fixed;inset:0;z-index:80;background:rgb(6 30 27 / .45);display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{position:fixed;inset:0;z-index:80;background:rgb(6 30 27 / .45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px}
 .modal[hidden]{display:none!important}
 .sheet{width:100%;max-width:420px;background:var(--soft);border-radius:22px;padding:24px 22px 20px;box-shadow:0 20px 50px rgb(0 0 0 / .25);display:grid;gap:12px}
 .sheet h2{margin:0;font-size:20px}.sheet p{margin:0}
-.onb{gap:16px;max-height:calc(100dvh - 40px);overflow:auto}
+#onbModal{background:rgb(4 24 21 / .62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:16px}
+.onb{gap:16px;max-height:calc(100dvh - 32px);overflow:auto;position:relative;padding-top:20px}
+.onbtop{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;margin-bottom:-4px}
+.xbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--mute);flex:none;margin:-6px -8px -6px 0}
+.xbtn:hover{background:var(--bg);color:var(--ink)}.xbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.daygrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.daygrid button{min-height:44px;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;white-space:nowrap}
+.daygrid button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--on);font-weight:600}
+.onbnav{display:flex;gap:10px}.onbnav .primary{flex:1}.onbnav .secbtn{width:auto;padding:0 18px}
+.addhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px}.addhead h2{margin:0}
+/* currency picker */
+.cpk{display:block;width:100%}#sCurPick,#onbCur{scroll-margin:16px 0 100px}
+.cpk-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;text-align:left}
+.cpk-btn .sym{font-weight:600;min-width:34px}.cpk-btn .nm{flex:1;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cpk-btn svg{width:16px;height:16px;flex:none;stroke:var(--mute);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.cpk-btn[aria-expanded=true]{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 18%,transparent)}.cpk-btn[aria-expanded=true] svg{transform:rotate(180deg)}
+.cpk-pop{margin-top:8px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 10px 28px rgb(10 50 45 / .12)}
+.cpk-pop input{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font:inherit;font-size:15px}
+.cpk-pop input:focus{outline:2px solid var(--teal);outline-offset:-1px;border-color:transparent}
+.cpk-list{max-height:220px;overflow-y:auto;margin-top:6px;display:grid;gap:2px}
+.cpk-opt{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 10px;border-radius:10px;text-align:left;color:var(--ink);font-size:15px}
+.cpk-opt:hover,.cpk-opt:focus-visible{background:var(--bg);outline:none}
+.cpk-opt .sym{font-weight:600;min-width:42px}.cpk-opt .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cpk-opt .cd{color:var(--mute);font-size:13px}
+.cpk-opt[aria-selected=true]{background:var(--tealsoft);color:var(--teal)}.cpk-opt[aria-selected=true] .sym,.cpk-opt[aria-selected=true] .nm{font-weight:600}
+.cpk-opt.add .sym{color:var(--teal)}
+.cpk-none{padding:10px;font-size:14px;color:var(--mute)}
 .onbdots{display:flex;gap:6px}.onbdots i{width:22px;height:4px;border-radius:2px;background:var(--line)}.onbdots i.on{background:var(--teal)}
 .onbrow{display:flex;gap:14px;align-items:flex-start}.onbrow .ic{width:38px;height:38px;border-radius:12px;background:var(--tealsoft);display:grid;place-items:center;flex:none}
 .onbrow .ic svg{width:20px;height:20px;fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -343,7 +368,7 @@ body{-webkit-tap-highlight-color:transparent}
 
   <!-- ADD -->
   <section id="v-add" hidden>
-    <h2 id="addTitle" style="font-size:20px">Add</h2>
+    <div class="addhead"><h2 id="addTitle" style="font-size:20px">Add</h2><button type="button" class="xbtn" data-act="add-close" aria-label="Close and go back"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="seg" style="margin-bottom:22px"><button data-act="atype" data-v="out" aria-pressed="true">Spent</button><button data-act="atype" data-v="in" aria-pressed="false">Money in</button></div>
     <form id="addForm" autocomplete="off">
       <label class="field"><span>Price</span><div class="amt"><em id="curSym">$</em><input id="fAmt" inputmode="decimal" placeholder="0" aria-label="Amount"></div></label>
@@ -419,8 +444,9 @@ body{-webkit-tap-highlight-color:transparent}
       <form id="pNameForm" class="row" autocomplete="off"><input class="txt" id="pNameIn" maxlength="40" placeholder="Your name" aria-label="Your name"><button class="small-btn" type="submit">Save</button></form>
     </div>
     <div class="card"><h2>Settings</h2>
-      <div class="set"><label for="sCur">Currency symbol</label><input class="sel" id="sCur" maxlength="4"></div>
+      <div class="field" style="margin:0 0 8px"><span id="sCurLbl">Currency</span><div id="sCurPick"></div></div>
       <div class="set"><label for="sWs">Week starts on</label><select class="sel" id="sWs"></select></div>
+      <div class="linkrow" style="margin-top:4px"><span>Setup</span><button class="linkbtn" data-act="onb-redo">Run setup again</button></div>
     </div>
     <div class="card" id="pSecurity"><h2>Login and security</h2>
       <label class="check"><input type="checkbox" id="pKeep"><span>Keep me logged in on this device<small>When this is off, you're logged out when you close the browser.</small></span></label>
@@ -674,7 +700,7 @@ function renderProfile(){if(!user)return;const g=isGuest();
   $('#pCats').textContent=S.settings.cats.filter(c=>!c.hidden).length;
   $('#pGuest').hidden=!g;$('#pNameCard').hidden=g;$('#pSecurity').hidden=g;
   if(document.activeElement!==$('#pNameIn'))$('#pNameIn').value=user.displayName||'';
-  if(document.activeElement!==$('#sCur'))$('#sCur').value=S.settings.cur;
+  if(!sCurPk)sCurPk=curPicker($('#sCurPick'),()=>S.settings.cur,v=>{if(v!==S.settings.cur){S.settings.cur=v;putSettings();toast('Currency set to '+v)}},'sCurLbl');sCurPk.sync();
   $('#sWs').innerHTML=DAYS.map((d,i)=>`<option value="${i}"${i===S.settings.ws?' selected':''}>${d}</option>`).join('');
   $('#pKeep').checked=keepLoggedIn();
   $('#delPassWrap').hidden=g;
@@ -693,7 +719,6 @@ $('#catForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#cName
   if(ex&&!ex.hidden){toast(n+' already exists');return}
   if(ex){ex.hidden=false;ex.color=newColor}else S.settings.cats.push({id:'c'+Date.now().toString(36),name:n.slice(0,24),color:newColor});
   $('#cName').value='';putSettings();toast('Added '+n)});
-$('#sCur').addEventListener('change',e=>{const v=e.target.value.trim().slice(0,4);if(v!==S.settings.cur){S.settings.cur=v;putSettings()}});
 $('#sWs').addEventListener('change',e=>{S.settings.ws=+e.target.value;putSettings()});
 
 /* ---------- goals ---------- */
@@ -788,11 +813,11 @@ document.addEventListener('click',ev=>{if(!ev.target.closest('.dd'))document.que
 ['#sWs','#hCat','#gfMonth','#gfYear'].forEach(s=>enhanceSelect($(s)));
 
 /* ---------- shell ---------- */
-function go(v){view=v;logoutArm=false;if(v!=='cats'){catArm=null;catEdit=false;catColor=null}if(v!=='profile')delReset();if(v!=='goals'){gArm=null;gDelArm=false}for(const k of['overview','add','history','cats','profile','goals'])$('#v-'+k).hidden=k!==v;
+function go(v){if(v==='add'&&view!=='add')addBack=view;view=v;logoutArm=false;if(v!=='cats'){catArm=null;catEdit=false;catColor=null}if(v!=='profile')delReset();if(v!=='goals'){gArm=null;gDelArm=false}for(const k of['overview','add','history','cats','profile','goals'])$('#v-'+k).hidden=k!==v;
   $('#avBtn').setAttribute('aria-current',v==='profile');
   document.querySelectorAll('nav [data-act=nav]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));window.scrollTo(0,0);render()}
 function render(){if(view==='overview')renderOverview();else if(view==='add')renderAdd();else if(view==='history')renderHistory();else if(view==='profile')renderProfile();else if(view==='goals')renderGoals();else renderCats()}
-let tt=null,undoFn=null;
+let tt=null,undoFn=null,addBack='overview';
 function toast(t,undo){$('#toastT').textContent=t;undoFn=undo||null;$('#toastB').hidden=!undo;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),undo?5000:2400)}
 $('#toastB').addEventListener('click',()=>{if(undoFn)undoFn();undoFn=null;$('#toast').classList.remove('on')});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
@@ -812,6 +837,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='htype'){hType=v;renderHistory()}
   else if(a==='edit'){const en=S.entries.find(x=>x.id===v);if(en)openAdd(en)}
   else if(a==='export'){exportCSV()}
+  else if(a==='add-close'){const back=editing?'history':addBack||'overview';editing=null;go(back==='add'?'overview':back)}
+  else if(a==='onb-redo'){openOnb(true)}
   else if(a==='onb'){onbAct(v,b)}
   else if(a==='goal-show'){showGoal(v,'hist')}
   else if(a==='goal-new'){openGoalForm(null)}
@@ -997,52 +1024,87 @@ function exportCSV(){if(!user)return;
   const a=document.createElement('a');a.href=url;a.download='seaslate-'+iso(Date.now())+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
   toast(S.entries.length?'Downloaded '+S.entries.length+(S.entries.length===1?' entry':' entries'):'Downloaded (nothing logged yet)')}
 
-/* ---------- first-run onboarding ---------- */
-let gotSet=false,hasDoc=false,onbStep=0,onbFor=null,onbCats=null,onbCur='$',onbWs=1;
+/* ---------- currency picker (search, pick, or add your own) ---------- */
+const CURS=[['NT$','TWD','New Taiwan dollar','taiwan ntd twd'],['HK$','HKD','Hong Kong dollar','hong kong'],['US$','USD','US dollar','united states america usa'],['$','','Dollar (any)','dollar generic'],
+['€','EUR','Euro','europe eurozone germany france spain italy netherlands ireland'],['£','GBP','British pound','united kingdom uk britain sterling'],['¥','JPY','Japanese yen','japan'],['CN¥','CNY','Chinese yuan','china renminbi rmb'],
+['₩','KRW','South Korean won','korea'],['S$','SGD','Singapore dollar','singapore'],['MOP$','MOP','Macanese pataca','macau macao'],['RM','MYR','Malaysian ringgit','malaysia'],['฿','THB','Thai baht','thailand'],
+['₱','PHP','Philippine peso','philippines'],['Rp','IDR','Indonesian rupiah','indonesia'],['₫','VND','Vietnamese đồng','vietnam dong'],['₹','INR','Indian rupee','india'],['A$','AUD','Australian dollar','australia'],
+['NZ$','NZD','New Zealand dollar','new zealand'],['C$','CAD','Canadian dollar','canada'],['MX$','MXN','Mexican peso','mexico'],['R$','BRL','Brazilian real','brazil'],['CHF','CHF','Swiss franc','switzerland'],
+['kr','SEK','Krona / krone','sweden norway denmark iceland nok dkk'],['zł','PLN','Polish złoty','poland zloty'],['₺','TRY','Turkish lira','turkey'],['₪','ILS','Israeli shekel','israel'],['AED','AED','UAE dirham','emirates dubai'],['R','ZAR','South African rand','south africa']];
+const curName=v=>{const c=CURS.find(x=>x[0]===v);return c?c[2]:'Your own symbol'};
+let sCurPk=null;
+function curPicker(el,get,onPick,labelId){let open=false,q='';
+  el.innerHTML=`<div class="cpk"><button type="button" class="cpk-btn" aria-haspopup="listbox" aria-expanded="false"${labelId?` aria-labelledby="${labelId} ${el.id||''}-v"`:''}><span class="sym"></span><span class="nm" id="${el.id||''}-v"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="cpk-pop" hidden><input type="search" placeholder="Search, e.g. Taiwan, yen, €" aria-label="Search currencies" autocomplete="off" enterkeyhint="done"><div class="cpk-list" role="listbox"></div></div></div>`;
+  const btn=el.querySelector('.cpk-btn'),pop=el.querySelector('.cpk-pop'),inp=el.querySelector('input'),list=el.querySelector('.cpk-list');
+  const sync=()=>{const v=get();btn.querySelector('.sym').textContent=v||'—';btn.querySelector('.nm').textContent=curName(v)};
+  const draw=()=>{const t=q.trim().toLowerCase(),v=get();
+    const hits=CURS.filter(c=>!t||(c[0].toLowerCase()+' '+c[1].toLowerCase()+' '+c[2].toLowerCase()+' '+c[3]).includes(t));
+    let h=hits.map(c=>`<button type="button" class="cpk-opt" role="option" data-v="${esc(c[0])}" aria-selected="${c[0]===v}"><span class="sym">${esc(c[0])}</span><span class="nm">${esc(c[2])}</span><span class="cd">${esc(c[1])}</span></button>`).join('');
+    const raw=q.trim();
+    if(raw&&!CURS.some(c=>c[0].toLowerCase()===raw.toLowerCase())&&(!hits.length||/[^a-z\s]/i.test(raw)))h+=raw.length<=4?`<button type="button" class="cpk-opt add" role="option" data-v="${esc(raw)}"><span class="sym">+ ${esc(raw)}</span><span class="nm">Use “${esc(raw)}” as my symbol</span></button>`:(hits.length?'':'<div class="cpk-none">Nothing found. Type a symbol of up to 4 characters to add your own.</div>');
+    if(!raw&&v&&!CURS.some(c=>c[0]===v))h=`<button type="button" class="cpk-opt" role="option" data-v="${esc(v)}" aria-selected="true"><span class="sym">${esc(v)}</span><span class="nm">Your own symbol</span></button>`+h;
+    list.innerHTML=h};
+  const setOpen=o=>{open=o;pop.hidden=!o;btn.setAttribute('aria-expanded',o);if(o){q='';inp.value='';draw();setTimeout(()=>{try{inp.focus({preventScroll:true});const sel=list.querySelector('[aria-selected=true]');if(sel)sel.scrollIntoView({block:'nearest'});el.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(_){}},30)}};
+  btn.addEventListener('click',()=>setOpen(!open));
+  inp.addEventListener('input',()=>{q=inp.value;draw()});
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const f=list.querySelector('.cpk-opt');if(f)f.click()}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();setOpen(false);btn.focus()}else if(e.key==='ArrowDown'){e.preventDefault();const f=list.querySelector('.cpk-opt');if(f)f.focus()}});
+  list.addEventListener('keydown',e=>{const o=[...list.querySelectorAll('.cpk-opt')],k=o.indexOf(document.activeElement);
+    if(e.key==='ArrowDown'){e.preventDefault();(o[k+1]||o[0]).focus()}else if(e.key==='ArrowUp'){e.preventDefault();k<=0?inp.focus():o[k-1].focus()}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();setOpen(false);btn.focus()}});
+  list.addEventListener('click',e=>{const o=e.target.closest('.cpk-opt');if(!o)return;onPick(o.dataset.v.slice(0,4));sync();setOpen(false);btn.focus()});
+  document.addEventListener('click',e=>{if(open&&!el.contains(e.target))setOpen(false)});
+  sync();return{sync,close:()=>setOpen(false)}}
+
+/* ---------- onboarding (first run, or again from the profile) ---------- */
+let gotSet=false,hasDoc=false,onbStep=0,onbFor=null,onbRedo=false,onbCats=null,onbCur='$',onbWs=1;
 const onbKey=()=>'seaslate-onb-'+(user?user.uid:'');
 function onbSeen(){try{return localStorage.getItem(onbKey())==='1'}catch(e){return false}}
 function maybeOnboard(){if(!user||!loaded||!gotSet||hasDoc||onbFor===user.uid||onbSeen())return;
   if(S.entries.length||S.goals.length||!$('#mergeModal').hidden||!$('#v-auth').hidden)return;
-  onbFor=user.uid;onbStep=0;onbCur=S.settings.cur;onbWs=S.settings.ws;onbCats=S.settings.cats.map(c=>({...c,keep:!c.hidden}));
-  $('#onbModal').hidden=false;renderOnb()}
+  openOnb(false)}
+function openOnb(redo){if(!user)return;onbFor=user.uid;onbRedo=redo;onbStep=redo?1:0;onbCur=S.settings.cur;onbWs=S.settings.ws;onbCats=S.settings.cats.map(c=>({...c,keep:!c.hidden}));
+  $('#onbModal').hidden=false;document.body.style.overflow='hidden';renderOnb()}
 const ONB_IC={log:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',in:'<svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',week:'<svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 7-9"/></svg>'};
-const ONB_CUR=['$','NT$','HK$','US$','£','€','¥'];
+const X_IC='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 function onbSteps(){return isGuest()?['hi','week','done']:['hi','week','cats','done']}
-function renderOnb(){const steps=onbSteps(),k=steps[onbStep],dots=`<div class="onbdots" aria-hidden="true">${steps.map((_,i)=>`<i class="${i<=onbStep?'on':''}"></i>`).join('')}</div>`;let h='';
+function renderOnb(){const steps=onbSteps(),k=steps[onbStep];
+  const top=`<div class="onbtop"><div class="onbdots" aria-label="Step ${onbStep+1} of ${steps.length}">${steps.map((_,i)=>`<i class="${i<=onbStep?'on':''}"></i>`).join('')}</div><button type="button" class="xbtn" data-act="onb" data-v="exit" aria-label="${onbRedo?'Close without saving':'Close setup'}">${X_IC}</button></div>`;
+  const nav=(next,label)=>`<div class="onbnav">${onbStep>0?'<button type="button" class="secbtn" data-act="onb" data-v="back">Back</button>':''}<button type="button" class="primary" data-act="onb" data-v="${next}">${label}</button></div>`;
+  let h='';
   if(k==='hi')h=`<h2 id="onbTitle">Welcome to SeaSlate</h2><p style="color:var(--mute)">See where your money goes, one week at a time.</p>
     <div class="onbrow"><div class="ic">${ONB_IC.log}</div><div><b>Log what you spend</b><span>Tap + when you buy something. It takes a few seconds.</span></div></div>
     <div class="onbrow"><div class="ic">${ONB_IC.in}</div><div><b>Add money in on payday</b><span>So SeaSlate can show what's left each week.</span></div></div>
     <div class="onbrow"><div class="ic">${ONB_IC.week}</div><div><b>Check your week</b><span>Charts and categories show where it went.</span></div></div>
-    <button class="primary" data-act="onb" data-v="next">Set up in 30 seconds</button><button class="ghostbtn" data-act="onb" data-v="skip" style="justify-self:center">Skip for now</button>`;
+    ${nav('next','Set up in 30 seconds')}<button class="ghostbtn" data-act="onb" data-v="exit" style="justify-self:center">Skip for now</button>`;
   else if(k==='week')h=`<h2 id="onbTitle">Your money and your week</h2>
-    <p class="onblabel">Currency symbol</p><div class="onbchips">${[...new Set([...ONB_CUR,onbCur])].map(c=>`<button data-act="onb" data-v="cur" data-c="${esc(c)}" aria-pressed="${c===onbCur}">${esc(c)}</button>`).join('')}</div>
-    <p class="onblabel">Which day does your week start? Most people pick payday.</p><div class="onbchips days">${[1,2,3,4,5,6,0].map(i=>`<button data-act="onb" data-v="ws" data-d="${i}" aria-pressed="${i===onbWs}">${DAYS[i].slice(0,3)}</button>`).join('')}</div>
-    <p class="note" style="margin:0">You can change both later in your profile.</p>
-    <button class="primary" data-act="onb" data-v="next">Next</button><button class="ghostbtn" data-act="onb" data-v="back" style="justify-self:center">Back</button>`;
+    <p class="onblabel" id="onbCurLbl">Currency</p><div id="onbCur"></div>
+    <p class="onblabel">Which day does your week start? Most people pick payday.</p>
+    <div class="daygrid" role="group" aria-label="Week starts on">${[1,2,3,4,5,6,0].map(i=>`<button type="button" data-act="onb" data-v="ws" data-d="${i}" aria-pressed="${i===onbWs}" aria-label="${DAYS[i]}">${DAYS[i].slice(0,3)}</button>`).join('')}</div>
+    <p class="note" style="margin:0">You can change both later in your profile.</p>${nav('next','Next')}`;
   else if(k==='cats')h=`<h2 id="onbTitle">Your categories</h2><p style="color:var(--mute)">Tap to turn off any you won't use, or add your own.</p>
-    <div class="onbchips cats">${onbCats.map(c=>`<button data-act="onb" data-v="cat" data-id="${esc(c.id)}" aria-pressed="${c.keep}"><span class="dot" style="background:${c.color}"></span>${esc(c.name)}</button>`).join('')}</div>
-    <form class="row" id="onbAdd" autocomplete="off"><input class="txt" id="onbNew" maxlength="24" placeholder="Add a category, e.g. Coffee" aria-label="New category"><button class="small-btn" type="submit">Add</button></form>
-    <button class="primary" data-act="onb" data-v="next">Next</button><button class="ghostbtn" data-act="onb" data-v="back" style="justify-self:center">Back</button>`;
-  else h=`<h2 id="onbTitle">You're all set</h2><p style="color:var(--mute)">Start by logging something you bought today, or what came in on your last payday.</p>
-    <button class="primary" data-act="onb" data-v="first">Log my first entry</button><button class="secbtn" data-act="onb" data-v="finish">Look around first</button>`;
-  $('#onbSheet').innerHTML=dots+h;
+    <div class="onbchips cats">${onbCats.map(c=>`<button type="button" data-act="onb" data-v="cat" data-id="${esc(c.id)}" aria-pressed="${c.keep}"><span class="dot" style="background:${c.color}"></span>${esc(c.name)}</button>`).join('')}</div>
+    <form class="row" id="onbAdd" autocomplete="off"><input class="txt" id="onbNew" maxlength="24" placeholder="Add a category, e.g. Coffee" aria-label="New category"><button class="small-btn" type="submit">Add</button></form>${nav('next','Next')}`;
+  else h=onbRedo?`<h2 id="onbTitle">All updated</h2><p style="color:var(--mute)">Your currency, week and categories are saved.</p>${nav('finish','Done')}`
+    :`<h2 id="onbTitle">You're all set</h2><p style="color:var(--mute)">Start by logging something you bought today, or what came in on your last payday.</p>
+    ${nav('first','Log my first entry')}<button class="ghostbtn" data-act="onb" data-v="finish" style="justify-self:center">Look around first</button>`;
+  $('#onbSheet').innerHTML=top+h;
+  if(k==='week')curPicker($('#onbCur'),()=>onbCur,v=>{onbCur=v},'onbCurLbl');
   const f=$('#onbAdd');if(f)f.addEventListener('submit',e=>{e.preventDefault();const n=$('#onbNew').value.trim().slice(0,24);if(!n)return;
     const ex=onbCats.find(c=>c.name.toLowerCase()===n.toLowerCase());if(ex)ex.keep=true;else onbCats.push({id:'c'+Date.now().toString(36),name:n,color:PAL[(onbCats.length+3)%PAL.length],keep:true});renderOnb();setTimeout(()=>{try{$('#onbNew').focus()}catch(_){}},30)});
+  $('#onbSheet').scrollTop=0;
   setTimeout(()=>{const x=$('#onbSheet .primary');if(x&&k!=='cats')try{x.focus({preventScroll:true})}catch(_){}},40)}
 function onbSave(){if(!user)return;S.settings.cur=onbCur;S.settings.ws=onbWs;
   if(!isGuest()&&onbCats){if(!onbCats.some(c=>c.keep))onbCats[0].keep=true;S.settings.cats=onbCats.map(c=>({id:c.id,name:c.name,color:c.color,hidden:!c.keep}))}
   hasDoc=true;putSettings()}
-function onbClose(){try{localStorage.setItem(onbKey(),'1')}catch(e){}$('#onbModal').hidden=true}
+function onbClose(){try{localStorage.setItem(onbKey(),'1')}catch(e){}$('#onbModal').hidden=true;document.body.style.overflow='';if(sCurPk)sCurPk.sync()}
 function onbAct(v,b){const steps=onbSteps();
   if(v==='next'){onbStep=Math.min(steps.length-1,onbStep+1);if(steps[onbStep]==='done')onbSave();renderOnb()}
-  else if(v==='back'){onbStep=Math.max(0,onbStep-1);renderOnb()}
-  else if(v==='cur'){onbCur=b.dataset.c;renderOnb()}
-  else if(v==='ws'){onbWs=+b.dataset.d;renderOnb()}
+  else if(v==='back'){onbStep=Math.max(onbRedo?1:0,onbStep-1);renderOnb()}
+  else if(v==='ws'){onbWs=+b.dataset.d;$('#onbSheet').querySelectorAll('.daygrid button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.d===onbWs))}
   else if(v==='cat'){const c=onbCats.find(x=>x.id===b.dataset.id);if(c){c.keep=!c.keep;if(!onbCats.some(x=>x.keep))c.keep=true}renderOnb()}
-  else if(v==='skip'){onbSave();onbClose()}
-  else if(v==='finish'){onbClose();go('overview')}
+  else if(v==='exit'){if(!onbRedo)onbSave();onbClose()}
+  else if(v==='finish'){onbClose();if(!onbRedo)go('overview');else render()}
   else if(v==='first'){onbClose();openAdd()}}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#onbModal').hidden){onbSave();onbClose()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#onbModal').hidden){if(!onbRedo)onbSave();onbClose()}});
 
 /* ---------- start ---------- */
 render();
