@@ -237,6 +237,19 @@ body{-webkit-tap-highlight-color:transparent}
 .modal[hidden]{display:none!important}
 .sheet{width:100%;max-width:420px;background:var(--soft);border-radius:22px;padding:24px 22px 20px;box-shadow:0 20px 50px rgb(0 0 0 / .25);display:grid;gap:12px}
 .sheet h2{margin:0;font-size:20px}.sheet p{margin:0}
+.onb{gap:16px;max-height:calc(100dvh - 40px);overflow:auto}
+.onbdots{display:flex;gap:6px}.onbdots i{width:22px;height:4px;border-radius:2px;background:var(--line)}.onbdots i.on{background:var(--teal)}
+.onbrow{display:flex;gap:14px;align-items:flex-start}.onbrow .ic{width:38px;height:38px;border-radius:12px;background:var(--tealsoft);display:grid;place-items:center;flex:none}
+.onbrow .ic svg{width:20px;height:20px;fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.onbrow b{display:block;font-weight:600}.onbrow span{color:var(--mute);font-size:14px}
+.onbchips{display:flex;flex-wrap:wrap;gap:8px}
+.onbchips button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.onbchips button[aria-pressed=true]{background:var(--tealsoft);border-color:var(--teal);font-weight:600}
+.onbchips.cats button[aria-pressed=false] .dot{opacity:.35}.onbchips.cats button[aria-pressed=false]{color:var(--mute);text-decoration:line-through}
+.onbchips.days button{min-width:52px;justify-content:center;padding:0 10px}
+.onblabel{font-size:14px;color:var(--mute);margin:0 0 -6px}
+.linklist{display:grid}.linklist>*{padding:0;background:none;font:inherit;display:flex;justify-content:space-between;align-items:center;min-height:48px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:16px;width:100%;text-align:left}
+.linklist>*:first-child{border-top:0}.linklist span{color:var(--teal);font-weight:600;font-size:15px}
 .danger-zone{border:1px solid light-dark(#efd3c9,#4a2a22)}
 .cal{margin-top:12px;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:12px}
 .calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
@@ -273,6 +286,7 @@ body{-webkit-tap-highlight-color:transparent}
         <button class="primary" data-act="auth-email">Continue with email</button>
         <button class="secbtn" data-act="auth-guest" id="guestBtn">Continue as guest</button>
         <p class="note">Guests can start logging straight away. Your entries are saved, and you can create an account later to keep them on all your devices and make your own categories.</p>
+        <p class="note" style="margin:0">See how SeaSlate looks after your data in the <a href="privacy.html" style="color:var(--teal);font-weight:600">privacy policy</a>.</p>
         <p class="err" id="aErr0"></p>
       </div>
       <form id="aForm" autocomplete="on" hidden novalidate>
@@ -283,6 +297,7 @@ body{-webkit-tap-highlight-color:transparent}
         <label class="field" style="margin:0"><span>Password</span><input class="txt" id="aPass" type="password" autocomplete="current-password" placeholder="At least 6 characters"></label>
         <label class="check" style="padding:0"><input type="checkbox" id="aKeep" checked><span>Keep me logged in on this device<small>Untick on shared computers. You'll be logged out when you close the browser.</small></span></label>
         <button class="primary" type="submit" id="aSubmit">Log in</button>
+        <p class="note" id="aPriv" hidden style="margin:0">By creating an account you agree to how SeaSlate handles your data, explained in the <a href="privacy.html" style="color:var(--teal);font-weight:600">privacy policy</a>.</p>
         <p class="err" id="aErr1"></p>
         <div class="btnrow" style="margin:0"><button type="button" class="ghostbtn" data-act="auth-back">Back</button><button type="button" class="linkbtn" data-act="auth-forgot" id="aForgot">Forgot password?</button></div>
       </form>
@@ -411,6 +426,13 @@ body{-webkit-tap-highlight-color:transparent}
       <label class="check"><input type="checkbox" id="pKeep"><span>Keep me logged in on this device<small>When this is off, you're logged out when you close the browser.</small></span></label>
       <div class="linkrow"><span>Password</span><button class="linkbtn" data-act="pw-reset" id="pwBtn">Send me a reset email</button></div>
     </div>
+    <div class="card"><h2>Your data</h2>
+      <div class="linklist">
+        <button data-act="export">Download my data<span>CSV</span></button>
+        <a href="privacy.html">Privacy policy<span>Read</span></a>
+        <a id="fbLink" href="mailto:seaslate.app@gmail.com?subject=SeaSlate%20feedback">Send feedback<span>Email</span></a>
+      </div>
+    </div>
     <div class="card"><h2>Account</h2>
       <p id="accText" style="margin:0 0 6px"></p>
       <div class="btnrow"><span></span><button class="ghostbtn danger" data-act="logout" id="logoutBtn">Log out</button></div>
@@ -442,6 +464,7 @@ body{-webkit-tap-highlight-color:transparent}
   <button class="secbtn" data-act="merge-no" id="mergeNo">Leave it behind</button>
   <p class="note" id="mergeNote">If you leave it behind, the guest data can't be recovered.</p>
 </div></div>
+<div class="modal" id="onbModal" role="dialog" aria-modal="true" aria-labelledby="onbTitle" hidden><div class="sheet onb" id="onbSheet"></div></div>
 <div class="toast" id="toast" role="status"><span id="toastT"></span><button id="toastB" hidden>Undo</button></div>
 
 <script src="config.js"></script>
@@ -482,9 +505,10 @@ function stopData(){unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[]}
 function startData(){stopData();const me=user.uid;loaded=false;S.entries=[];S.goals=[];S.settings=JSON.parse(JSON.stringify(DEF));status('Loading…');render();
   unsubs.push(F.onSnapshot(F.collection(F.db,'users',me,'goals'),s=>{if(!user||user.uid!==me)return;S.goals=s.docs.map(d=>cleanGoal(d.data(),d.id)).filter(Boolean).sort((a,b)=>a.created-b.created);render()},e=>{}));
   let gotE=false;const t=setTimeout(()=>{if(!gotE)status("Can't reach SeaSlate's server yet. Still trying…")},10000);
-  unsubs.push(F.onSnapshot(F.doc(F.db,'users',me),s=>{if(!user||user.uid!==me)return;S.settings=JSON.parse(JSON.stringify(DEF));if(s.exists())applySettings(s.data());render()},e=>status("Couldn't load your settings.")));
+  gotSet=false;hasDoc=false;
+  unsubs.push(F.onSnapshot(F.doc(F.db,'users',me),s=>{if(!user||user.uid!==me)return;S.settings=JSON.parse(JSON.stringify(DEF));gotSet=true;hasDoc=s.exists();if(hasDoc)applySettings(s.data());render();maybeOnboard()},e=>status("Couldn't load your settings.")));
   unsubs.push(F.onSnapshot(F.query(F.collection(F.db,'users',me,'entries'),F.orderBy('ts','desc')),s=>{if(!user||user.uid!==me)return;gotE=true;clearTimeout(t);
-    S.entries=s.docs.map(d=>clean({...d.data(),id:d.id})).filter(Boolean);loaded=true;status('');render()},
+    S.entries=s.docs.map(d=>clean({...d.data(),id:d.id})).filter(Boolean);loaded=true;status('');render();maybeOnboard()},
     e=>{clearTimeout(t);loaded=true;status("Couldn't load your entries.");render()}))}
 
 /* ---------- dates & money ---------- */
@@ -787,6 +811,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='cmon'){calM=addM(calM,+v);renderAdd()}
   else if(a==='htype'){hType=v;renderHistory()}
   else if(a==='edit'){const en=S.entries.find(x=>x.id===v);if(en)openAdd(en)}
+  else if(a==='export'){exportCSV()}
+  else if(a==='onb'){onbAct(v,b)}
   else if(a==='goal-show'){showGoal(v,'hist')}
   else if(a==='goal-new'){openGoalForm(null)}
   else if(a==='goal-cancel'){closeGoalForm()}
@@ -834,7 +860,7 @@ function showAuth(step){authStepNow=step;document.body.classList.add('authing');
   if(step==='form')renderForm();
   if(step==='verify')$('#aVerifyNote').textContent=`We sent a link to ${user&&user.email||'your email'}. Tap it to confirm you're signing up to SeaSlate, then come back here. Check your spam folder if you can't see it.`;
   window.scrollTo(0,0)}
-function renderForm(){const up=formKind==='signup';
+function renderForm(){const up=formKind==='signup';$('#aPriv').hidden=!up;
   document.querySelectorAll('[data-act=akind]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===formKind));
   $('#aTitle').textContent=authMode==='upgrade'?(up?'Create your account':'Log in to your account'):(up?'Create your account':'Welcome back');
   $('#aNote').textContent=authMode==='upgrade'?(up?"Everything you've logged as a guest moves into your new account.":"Your guest entries will be added to this account."):(up?"We'll email you a link to confirm it's really you.":'');
@@ -900,7 +926,7 @@ async function mergeGuest(m){const me=user.uid;
   for(const c of m.settings.cats)if(!base.some(b=>b.id===c.id||String(b.name).toLowerCase()===c.name.toLowerCase()))base.push(c);
   await F.setDoc(F.doc(F.db,'users',me),{cats:base,cur:d&&d.cur||m.settings.cur,ws:d&&typeof d.ws==='number'?d.ws:m.settings.ws,updated:Date.now()},{merge:true})}
 async function onUser(u){document.body.classList.remove('booting');const prev=user&&user.uid;user=u;logoutArm=false;delReset();
-  if(!u){stopData();$('#aEmail').value='';$('#aPass').value='';S.entries=[];S.settings=JSON.parse(JSON.stringify(DEF));loaded=false;authMode='login';showAuth('welcome');return}
+  if(!u){stopData();$('#onbModal').hidden=true;$('#aEmail').value='';$('#aPass').value='';S.entries=[];S.settings=JSON.parse(JSON.stringify(DEF));loaded=false;authMode='login';showAuth('welcome');return}
   if(!u.isAnonymous&&!u.emailVerified){stopData();showAuth('verify');return}
   closeAuth();renderAccount();
   if(mergeFrom){const m=mergeFrom;mergeFrom=null;if(guestHasData(m))askMerge(m)}
@@ -953,7 +979,70 @@ function askMerge(m){pendingMerge=m;mergeNoArm=false;
 async function mergeChoice(add){const m=pendingMerge;if(!m)return;
   if(!add&&!mergeNoArm){mergeNoArm=true;$('#mergeNo').textContent='Tap again to leave it behind';return}
   $('#mergeModal').hidden=true;pendingMerge=null;
-  if(add){try{await mergeGuest(m);toast('Your guest data was added.')}catch(e){toast("Couldn't add your guest data.")}}else toast('Guest data left behind.')}
+  if(add){try{await mergeGuest(m);toast('Your guest data was added.')}catch(e){toast("Couldn't add your guest data.")}}else{toast('Guest data left behind.');maybeOnboard()}}
+
+
+/* ---------- your data: CSV export ---------- */
+function csvCell(v){if(typeof v==='number')return String(Math.round(v*100)/100);let t=String(v??'');if(/^[=+\-@\t\r]/.test(t))t="'"+t;return /[",\n\r]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t}
+function exportCSV(){if(!user)return;
+  const TYPES={out:'Spent',in:'Money in',save:'Added to goal',take:'Taken from goal'};
+  const gName=id=>{const g=S.goals.find(x=>x.id===id);return g?g.name:''};
+  const pad=n=>String(n).padStart(2,'0'),iso=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+  const rows=[['Date','Type','Category','Goal','Note','Amount','Currency']];
+  [...S.entries].sort((a,b)=>a.ts-b.ts).forEach(e=>rows.push([iso(e.ts),TYPES[e.type]||e.type,e.type==='out'?catOf(e.cat).name:'',e.goal?gName(e.goal):'',e.note||'',(e.type==='out'||e.type==='save'?-1:1)*e.amount,S.settings.cur]));
+  if(S.goals.length){rows.push([]);rows.push(['Goal','Target','Saved so far','Due','Status','','']);
+    S.goals.forEach(g=>{const sv=S.entries.filter(e=>e.goal===g.id).reduce((t,e)=>t+(e.type==='save'?e.amount:-e.amount),0);rows.push([g.name,g.target,sv,g.due?iso(g.due):'',g.done?'Completed':'Active','',''])})}
+  const csv='﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='seaslate-'+iso(Date.now())+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  toast(S.entries.length?'Downloaded '+S.entries.length+(S.entries.length===1?' entry':' entries'):'Downloaded (nothing logged yet)')}
+
+/* ---------- first-run onboarding ---------- */
+let gotSet=false,hasDoc=false,onbStep=0,onbFor=null,onbCats=null,onbCur='$',onbWs=1;
+const onbKey=()=>'seaslate-onb-'+(user?user.uid:'');
+function onbSeen(){try{return localStorage.getItem(onbKey())==='1'}catch(e){return false}}
+function maybeOnboard(){if(!user||!loaded||!gotSet||hasDoc||onbFor===user.uid||onbSeen())return;
+  if(S.entries.length||S.goals.length||!$('#mergeModal').hidden||!$('#v-auth').hidden)return;
+  onbFor=user.uid;onbStep=0;onbCur=S.settings.cur;onbWs=S.settings.ws;onbCats=S.settings.cats.map(c=>({...c,keep:!c.hidden}));
+  $('#onbModal').hidden=false;renderOnb()}
+const ONB_IC={log:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',in:'<svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',week:'<svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 7-9"/></svg>'};
+const ONB_CUR=['$','NT$','HK$','US$','£','€','¥'];
+function onbSteps(){return isGuest()?['hi','week','done']:['hi','week','cats','done']}
+function renderOnb(){const steps=onbSteps(),k=steps[onbStep],dots=`<div class="onbdots" aria-hidden="true">${steps.map((_,i)=>`<i class="${i<=onbStep?'on':''}"></i>`).join('')}</div>`;let h='';
+  if(k==='hi')h=`<h2 id="onbTitle">Welcome to SeaSlate</h2><p style="color:var(--mute)">See where your money goes, one week at a time.</p>
+    <div class="onbrow"><div class="ic">${ONB_IC.log}</div><div><b>Log what you spend</b><span>Tap + when you buy something. It takes a few seconds.</span></div></div>
+    <div class="onbrow"><div class="ic">${ONB_IC.in}</div><div><b>Add money in on payday</b><span>So SeaSlate can show what's left each week.</span></div></div>
+    <div class="onbrow"><div class="ic">${ONB_IC.week}</div><div><b>Check your week</b><span>Charts and categories show where it went.</span></div></div>
+    <button class="primary" data-act="onb" data-v="next">Set up in 30 seconds</button><button class="ghostbtn" data-act="onb" data-v="skip" style="justify-self:center">Skip for now</button>`;
+  else if(k==='week')h=`<h2 id="onbTitle">Your money and your week</h2>
+    <p class="onblabel">Currency symbol</p><div class="onbchips">${[...new Set([...ONB_CUR,onbCur])].map(c=>`<button data-act="onb" data-v="cur" data-c="${esc(c)}" aria-pressed="${c===onbCur}">${esc(c)}</button>`).join('')}</div>
+    <p class="onblabel">Which day does your week start? Most people pick payday.</p><div class="onbchips days">${[1,2,3,4,5,6,0].map(i=>`<button data-act="onb" data-v="ws" data-d="${i}" aria-pressed="${i===onbWs}">${DAYS[i].slice(0,3)}</button>`).join('')}</div>
+    <p class="note" style="margin:0">You can change both later in your profile.</p>
+    <button class="primary" data-act="onb" data-v="next">Next</button><button class="ghostbtn" data-act="onb" data-v="back" style="justify-self:center">Back</button>`;
+  else if(k==='cats')h=`<h2 id="onbTitle">Your categories</h2><p style="color:var(--mute)">Tap to turn off any you won't use, or add your own.</p>
+    <div class="onbchips cats">${onbCats.map(c=>`<button data-act="onb" data-v="cat" data-id="${esc(c.id)}" aria-pressed="${c.keep}"><span class="dot" style="background:${c.color}"></span>${esc(c.name)}</button>`).join('')}</div>
+    <form class="row" id="onbAdd" autocomplete="off"><input class="txt" id="onbNew" maxlength="24" placeholder="Add a category, e.g. Coffee" aria-label="New category"><button class="small-btn" type="submit">Add</button></form>
+    <button class="primary" data-act="onb" data-v="next">Next</button><button class="ghostbtn" data-act="onb" data-v="back" style="justify-self:center">Back</button>`;
+  else h=`<h2 id="onbTitle">You're all set</h2><p style="color:var(--mute)">Start by logging something you bought today, or what came in on your last payday.</p>
+    <button class="primary" data-act="onb" data-v="first">Log my first entry</button><button class="secbtn" data-act="onb" data-v="finish">Look around first</button>`;
+  $('#onbSheet').innerHTML=dots+h;
+  const f=$('#onbAdd');if(f)f.addEventListener('submit',e=>{e.preventDefault();const n=$('#onbNew').value.trim().slice(0,24);if(!n)return;
+    const ex=onbCats.find(c=>c.name.toLowerCase()===n.toLowerCase());if(ex)ex.keep=true;else onbCats.push({id:'c'+Date.now().toString(36),name:n,color:PAL[(onbCats.length+3)%PAL.length],keep:true});renderOnb();setTimeout(()=>{try{$('#onbNew').focus()}catch(_){}},30)});
+  setTimeout(()=>{const x=$('#onbSheet .primary');if(x&&k!=='cats')try{x.focus({preventScroll:true})}catch(_){}},40)}
+function onbSave(){if(!user)return;S.settings.cur=onbCur;S.settings.ws=onbWs;
+  if(!isGuest()&&onbCats){if(!onbCats.some(c=>c.keep))onbCats[0].keep=true;S.settings.cats=onbCats.map(c=>({id:c.id,name:c.name,color:c.color,hidden:!c.keep}))}
+  hasDoc=true;putSettings()}
+function onbClose(){try{localStorage.setItem(onbKey(),'1')}catch(e){}$('#onbModal').hidden=true}
+function onbAct(v,b){const steps=onbSteps();
+  if(v==='next'){onbStep=Math.min(steps.length-1,onbStep+1);if(steps[onbStep]==='done')onbSave();renderOnb()}
+  else if(v==='back'){onbStep=Math.max(0,onbStep-1);renderOnb()}
+  else if(v==='cur'){onbCur=b.dataset.c;renderOnb()}
+  else if(v==='ws'){onbWs=+b.dataset.d;renderOnb()}
+  else if(v==='cat'){const c=onbCats.find(x=>x.id===b.dataset.id);if(c){c.keep=!c.keep;if(!onbCats.some(x=>x.keep))c.keep=true}renderOnb()}
+  else if(v==='skip'){onbSave();onbClose()}
+  else if(v==='finish'){onbClose();go('overview')}
+  else if(v==='first'){onbClose();openAdd()}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#onbModal').hidden){onbSave();onbClose()}});
 
 /* ---------- start ---------- */
 render();

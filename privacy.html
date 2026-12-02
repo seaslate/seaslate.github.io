@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>Privacy · SeaSlate</title>
+<meta name="description" content="How SeaSlate handles your data: what it keeps, where, and how to take it with you or delete it.">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=EB+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e3f0ec,#0b1615);--soft:light-dark(#ffffff,#12201e);--line:light-dark(#d2e3df,#20322f);
+--ink:light-dark(#0e2926,#e2eeeb);--mute:light-dark(#5a736f,#8ea7a2);
+--teal:light-dark(#0f766e,#2ec4b0);--tealsoft:light-dark(#d4eeea,#163833);--on:light-dark(#ffffff,#03201c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.app{max-width:640px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 18px 56px}
+.hero{position:relative;overflow:hidden;isolation:isolate;background:var(--teal);color:var(--on);border-radius:24px;padding:26px 22px 58px}
+.word{font-family:'EB Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:40px;line-height:1;text-decoration:none;color:inherit}
+.hero h1{font-size:26px;font-weight:600;margin:14px 0 2px}.hero p{margin:0;opacity:.85;font-size:15px}
+.waves{position:absolute;left:0;right:0;bottom:0;width:100%;height:80px;z-index:-1;overflow:visible}
+.slide{animation:slide linear infinite}.s1{animation-duration:14s;--d:-200px}.s2{animation-duration:9s;--d:-160px}
+.bob{animation:bob ease-in-out infinite alternate}.b1{animation-duration:6s}.b2{animation-duration:4.5s;animation-delay:-2s}
+@keyframes slide{to{transform:translateX(var(--d))}}@keyframes bob{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
+@media (prefers-reduced-motion:reduce){.slide,.bob{animation:none}}
+.short{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin:18px 0 8px}
+.short h2{margin:0 0 8px;font-size:17px}
+.short ul{margin:0;padding-left:20px}.short li{margin:4px 0}
+section{padding:18px 4px 0}
+section h2{font-size:19px;margin:10px 0 6px;font-weight:600}
+section p,section li{color:var(--ink)}
+section p{margin:0 0 10px}
+section ul{margin:0 0 10px;padding-left:20px}
+.mute{color:var(--mute);font-size:14px}
+a{color:var(--teal);font-weight:600}
+.back{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:14px;background:var(--teal);color:var(--on);text-decoration:none;margin-top:22px;width:100%}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <svg class="waves" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><g class="bob b1"><path class="slide s1" d="M0 68 Q50.0 54 100.0 68 T200 68 T300 68 T400 68 T500 68 T600 68 T700 68 T800 68 V140 H0Z" fill="var(--on)" opacity=".08"/></g><g class="bob b2"><path class="slide s2" d="M0 90 Q40.0 80 80.0 90 T160 90 T240 90 T320 90 T400 90 T480 90 T560 90 T640 90 T720 90 T800 90 V140 H0Z" fill="var(--on)" opacity=".09"/></g></svg>
+    <a class="word" href="./">SeaSlate</a>
+    <h1>Privacy</h1>
+    <p>Last updated 2 December 2026</p>
+  </header>
+
+  <div class="short">
+    <h2>The short version</h2>
+    <ul>
+      <li>SeaSlate keeps only what you type into it, plus your email if you make an account.</li>
+      <li>Your data is never sold, shared with advertisers or used to show you ads.</li>
+      <li>There are no ads and no tracking or analytics tools.</li>
+      <li>You can download everything as a spreadsheet, or delete your account and all your data, at any time from your profile.</li>
+    </ul>
+  </div>
+
+  <section>
+    <h2>What SeaSlate keeps</h2>
+    <ul>
+      <li><b>Your account:</b> your email address, an encrypted password (handled by Google Firebase; SeaSlate never sees it) and the name you choose, if any.</li>
+      <li><b>What you log:</b> spending, money in, goal deposits, with their amounts, categories, notes and dates.</li>
+      <li><b>Your setup:</b> categories and their colours, savings goals, your currency symbol and which day your week starts.</li>
+    </ul>
+    <p>If you use SeaSlate as a guest, there's no email. Your data is linked to an anonymous ID instead.</p>
+    <p>SeaSlate doesn't connect to your bank and doesn't ask for card or account numbers. Please don't put them in notes either.</p>
+  </section>
+
+  <section>
+    <h2>Where it's stored</h2>
+    <p>Your data is stored with <b>Google Firebase</b> (Firebase Authentication and Cloud Firestore), which may keep it on servers outside your country. It's encrypted in transit and at rest by Google.</p>
+    <p>SeaSlate's security rules only let you read or change your own data. Other users can't see it.</p>
+    <p>Your device also keeps a copy so SeaSlate works offline, and remembers whether you chose "Keep me logged in". This stays in your browser and isn't used for tracking.</p>
+  </section>
+
+  <section>
+    <h2>Emails</h2>
+    <p>SeaSlate only emails you when you ask it to: confirming your email, resetting your password, or similar account messages. They're sent through Google from seaslate.app@gmail.com. There's no newsletter or marketing.</p>
+  </section>
+
+  <section>
+    <h2>Who can see your data</h2>
+    <p>Only you, through the app. As the person running SeaSlate, I have technical access to the database through Firebase. I won't look at your entries unless you ask me to help fix a problem with your account.</p>
+    <p>SeaSlate doesn't sell, rent or share your data. The only exception would be if the law requires it.</p>
+  </section>
+
+  <section>
+    <h2>Other services the page loads</h2>
+    <p>The fonts come from Google Fonts, and the app code comes from Google's Firebase servers. As with any website, those servers see your device's IP address when they send the files.</p>
+  </section>
+
+  <section>
+    <h2>Taking your data with you, or deleting it</h2>
+    <ul>
+      <li><b>Download:</b> Profile → Your data → Download my data. This saves a spreadsheet (CSV) of every entry and goal.</li>
+      <li><b>Delete:</b> Profile → Delete account. This permanently deletes your account and everything in it straight away. Some copies may stay in Google's backups for a short time before they're removed.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Changes and contact</h2>
+    <p>If this policy changes in a way that matters, the date at the top will change, and big changes will be mentioned in the app.</p>
+    <p>Questions or requests: <a href="mailto:seaslate.app@gmail.com">seaslate.app@gmail.com</a></p>
+    <a class="back" href="./">Back to SeaSlate</a>
+  </section>
+</div>
+</body>
+</html>
