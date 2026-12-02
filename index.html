@@ -192,6 +192,23 @@ body.authing nav,body.authing .top,body.authing .app>section:not(#v-auth){displa
 .sel2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .done-list summary{cursor:pointer;color:var(--mute);font-size:14px;padding:8px 0;min-height:44px;display:flex;align-items:center}
 .slide.t1{animation-duration:5s;--d:-40px}.slide.t2{animation-duration:3.5s;--d:-40px}
+#v-profile:not([hidden]),#v-cats:not([hidden]){display:flex;flex-direction:column;gap:22px}
+.ctarow{display:flex;gap:10px;align-items:stretch}.ctarow .primary{flex:1 1 auto;min-height:56px;font-size:17px}.ctarow .secbtn{flex:0 0 auto;width:auto;padding:0 22px;min-height:56px;font-size:16px}
+.dd{position:relative;display:inline-block}
+.set .dd{flex:none;width:150px}.frow .dd{flex:1}.sel2 .dd{display:block}
+.dd-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;cursor:pointer;font-size:15px;color:var(--ink)}
+.dd-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd-btn svg{width:16px;height:16px;flex:none;stroke:var(--mute);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.dd-btn[aria-expanded=true]{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 18%,transparent)}
+.dd-btn[aria-expanded=true] svg{transform:rotate(180deg)}
+.dd-btn:disabled{opacity:.5;cursor:default}
+.dd-pop{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:40;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 10px 28px rgb(10 50 45 / .14);max-height:280px;overflow-y:auto;min-width:100%}
+.dd-pop.up{top:auto;bottom:calc(100% + 6px)}
+.dd-opt{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;padding:0 12px;min-height:42px;border-radius:10px;font-size:15px;color:var(--ink)}
+.dd-opt:hover,.dd-opt:focus-visible{background:var(--bg);outline:none}
+.dd-opt[aria-selected=true]{background:var(--tealsoft);color:var(--teal);font-weight:600}
+.dd-opt[aria-selected=true]::after{content:"";width:12px;height:7px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg) translate(1px,-2px)}
+select.dd-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important}
 .danger-zone{border:1px solid light-dark(#efd3c9,#4a2a22)}
 .cal{margin-top:12px;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:12px}
 .calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
@@ -311,7 +328,7 @@ body.authing nav,body.authing .top,body.authing .app>section:not(#v-auth){displa
   <section id="v-cats" hidden>
     <div class="card" id="guestCats" hidden><h2>Make your own categories</h2>
       <p style="margin:0 0 16px">Create a free account to add, rename and colour your own categories. Everything you've logged as a guest comes with you.</p>
-      <button class="primary" data-act="upgrade">Create an account</button></div>
+      <div class="ctarow"><button class="primary" data-act="upgrade">Create an account</button><button class="secbtn" data-act="upgrade-login">Log in</button></div></div>
     <div class="card" id="catsCard"><h2>Your categories</h2><div id="catList"></div>
       <form id="catForm" style="margin-top:16px" autocomplete="off">
         <input class="txt" id="cName" maxlength="24" placeholder="New category name" aria-label="New category name">
@@ -345,29 +362,25 @@ body.authing nav,body.authing .top,body.authing .app>section:not(#v-auth){displa
       <div class="phead"><div class="avatar" id="pAv">E</div><div><h2 id="pName">Your profile</h2><p id="pEmail"></p><span class="badge" id="pBadge"></span></div></div>
       <div class="stats"><div class="stat"><b class="num" id="pEntries">0</b><span>entries logged</span></div><div class="stat"><b class="num" id="pSince">—</b><span>tracking since</span></div><div class="stat"><b class="num" id="pCats">0</b><span>categories</span></div></div>
     </div>
-    <div class="gap"></div>
     <div class="card" id="pGuest" hidden><h2>Save your data</h2>
       <p style="margin:0 0 16px">You're using SeaSlate as a guest. Your entries are saved to this guest session on this device only. Create a free account to keep them safe, use SeaSlate on your other devices and make your own categories.</p>
-      <button class="primary" data-act="upgrade">Create an account</button></div>
+      <div class="ctarow"><button class="primary" data-act="upgrade">Create an account</button><button class="secbtn" data-act="upgrade-login">Log in</button></div>
+      <p class="note" style="margin:10px 0 0">Already have an account? Log in and your guest entries are added to it.</p></div>
     <div class="card" id="pNameCard"><h2>Your name</h2>
       <form id="pNameForm" class="row" autocomplete="off"><input class="txt" id="pNameIn" maxlength="40" placeholder="Your name" aria-label="Your name"><button class="small-btn" type="submit">Save</button></form>
     </div>
-    <div class="gap"></div>
     <div class="card"><h2>Settings</h2>
       <div class="set"><label for="sCur">Currency symbol</label><input class="sel" id="sCur" maxlength="4"></div>
       <div class="set"><label for="sWs">Week starts on</label><select class="sel" id="sWs"></select></div>
     </div>
-    <div class="gap"></div>
     <div class="card" id="pSecurity"><h2>Login and security</h2>
       <label class="check"><input type="checkbox" id="pKeep"><span>Keep me logged in on this device<small>When this is off, you're logged out when you close the browser.</small></span></label>
       <div class="linkrow"><span>Password</span><button class="linkbtn" data-act="pw-reset" id="pwBtn">Send me a reset email</button></div>
     </div>
-    <div class="gap"></div>
     <div class="card"><h2>Account</h2>
       <p id="accText" style="margin:0 0 6px"></p>
       <div class="btnrow"><span></span><button class="ghostbtn danger" data-act="logout" id="logoutBtn">Log out</button></div>
     </div>
-    <div class="gap"></div>
     <div class="card danger-zone"><h2>Delete account</h2>
       <p class="note" style="margin:0 0 12px" id="delText">This permanently deletes your account and every entry, category and setting in it. It can't be undone.</p>
       <div id="delStart"><button class="ghostbtn danger" data-act="del-start" style="padding-left:0">Delete my account…</button></div>
@@ -648,6 +661,33 @@ document.addEventListener('submit',e=>{const f=e.target.closest('.gform');if(!f)
   putEntry({id:uid(),type,amount:a,cat:'',note:$('#gmNote').value.trim().slice(0,80),ts:Date.now(),goal:id});
   gOpen=null;gMode=null;renderGoals();toast((type==='save'?'Added ':'Took out ')+money(a)+(type==='save'?' to ':' from ')+g.name)});
 
+/* ---------- SeaSlate-styled dropdowns (replace the browser's own select menus) ---------- */
+function enhanceSelect(sel){if(!sel||sel.dataset.dd)return;sel.dataset.dd='1';
+  const wrap=document.createElement('div');wrap.className='dd';sel.parentNode.insertBefore(wrap,sel);wrap.appendChild(sel);
+  const btn=document.createElement('button');btn.type='button';btn.className=sel.className.replace(/\bdd-native\b/,'')+' dd-btn';btn.setAttribute('aria-haspopup','listbox');btn.setAttribute('aria-expanded','false');
+  if(sel.getAttribute('aria-label'))btn.setAttribute('aria-label',sel.getAttribute('aria-label'));
+  if(sel.id){const lab=document.querySelector(`label[for="${sel.id}"]`);if(lab){lab.addEventListener('click',ev=>{ev.preventDefault();btn.focus()})}btn.id=sel.id+'-btn'}
+  btn.innerHTML='<span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  const pop=document.createElement('div');pop.className='dd-pop';pop.setAttribute('role','listbox');pop.hidden=true;
+  wrap.appendChild(btn);wrap.appendChild(pop);sel.classList.add('dd-native');sel.tabIndex=-1;sel.setAttribute('aria-hidden','true');
+  const sync=()=>{const o=sel.options[sel.selectedIndex];btn.firstChild.textContent=o?o.textContent:'';btn.disabled=sel.disabled};
+  const close=()=>{pop.hidden=true;btn.setAttribute('aria-expanded','false')};
+  const open=()=>{document.querySelectorAll('.dd-pop').forEach(p=>{if(p!==pop){p.hidden=true;p.previousSibling.setAttribute('aria-expanded','false')}});
+    pop.innerHTML=[...sel.options].map((o,i)=>`<button type="button" class="dd-opt" role="option" data-i="${i}" aria-selected="${i===sel.selectedIndex}">${esc(o.textContent)}</button>`).join('');
+    pop.hidden=false;btn.setAttribute('aria-expanded','true');
+    const r=btn.getBoundingClientRect();pop.classList.toggle('up',window.innerHeight-r.bottom<Math.min(280,pop.scrollHeight+12)&&r.top>window.innerHeight-r.bottom);
+    const cur=pop.querySelector('[aria-selected=true]')||pop.firstChild;if(cur){cur.scrollIntoView({block:'nearest'});cur.focus()}};
+  btn.addEventListener('click',()=>{pop.hidden?open():close()});
+  btn.addEventListener('keydown',ev=>{if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ev.preventDefault();open()}});
+  pop.addEventListener('click',ev=>{const o=ev.target.closest('.dd-opt');if(!o)return;const i=+o.dataset.i;if(i!==sel.selectedIndex){sel.selectedIndex=i;sel.dispatchEvent(new Event('change',{bubbles:true}))}sync();close();btn.focus()});
+  pop.addEventListener('keydown',ev=>{const opts=[...pop.querySelectorAll('.dd-opt')],k=opts.indexOf(document.activeElement);
+    if(ev.key==='ArrowDown'){ev.preventDefault();(opts[k+1]||opts[0]).focus()}else if(ev.key==='ArrowUp'){ev.preventDefault();(opts[k-1]||opts[opts.length-1]).focus()}
+    else if(ev.key==='Escape'||ev.key==='Tab'){if(ev.key==='Escape')ev.preventDefault();close();btn.focus()}});
+  new MutationObserver(sync).observe(sel,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});
+  sel.addEventListener('change',sync);sel._ddSync=sync;sync()}
+document.addEventListener('click',ev=>{if(!ev.target.closest('.dd'))document.querySelectorAll('.dd-pop').forEach(p=>{if(!p.hidden){p.hidden=true;p.previousSibling.setAttribute('aria-expanded','false')}})});
+['#sWs','#hCat','#gfMonth','#gfYear'].forEach(s=>enhanceSelect($(s)));
+
 /* ---------- shell ---------- */
 function go(v){view=v;logoutArm=false;if(v!=='cats')catArm=null;if(v!=='profile')delReset();if(v!=='goals'){gArm=null;gDelArm=false}for(const k of['overview','add','history','cats','profile','goals'])$('#v-'+k).hidden=k!==v;
   $('#avBtn').setAttribute('aria-current',v==='profile');
@@ -696,6 +736,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='auth-resend')resend()
   else if(a==='logout-now')F.signOut(F.auth)
   else if(a==='upgrade'){if(isGuest()){authMode='upgrade';formKind='signup';showAuth('form')}}
+  else if(a==='upgrade-login'){if(isGuest()){authMode='upgrade';formKind='signin';showAuth('form')}}
   else if(a==='logout'){if(!logoutArm){logoutArm=true;renderAccount();return}logoutArm=false;F.signOut(F.auth).catch(()=>{})}
 });
 function status(t){$('#status').textContent=t}
