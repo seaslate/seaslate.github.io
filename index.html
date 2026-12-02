@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
+<meta name="color-scheme" content="only light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="SeaSlate">
@@ -20,12 +21,12 @@
    PICTURE: the weekly net figure and the spending line are the picture.
    COLOUR and TYPE: white with deep teal; one warm tone only for "over". Figtree.
    LAYOUT: single phone column, bottom tab bar, centred on wide screens. */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#e3f0ec,#0b1615);--soft:light-dark(#ffffff,#12201e);--line:light-dark(#d2e3df,#20322f);
 --ink:light-dark(#0e2926,#e2eeeb);--mute:light-dark(#5a736f,#8ea7a2);
 --teal:light-dark(#0f766e,#2ec4b0);--tealsoft:light-dark(#d4eeea,#163833);--on:light-dark(#ffffff,#03201c);
 --warm:light-dark(#b4533c,#e58f78)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 .app{max-width:520px;margin:0 auto;padding:20px 18px 112px}
