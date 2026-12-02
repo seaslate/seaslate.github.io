@@ -1,11 +1,9 @@
 rules_version = '2';
 
 // SeaSlate's privacy rules.
-// Paste this into Firebase console → Firestore Database → Rules, then press Publish.
-//
 // - Each person (guests included) can only read and write their own data.
 // - Email accounts must have confirmed their email first.
-// - Entries must look like real SeaSlate entries (right types, sensible sizes).
+// - Entries, goals and settings must look like real SeaSlate data.
 
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -19,12 +17,13 @@ service cloud.firestore {
 
     function validEntry() {
       let d = request.resource.data;
-      return d.keys().hasOnly(['type', 'amount', 'cat', 'note', 'ts'])
-        && d.type in ['in', 'out']
+      return d.keys().hasOnly(['type', 'amount', 'cat', 'note', 'ts', 'goal'])
+        && d.type in ['in', 'out', 'save', 'take']
         && d.amount is number && d.amount > 0 && d.amount < 1000000000
         && d.cat is string && d.cat.size() <= 40
         && d.note is string && d.note.size() <= 80
-        && d.ts is number;
+        && d.ts is number
+        && (!('goal' in d) || (d.goal is string && d.goal.size() <= 60));
     }
 
     function validSettings() {
@@ -35,15 +34,32 @@ service cloud.firestore {
         && (!('ws' in d) || (d.ws is int && d.ws >= 0 && d.ws <= 6));
     }
 
+    function validGoal() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['name', 'target', 'color', 'due', 'pinned', 'done', 'created'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 40
+        && d.target is number && d.target > 0 && d.target < 1000000000
+        && d.color is string && d.color.size() <= 9
+        && (d.due == null || d.due is number)
+        && d.pinned is bool && d.done is bool
+        && d.created is number;
+    }
+
     // Settings: categories, currency symbol, week start day
     match /users/{userId} {
       allow read, delete: if isOwner(userId);
       allow create, update: if isOwner(userId) && validSettings();
 
-      // Spending and money-in entries
+      // Spending, money-in and goal deposits
       match /entries/{entryId} {
         allow read, delete: if isOwner(userId);
         allow create, update: if isOwner(userId) && validEntry();
+      }
+
+      // Savings goals
+      match /goals/{goalId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && validGoal();
       }
     }
   }

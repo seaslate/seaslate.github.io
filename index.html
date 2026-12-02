@@ -116,7 +116,7 @@ button{cursor:pointer;border:0;background:none}
 .set .sel{flex:none;width:140px}
 /* nav */
 nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
-nav .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);align-items:center}
+nav .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);align-items:center}
 nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--mute);min-height:52px;justify-content:center}
 nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav button[aria-current=true]{color:var(--teal);font-weight:600}
@@ -163,6 +163,35 @@ body.authing nav,body.authing .top,body.authing .app>section:not(#v-auth){displa
 .check small{display:block;color:var(--mute);font-size:13px}
 .linkrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 .linkrow:first-of-type{border-top:0}
+.inout.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.inout.three b{font-size:17px}
+.ghead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.ghead h2{font-size:20px;margin:0}
+.goal{margin-bottom:14px}
+.gtop{display:flex;gap:14px;align-items:center}
+.tide{width:76px;height:76px;flex:none;border-radius:50%}
+.tide.sm{width:48px;height:48px}
+.gname{font-size:17px;font-weight:600;margin:0;overflow-wrap:anywhere}
+.gamt{font-size:14px;color:var(--mute);margin:2px 0 0}
+.gamt b{color:var(--ink);font-weight:600}
+.pin{display:inline-block;font-size:11px;font-weight:600;color:var(--teal);background:var(--tealsoft);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.gbar{height:8px;border-radius:8px;background:var(--bg);margin:14px 0 6px;overflow:hidden}.gbar i{display:block;height:100%;border-radius:8px;transition:width .5s}
+.gmeta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute)}
+.gplan{font-size:14px;margin:10px 0 0;color:var(--ink)}
+.gacts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.gacts .small-btn{min-height:42px}
+.gbtn{min-height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-weight:600;font-size:15px;color:var(--ink)}
+.gmore{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.gmore .linkbtn{font-size:14px}
+.gform{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:10px}
+.gform .amt input{font-size:30px}.gform .amt em{font-size:22px}
+.ghist{margin-top:12px;border-top:1px solid var(--line)}
+.ghrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ghrow .t{flex:1;min-width:0}.ghrow .t span{display:block;color:var(--mute);font-size:12px}
+.ghrow .num{font-weight:600}
+.sel2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.done-list summary{cursor:pointer;color:var(--mute);font-size:14px;padding:8px 0;min-height:44px;display:flex;align-items:center}
+.slide.t1{animation-duration:5s;--d:-40px}.slide.t2{animation-duration:3.5s;--d:-40px}
 .danger-zone{border:1px solid light-dark(#efd3c9,#4a2a22)}
 .cal{margin-top:12px;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:12px}
 .calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
@@ -232,10 +261,12 @@ body.authing nav,body.authing .top,body.authing .app>section:not(#v-auth){displa
       </div>
       <div class="netbig num" id="netBig">$0</div>
       <div class="netlbl">Net for the week</div>
-      <div class="inout"><div><span>Money in</span><b class="num" id="wkIn">$0</b></div><div><span>Spent</span><b class="num" id="wkOut">$0</b></div></div>
+      <div class="inout" id="inout"><div><span>Money in</span><b class="num" id="wkIn">$0</b></div><div><span>Spent</span><b class="num" id="wkOut">$0</b></div><div id="wkSaveBox" hidden><span>Saved</span><b class="num" id="wkSave">$0</b></div></div>
       <div class="meter" id="meter" title="Spent as a share of money in"><i style="width:0"></i></div>
     </div>
     <div class="gap"></div>
+    <div class="card" id="pinCard" hidden></div>
+    <div class="gap" id="pinGap" hidden></div>
     <div class="card">
       <h2>Spending</h2>
       <div class="tiles" id="tiles"></div>
@@ -290,6 +321,24 @@ body.authing nav,body.authing .top,body.authing .app>section:not(#v-auth){displa
     </div>
   </section>
 
+  <!-- GOALS -->
+  <section id="v-goals" hidden>
+    <div class="ghead"><h2>Goals</h2><button class="small-btn" data-act="goal-new" id="goalNewBtn">New goal</button></div>
+    <form class="card" id="goalForm" hidden autocomplete="off" novalidate>
+      <h2 id="gfTitle" style="margin-bottom:14px">New goal</h2>
+      <label class="field"><span>What are you saving for?</span><input class="txt" id="gfName" maxlength="40" placeholder="New laptop"></label>
+      <label class="field"><span>Target amount</span><div class="amt"><em class="gcur">$</em><input id="gfTarget" inputmode="decimal" placeholder="0" aria-label="Target amount"></div></label>
+      <div class="field"><span>Reach it by (optional)</span><div class="sel2"><select class="sel" id="gfMonth" aria-label="Month"></select><select class="sel" id="gfYear" aria-label="Year"></select></div></div>
+      <div class="field" style="margin-bottom:8px"><span>Colour</span><div class="sw" id="gfSw" style="margin:0"></div></div>
+      <p class="err" id="gfErr"></p>
+      <button class="primary" type="submit" id="gfSave">Create goal</button>
+      <div class="btnrow"><button type="button" class="ghostbtn" data-act="goal-cancel">Cancel</button><button type="button" class="ghostbtn danger" data-act="goal-del" id="gfDel" hidden>Delete goal</button></div>
+      <p class="note" id="gfDelNote" hidden style="margin:4px 0 0">Deleting a goal also removes the money you added to it, so that amount counts as unspent again. If you used the money, choose "Mark as reached" instead.</p>
+    </form>
+    <div id="goalList"></div>
+    <details class="done-list" id="goalDoneWrap" hidden><summary id="goalDoneSum">Completed goals</summary><div id="goalDone"></div></details>
+  </section>
+
   <!-- PROFILE -->
   <section id="v-profile" hidden>
     <div class="card">
@@ -337,6 +386,7 @@ body.authing nav,body.authing .top,body.authing .app>section:not(#v-auth){displa
   <button data-act="nav" data-v="history"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>History</button>
   <button data-act="nav" data-v="add" class="add" aria-label="Add"><span class="pl"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
   <button data-act="nav" data-v="cats"><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg>Categories</button>
+  <button data-act="nav" data-v="goals"><svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg>Goals</button>
 </div></nav>
 <div class="toast" id="toast" role="status"><span id="toastT"></span><button id="toastB" hidden>Undo</button></div>
 
@@ -349,15 +399,23 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const PAL=['#0f766e','#14b8a6','#0891b2','#4f7fe0','#8b7cf6','#c25a8a','#d97757','#e0a030','#7a9e3b','#6b7a78'];
 const DEF={cats:[{id:'food',name:'Food',color:'#0f766e'},{id:'transport',name:'Transport',color:'#0891b2'},{id:'shopping',name:'Shopping',color:'#8b7cf6'},{id:'fun',name:'Fun',color:'#d97757'},{id:'bills',name:'Bills',color:'#e0a030'},{id:'other',name:'Other',color:'#6b7a78'}],cur:'$',ws:1};
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-let S={settings:JSON.parse(JSON.stringify(DEF)),entries:[]};
+let S={settings:JSON.parse(JSON.stringify(DEF)),entries:[],goals:[]};
+let gOpen=null,gMode=null,gEdit=null,gColor='#0f766e',gArm=null,gDelArm=false;
 let F=null,user=null,loaded=false,authMode='login',formKind='signin',mergeFrom=null,logoutArm=false,unsubs=[],view='overview',period='week',weekOff=0,ctype='line',hType='all',hCat='all',editing=null,aType='out',aCat=null,newColor=PAL[1],delArm=false,catArm=null,chart=null,aDay=0,aPick=false,calM=0;
 
 /* ---------- storage (Firebase Firestore) ---------- */
-function clean(v){if(!v)return null;const a=Number(v.amount),t=Number(v.ts);if(!isFinite(a)||!isFinite(t))return null;return{id:String(v.id),type:v.type==='in'?'in':'out',amount:a,cat:String(v.cat||''),note:String(v.note||''),ts:t}}
+function clean(v){if(!v)return null;const a=Number(v.amount),t=Number(v.ts);if(!isFinite(a)||!isFinite(t))return null;const ty=['in','out','save','take'].includes(v.type)?v.type:'out';const o={id:String(v.id),type:ty,amount:a,cat:String(v.cat||''),note:String(v.note||''),ts:t};if(ty==='save'||ty==='take')o.goal=String(v.goal||'');return o}
+function cleanGoal(v,id){if(!v)return null;const t=Number(v.target);if(!(t>0))return null;return{id:String(id),name:String(v.name||'Goal').slice(0,40),target:t,color:/^#[0-9a-f]{6}$/i.test(v.color)?v.color:'#0f766e',due:typeof v.due==='number'&&isFinite(v.due)?v.due:null,pinned:!!v.pinned,done:!!v.done,created:Number(v.created)||0}}
 function applySettings(st){if(!st)return;S.settings={cats:Array.isArray(st.cats)&&st.cats.length?st.cats.map(c=>({id:String(c.id),name:String(c.name),color:/^#[0-9a-f]{6}$/i.test(c.color)?c.color:'#6b7a78',hidden:!!c.hidden})):JSON.parse(JSON.stringify(DEF.cats)),cur:typeof st.cur==='string'?st.cur.slice(0,4):'$',ws:[0,1,2,3,4,5,6].includes(st.ws)?st.ws:1}}
 const saveFail=e=>toast(friendly(e,"Couldn't save. It will retry when you're back online."));
 const entryRef=id=>F.doc(F.db,'users',user.uid,'entries',id);
-const row=e=>({type:e.type,amount:e.amount,cat:e.cat,note:e.note,ts:e.ts});
+const row=e=>{const r={type:e.type,amount:e.amount,cat:e.cat,note:e.note,ts:e.ts};if(e.goal)r.goal=e.goal;return r};
+const goalRef=id=>F.doc(F.db,'users',user.uid,'goals',id);
+const goalRow=g=>({name:g.name,target:g.target,color:g.color,due:g.due,pinned:g.pinned,done:g.done,created:g.created});
+function putGoal(g){if(!user)return;const i=S.goals.findIndex(x=>x.id===g.id);if(i>=0)S.goals[i]=g;else S.goals.push(g);render();F.setDoc(goalRef(g.id),goalRow(g)).catch(saveFail)}
+async function dropGoal(g){if(!user)return;const deps=S.entries.filter(e=>e.goal===g.id).map(e=>e.id);
+  S.goals=S.goals.filter(x=>x.id!==g.id);S.entries=S.entries.filter(e=>e.goal!==g.id);render();
+  try{for(let i=0;i<deps.length;i+=400){const b=F.writeBatch(F.db);for(const id of deps.slice(i,i+400))b.delete(entryRef(id));await b.commit()}await F.deleteDoc(goalRef(g.id))}catch(e){saveFail(e)}}
 function putEntry(e){if(!user)return;const i=S.entries.findIndex(x=>x.id===e.id);if(i>=0)S.entries[i]=e;else S.entries.push(e);render();
   F.setDoc(entryRef(e.id),row(e)).catch(saveFail)}
 function dropEntry(id){if(!user)return;S.entries=S.entries.filter(x=>x.id!==id);render();F.deleteDoc(entryRef(id)).catch(saveFail)}
@@ -365,7 +423,8 @@ function putSettings(){render();if(!user)return;const st=S.settings;
   F.setDoc(F.doc(F.db,'users',user.uid),{cats:st.cats,cur:st.cur,ws:st.ws,updated:Date.now()},{merge:true}).catch(saveFail)}
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10));
 function stopData(){unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[]}
-function startData(){stopData();const me=user.uid;loaded=false;S.entries=[];S.settings=JSON.parse(JSON.stringify(DEF));status('Loading…');render();
+function startData(){stopData();const me=user.uid;loaded=false;S.entries=[];S.goals=[];S.settings=JSON.parse(JSON.stringify(DEF));status('Loading…');render();
+  unsubs.push(F.onSnapshot(F.collection(F.db,'users',me,'goals'),s=>{if(!user||user.uid!==me)return;S.goals=s.docs.map(d=>cleanGoal(d.data(),d.id)).filter(Boolean).sort((a,b)=>a.created-b.created);render()},e=>{}));
   let gotE=false;const t=setTimeout(()=>{if(!gotE)status("Can't reach SeaSlate's server yet. Still trying…")},10000);
   unsubs.push(F.onSnapshot(F.doc(F.db,'users',me),s=>{if(!user||user.uid!==me)return;S.settings=JSON.parse(JSON.stringify(DEF));if(s.exists())applySettings(s.data());render()},e=>status("Couldn't load your settings.")));
   unsubs.push(F.onSnapshot(F.query(F.collection(F.db,'users',me,'entries'),F.orderBy('ts','desc')),s=>{if(!user||user.uid!==me)return;gotE=true;clearTimeout(t);
@@ -396,12 +455,14 @@ function chartData(){const now=Date.now(),L=[],out=[],inc=[];let pts=[];
   for(const p of pts){L.push(p[2]);out.push(sum(p[0],p[1],'out'));inc.push(sum(p[0],p[1],'in'))}
   return{L,full:pts.map(p=>p[3]),out,inc,showIn:period!=='day'&&inc.some(v=>v>0)}}
 function renderOverview(){const now=Date.now();
-  const ws=addD(sow(now),7*weekOff),we=addD(ws,7),i=sum(ws,we,'in'),o=sum(ws,we,'out'),n=i-o;
+  const ws=addD(sow(now),7*weekOff),we=addD(ws,7),i=sum(ws,we,'in'),o=sum(ws,we,'out'),sv=sum(ws,we,'save')-sum(ws,we,'take'),n=i-o-sv;
+  const showSave=S.goals.length>0||sv!==0;$('#wkSaveBox').hidden=!showSave;$('#inout').classList.toggle('three',showSave);$('#wkSave').textContent=money(sv);
   $('#wkName').textContent=weekOff===0?'This week':weekOff===-1?'Last week':Math.abs(weekOff)+' weeks ago';
   $('#wkRange').textContent=fd(ws,{day:'numeric',month:'short'})+' – '+fd(addD(we,-1),{day:'numeric',month:'short'});
   $('#wkNext').disabled=weekOff>=0;
   $('#netBig').textContent=money(n,true);$('#wkIn').textContent=money(i);$('#wkOut').textContent=money(o);
-  const m=$('#meter');m.classList.toggle('over',o>i);m.firstElementChild.style.width=(i>0?Math.min(100,o/i*100):o>0?100:0)+'%';
+  const used=o+Math.max(0,sv);const m=$('#meter');m.classList.toggle('over',used>i);m.firstElementChild.style.width=(i>0?Math.min(100,used/i*100):used>0?100:0)+'%';
+  renderPinned();
   const R=ranges();
   $('#tiles').innerHTML=['day','week','month','all'].map(k=>`<button class="tile" data-act="period" data-v="${k}" aria-pressed="${k===period}"><span>${R[k][2]}</span><b class="num">${esc(money(sum(R[k][0],R[k][1],'out')))}</b></button>`).join('');
   chart=chartData();drawChart();setReadout(chart.L.length-1);
@@ -468,7 +529,7 @@ function renderHistory(){const s=$('#hSearch').value.trim().toLowerCase();
   $('#hCat').innerHTML=opts.map(([v,t])=>`<option value="${esc(v)}"${v===hCat?' selected':''}>${esc(t)}</option>`).join('');
   $('#hCat').disabled=hType==='in';
   document.querySelectorAll('[data-act=htype]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===hType));
-  const list=S.entries.filter(e=>(hType==='all'||e.type===hType)&&(hCat==='all'||hType==='in'||(e.type==='out'&&e.cat===hCat))&&(!s||e.note.toLowerCase().includes(s)||catOf(e.cat).name.toLowerCase().includes(s))).sort((a,b)=>b.ts-a.ts);
+  const list=S.entries.filter(e=>(hType==='all'||e.type===hType)&&(hCat==='all'||(e.type!=='save'&&e.type!=='take'))&&(hCat==='all'||hType==='in'||(e.type==='out'&&e.cat===hCat))&&(!s||e.note.toLowerCase().includes(s)||catOf(e.cat).name.toLowerCase().includes(s))).sort((a,b)=>b.ts-a.ts);
   const out=list.reduce((t,e)=>e.type==='out'?t+e.amount:t,0),inn=list.reduce((t,e)=>e.type==='in'?t+e.amount:t,0);
   $('#hSum').textContent=list.length?`${list.length} ${list.length===1?'entry':'entries'} · ${money(out)} spent`+(inn?` · ${money(inn)} in`:''):'';
   if(!list.length){$('#hList').innerHTML=`<div class="empty">${S.entries.length?'Nothing matches these filters.':'Your history will show up here once you add something.'}</div>`;return}
@@ -476,7 +537,9 @@ function renderHistory(){const s=$('#hSearch').value.trim().toLowerCase();
   const today=sod(Date.now());let h='';
   for(const [k,es] of groups){const name=k===today?'Today':k===addD(today,-1)?'Yesterday':fd(k,{weekday:'short',day:'numeric',month:'short',year:new Date(k).getFullYear()!==new Date().getFullYear()?'numeric':undefined});
     const dt=es.reduce((t,e)=>e.type==='out'?t+e.amount:t,0);
-    h+=`<div class="day"><div class="dayh"><span>${esc(name)}</span><span class="num">${dt?esc(money(dt))+' spent':''}</span></div>`+es.map(e=>{const c=e.type==='in'?{name:'Money in',color:'var(--teal)'}:catOf(e.cat);
+    h+=`<div class="day"><div class="dayh"><span>${esc(name)}</span><span class="num">${dt?esc(money(dt))+' spent':''}</span></div>`+es.map(e=>{
+      if(e.type==='save'||e.type==='take'){const g=goalOf(e.goal);return`<button class="ent" data-act="goal-show" data-v="${esc(e.goal)}"><span class="dot" style="background:${g.color}"></span><span class="t"><b>${esc((e.type==='save'?'Saved to ':'Taken from ')+g.name)}</b><span>${esc(e.note?e.note+' · ':'')}Goal · ${new Date(e.ts).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}</span></span><span class="a num${e.type==='take'?' in':''}">${esc(money(e.type==='save'?-e.amount:e.amount))}</span></button>`}
+      const c=e.type==='in'?{name:'Money in',color:'var(--teal)'}:catOf(e.cat);
       return`<button class="ent" data-act="edit" data-v="${esc(e.id)}"><span class="dot" style="background:${c.color}"></span><span class="t"><b>${esc(e.note||c.name)}</b><span>${esc(c.name)} · ${new Date(e.ts).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}</span></span><span class="a num${e.type==='in'?' in':''}">${esc(money(e.type==='in'?e.amount:-e.amount))}</span></button>`}).join('')+`</div>`}
   $('#hList').innerHTML=h}
 $('#hSearch').addEventListener('input',renderHistory);
@@ -509,7 +572,7 @@ function renderProfile(){if(!user)return;const g=isGuest();
   renderAccount()}
 function renderAccount(){const g=isGuest();
   $('#guestCats').hidden=!g;$('#catsCard').hidden=g;
-  const av=$('#avBtn');av.hidden=!user;av.textContent=initial();av.setAttribute('aria-current',view==='profile');
+  const av=$('#avBtn');av.hidden=!user;av.textContent=initial();
   $('#accText').textContent=!user?'':g?"You're using SeaSlate as a guest. Your entries are saved to this guest session on this device. Create an account to keep them safe if you lose your phone, use SeaSlate on other devices and make your own categories.":'Signed in as '+(user.email||'your account')+'. Your entries sync across all your devices.';
   if(g)$('#accText').textContent="Logging out of a guest session loses access to everything in it. Create an account first if you want to keep it.";
   $('#logoutBtn').textContent=logoutArm?(g?'Log out and lose guest data?':'Tap again to log out'):'Log out';
@@ -523,10 +586,73 @@ $('#catForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#cName
 $('#sCur').addEventListener('change',e=>{const v=e.target.value.trim().slice(0,4);if(v!==S.settings.cur){S.settings.cur=v;putSettings()}});
 $('#sWs').addEventListener('change',e=>{S.settings.ws=+e.target.value;putSettings()});
 
+/* ---------- goals ---------- */
+const DAY=864e5;
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function goalOf(id){return S.goals.find(g=>g.id===id)||{id:id,name:'a removed goal',color:'#9aa9a6',target:1}}
+function goalSaved(id){return S.entries.reduce((t,e)=>e.goal===id?(e.type==='save'?t+e.amount:e.type==='take'?t-e.amount:t):t,0)}
+function wave(y,amp,per,len){let s=`M0 ${y} Q${per/4} ${y-amp} ${per/2} ${y}`,x=per/2;while(x<len){x+=per/2;s+=` T${x} ${y}`}return s+` V100 H0Z`}
+function tideSvg(g,pct,cls){const lvl=80-(10+Math.max(0,Math.min(100,pct))*0.86)*0.8,k='t'+Math.random().toString(36).slice(2,8);
+  return`<svg class="tide ${cls||''}" viewBox="0 0 80 80" aria-hidden="true"><defs><clipPath id="${k}"><circle cx="40" cy="40" r="40"/></clipPath></defs><g clip-path="url(#${k})"><rect width="80" height="80" fill="${g.color}" opacity=".13"/><path class="slide t1" d="${wave(lvl,3.5,40,200)}" fill="${g.color}" opacity=".45"/><path class="slide t2" d="${wave(lvl+4,3,40,200)}" fill="${g.color}"/></g></svg>`}
+function planText(g,saved){const left=g.target-saved;
+  if(left<=0)return"You've reached this goal.";
+  if(g.due){const now=Date.now();if(g.due<now)return`The target date has passed. ${money(left)} to go.`;
+    const wk=Math.max(1,Math.ceil((g.due-now)/(7*DAY)));return`Save ${money(Math.ceil(left/wk))} a week to reach it by ${fd(g.due,{month:'short',year:'numeric'})}.`}
+  return`${money(left)} to go.`}
+function goalCard(g){const saved=goalSaved(g.id),pct=g.target>0?saved/g.target*100:0,open=gOpen===g.id;
+  const deps=S.entries.filter(e=>e.goal===g.id).sort((a,b)=>b.ts-a.ts);
+  let h=`<div class="card goal"><div class="gtop">${tideSvg(g,pct)}<div style="min-width:0"><p class="gname">${esc(g.name)}${g.pinned?'<span class="pin">Pinned</span>':''}</p><p class="gamt"><b class="num">${esc(money(saved))}</b> of <span class="num">${esc(money(g.target))}</span></p></div></div>
+    <div class="gbar"><i style="width:${Math.max(0,Math.min(100,pct))}%;background:${g.color}"></i></div>
+    <div class="gmeta"><span>${Math.max(0,Math.round(pct))}% saved</span><span>${g.due?'By '+esc(fd(g.due,{month:'short',year:'numeric'})):'No target date'}</span></div>
+    <p class="gplan">${esc(planText(g,saved))}</p>`;
+  if(!g.done)h+=`<div class="gacts"><button class="small-btn" data-act="goal-add" data-v="${g.id}">Add money</button><button class="gbtn" data-act="goal-take" data-v="${g.id}">Take out</button><button class="gbtn" data-act="goal-more" data-v="${g.id}" aria-expanded="${open&&gMode==='more'}">More</button></div>`;
+  else h+=`<div class="gacts"><button class="gbtn" data-act="goal-hist" data-v="${g.id}">History</button><button class="gbtn" data-act="goal-done" data-v="${g.id}">Move back to goals</button></div>`;
+  if(open&&gMode==='more')h+=`<div class="gmore"><button class="linkbtn" data-act="goal-pin" data-v="${g.id}">${g.pinned?'Unpin from Overview':'Pin to Overview'}</button><button class="linkbtn" data-act="goal-hist" data-v="${g.id}">History</button><button class="linkbtn" data-act="goal-edit" data-v="${g.id}">Edit</button><button class="linkbtn" data-act="goal-done" data-v="${g.id}">Mark as reached</button></div>`;
+  if(open&&(gMode==='add'||gMode==='take'))h+=`<form class="gform" data-goal="${g.id}" autocomplete="off" novalidate><div class="amt"><em>${esc(S.settings.cur)}</em><input id="gmAmt" inputmode="decimal" placeholder="0" aria-label="Amount"></div><input class="txt" id="gmNote" maxlength="80" placeholder="${gMode==='add'?'Note (optional)':'What was it for? (optional)'}"><p class="err" id="gmErr" style="min-height:0"></p><div class="row"><button type="button" class="gbtn" data-act="goal-mcancel">Cancel</button><button class="small-btn" type="submit" style="flex:1">${gMode==='add'?'Add to goal':'Take out of goal'}</button></div></form>`;
+  if(open&&gMode==='hist')h+=`<div class="ghist">${deps.length?deps.map(e=>`<div class="ghrow"><span class="t">${esc(e.note||(e.type==='save'?'Added':'Taken out'))}<span>${esc(fd(e.ts,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))}</span></span><span class="num" style="color:${e.type==='save'?'var(--teal)':'var(--warm)'}">${e.type==='save'?'+':'−'}${esc(money(e.amount))}</span><button class="ghostbtn danger" style="min-height:36px;padding:0 6px" data-act="gdep-del" data-v="${esc(e.id)}">${gArm===e.id?'Remove?':'Remove'}</button></div>`).join(''):'<div class="empty">Nothing added yet.</div>'}</div>`;
+  return h+'</div>'}
+function renderGoals(){$('#goalNewBtn').hidden=!$('#goalForm').hidden;
+  const act=S.goals.filter(g=>!g.done),done=S.goals.filter(g=>g.done);
+  $('#goalList').innerHTML=act.length?act.map(goalCard).join(''):($('#goalForm').hidden?`<div class="card" style="text-align:center;padding:28px 20px">${tideSvg({color:'#0f766e'},20)}<h2 style="margin:12px 0 6px">${done.length?'What’s next?':'Save up for something'}</h2><p class="note" style="margin:0 0 16px">A trip, a laptop, a rainy-day fund. Set a target and watch it fill up.</p><button class="primary" data-act="goal-new">${done.length?'Start a new goal':'Create your first goal'}</button></div>`:'');
+  $('#goalDoneWrap').hidden=!done.length;$('#goalDoneSum').textContent=`Completed goals (${done.length})`;$('#goalDone').innerHTML=done.map(goalCard).join('')}
+function renderPinned(){const g=S.goals.find(x=>x.pinned&&!x.done),c=$('#pinCard');c.hidden=!g;$('#pinGap').hidden=!g;if(!g)return;
+  const saved=goalSaved(g.id),pct=g.target>0?saved/g.target*100:0;
+  c.innerHTML=`<div class="gtop">${tideSvg(g,pct,'sm')}<div style="flex:1;min-width:0"><p class="gname" style="font-size:15px">${esc(g.name)}</p><p class="gamt"><b class="num">${esc(money(saved))}</b> of <span class="num">${esc(money(g.target))}</span> · ${Math.max(0,Math.round(pct))}%</p></div><button class="small-btn" data-act="pin-add" data-v="${g.id}" style="min-height:40px;padding:0 12px">Add</button></div><div class="gbar" style="margin-bottom:0"><i style="width:${Math.max(0,Math.min(100,pct))}%;background:${g.color}"></i></div>`}
+function showGoal(id,mode){const g=S.goals.find(x=>x.id===id);if(!g){toast('That goal was deleted');return}closeGoalForm(true);gOpen=id;gMode=mode;go('goals');
+  setTimeout(()=>{const f=document.querySelector(`[data-act=goal-add][data-v="${id}"]`)||document.querySelector(`[data-act=goal-hist][data-v="${id}"]`);if(f)f.closest('.goal').scrollIntoView({block:'center'});const i=document.querySelector('#gmAmt');if(i)try{i.focus()}catch(_){}},60)}
+function renderGoalSwatches(){$('#gfSw').innerHTML=PAL.map(p=>`<button type="button" data-act="gsw" data-v="${p}" style="background:${p}" aria-label="Colour ${p}" aria-pressed="${p===gColor}"></button>`).join('')}
+function openGoalForm(g){gEdit=g||null;gDelArm=false;gOpen=null;gMode=null;const f=$('#goalForm');f.hidden=false;
+  $('#gfTitle').textContent=g?'Edit goal':'New goal';$('#gfSave').textContent=g?'Save changes':'Create goal';
+  $('#gfName').value=g?g.name:'';$('#gfTarget').value=g?String(g.target):'';document.querySelectorAll('.gcur').forEach(x=>x.textContent=S.settings.cur);
+  const y0=new Date().getFullYear(),dy=g&&g.due?new Date(g.due):null;
+  $('#gfMonth').innerHTML='<option value="">No date</option>'+MONTHS.map((m,i)=>`<option value="${i}"${dy&&dy.getMonth()===i?' selected':''}>${m}</option>`).join('');
+  $('#gfYear').innerHTML=[0,1,2,3,4,5,6,7,8,9,10].map(k=>`<option value="${y0+k}"${dy&&dy.getFullYear()===y0+k?' selected':''}>${y0+k}</option>`).join('');
+  gColor=g?g.color:PAL[S.goals.length%PAL.length];renderGoalSwatches();
+  $('#gfDel').hidden=!g;$('#gfDel').textContent='Delete goal';$('#gfDelNote').hidden=true;$('#gfErr').textContent='';
+  go('goals');window.scrollTo(0,0);setTimeout(()=>{try{$('#gfName').focus()}catch(_){}},60)}
+function closeGoalForm(silent){$('#goalForm').hidden=true;gEdit=null;gDelArm=false;if(!silent)renderGoals()}
+$('#goalForm').addEventListener('submit',e=>{e.preventDefault();const err=$('#gfErr');err.textContent='';
+  const name=$('#gfName').value.trim(),t=Math.round(parseFloat($('#gfTarget').value.replace(/,/g,''))*100)/100;
+  if(!name){err.textContent='Give your goal a name.';return}
+  if(!(t>0)){err.textContent='Enter a target amount.';return}
+  const mo=$('#gfMonth').value,yr=+$('#gfYear').value;let due=null;
+  if(mo!==''){due=new Date(yr,+mo+1,0,23,59).getTime();if(due<Date.now()){err.textContent='Pick a month that hasn’t passed yet.';return}}
+  const first=!S.goals.some(g=>!g.done);
+  const g=gEdit?{...gEdit,name,target:t,due,color:gColor}:{id:uid(),name,target:t,due,color:gColor,pinned:first,done:false,created:Date.now()};
+  const isNew=!gEdit;closeGoalForm(true);putGoal(g);toast(isNew?(g.pinned?'Goal created and pinned to your Overview':'Goal created'):'Goal updated')});
+document.addEventListener('submit',e=>{const f=e.target.closest('.gform');if(!f)return;e.preventDefault();
+  const id=f.dataset.goal,a=Math.round(parseFloat($('#gmAmt').value.replace(/,/g,''))*100)/100,err=$('#gmErr');
+  if(!(a>0)){err.textContent='Enter an amount.';err.style.minHeight='20px';return}
+  if(gMode==='take'&&a>goalSaved(id)+0.001){err.textContent=`There's only ${money(goalSaved(id))} in this goal.`;err.style.minHeight='20px';return}
+  const g=goalOf(id),type=gMode==='add'?'save':'take';
+  putEntry({id:uid(),type,amount:a,cat:'',note:$('#gmNote').value.trim().slice(0,80),ts:Date.now(),goal:id});
+  gOpen=null;gMode=null;renderGoals();toast((type==='save'?'Added ':'Took out ')+money(a)+(type==='save'?' to ':' from ')+g.name)});
+
 /* ---------- shell ---------- */
-function go(v){view=v;logoutArm=false;if(v!=='cats')catArm=null;if(v!=='profile')delReset();for(const k of['overview','add','history','cats','profile'])$('#v-'+k).hidden=k!==v;
+function go(v){view=v;logoutArm=false;if(v!=='cats')catArm=null;if(v!=='profile')delReset();if(v!=='goals'){gArm=null;gDelArm=false}for(const k of['overview','add','history','cats','profile','goals'])$('#v-'+k).hidden=k!==v;
+  $('#avBtn').setAttribute('aria-current',v==='profile');
   document.querySelectorAll('nav [data-act=nav]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));window.scrollTo(0,0);render()}
-function render(){if(view==='overview')renderOverview();else if(view==='add')renderAdd();else if(view==='history')renderHistory();else if(view==='profile')renderProfile();else renderCats()}
+function render(){if(view==='overview')renderOverview();else if(view==='add')renderAdd();else if(view==='history')renderHistory();else if(view==='profile')renderProfile();else if(view==='goals')renderGoals();else renderCats()}
 let tt=null,undoFn=null;
 function toast(t,undo){$('#toastT').textContent=t;undoFn=undo||null;$('#toastB').hidden=!undo;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),undo?5000:2400)}
 $('#toastB').addEventListener('click',()=>{if(undoFn)undoFn();undoFn=null;$('#toast').classList.remove('on')});
@@ -542,6 +668,18 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='cmon'){calM=addM(calM,+v);renderAdd()}
   else if(a==='htype'){hType=v;renderHistory()}
   else if(a==='edit'){const en=S.entries.find(x=>x.id===v);if(en)openAdd(en)}
+  else if(a==='goal-show'){showGoal(v,'hist')}
+  else if(a==='goal-new'){openGoalForm(null)}
+  else if(a==='goal-cancel'){closeGoalForm()}
+  else if(a==='goal-edit'){openGoalForm(S.goals.find(g=>g.id===v))}
+  else if(a==='goal-del'){const g=gEdit;if(!g)return;if(!gDelArm){gDelArm=true;$('#gfDel').textContent='Tap again to delete';$('#gfDelNote').hidden=false;return}closeGoalForm();dropGoal(g);toast('Deleted '+g.name)}
+  else if(a==='gsw'){gColor=v;renderGoalSwatches()}
+  else if(a==='goal-add'||a==='goal-take'||a==='goal-hist'||a==='goal-more'){const m=a.slice(5);if(gOpen===v&&gMode===m){gOpen=null;gMode=null}else{gOpen=v;gMode=m}gArm=null;renderGoals();if(m==='add'||m==='take')setTimeout(()=>{const i=document.querySelector('#gmAmt');if(i)try{i.focus()}catch(_){}},50)}
+  else if(a==='goal-mcancel'){gOpen=null;gMode=null;renderGoals()}
+  else if(a==='goal-pin'){const g=S.goals.find(x=>x.id===v);if(!g)return;const was=g.pinned;S.goals.forEach(x=>{if(x.pinned&&x.id!==g.id){x.pinned=false;putGoal(x)}});g.pinned=!was;putGoal(g);toast(g.pinned?'Pinned to your Overview':'Unpinned')}
+  else if(a==='goal-done'){const g=S.goals.find(x=>x.id===v);if(!g)return;g.done=!g.done;if(g.done)g.pinned=false;gOpen=null;gMode=null;putGoal(g);toast(g.done?'Nice work. Moved to completed goals.':'Moved back to your goals')}
+  else if(a==='gdep-del'){if(gArm!==v){gArm=v;renderGoals();return}gArm=null;const en=S.entries.find(x=>x.id===v);if(en){dropEntry(en.id);toast('Removed',()=>putEntry(en))}}
+  else if(a==='pin-add'){showGoal(v,'add')}
   else if(a==='cancel'){editing=null;go('history')}
   else if(a==='del'&&editing){if(!delArm){delArm=true;renderAdd();return}const old=editing;editing=null;dropEntry(old.id);go('history');toast('Entry deleted',()=>putEntry(old))}
   else if(a==='sw'){newColor=v;renderCats()}
@@ -606,7 +744,7 @@ async function submitForm(){const email=$('#aEmail').value.trim(),pass=$('#aPass
         await sendVerify(user).catch(()=>{});showAuth('verify')}
       else{const r=await F.createUserWithEmailAndPassword(F.auth,email,pass);await sendVerify(r.user).catch(()=>{})}
     }else{
-      if(isGuest())mergeFrom={entries:S.entries.slice(),settings:JSON.parse(JSON.stringify(S.settings))};
+      if(isGuest())mergeFrom={entries:S.entries.slice(),goals:S.goals.slice(),settings:JSON.parse(JSON.stringify(S.settings))};
       try{await F.signInWithEmailAndPassword(F.auth,email,pass)}catch(e){mergeFrom=null;throw e}
     }
     $('#aPass').value=''}
@@ -630,6 +768,7 @@ async function sendVerify(u){if(!u)return;
   if(tok){const m=await mailer({type:'verify',idToken:tok});if(m&&m.ok)return;if(m&&m.error==='too_soon'){const e=new Error('too soon');e.code='app/too-soon';throw e}}
   await F.sendEmailVerification(u)}
 async function mergeGuest(m){const me=user.uid;
+  for(const g of (m.goals||[]))await F.setDoc(F.doc(F.db,'users',me,'goals',g.id),{...goalRow(g),pinned:false});
   const ents=m.entries;for(let i=0;i<ents.length;i+=400){const b=F.writeBatch(F.db);for(const e of ents.slice(i,i+400))b.set(F.doc(F.db,'users',me,'entries',uid()),row(e));await b.commit()}
   const cur=await F.getDoc(F.doc(F.db,'users',me));const d=cur.exists()?cur.data():null;
   const base=d&&Array.isArray(d.cats)&&d.cats.length?d.cats:JSON.parse(JSON.stringify(DEF.cats));
@@ -665,6 +804,7 @@ $('#delForm').addEventListener('submit',async e=>{e.preventDefault();const err=$
     if(!g)await F.reauthenticateWithCredential(u,F.EmailAuthProvider.credential(u.email,$('#delPass').value));
     const ids=S.entries.map(x=>x.id);
     for(let i=0;i<ids.length;i+=400){const bt=F.writeBatch(F.db);for(const id of ids.slice(i,i+400))bt.delete(F.doc(F.db,'users',u.uid,'entries',id));await bt.commit()}
+    for(const g of S.goals)await F.deleteDoc(F.doc(F.db,'users',u.uid,'goals',g.id)).catch(()=>{});
     await F.deleteDoc(F.doc(F.db,'users',u.uid)).catch(()=>{});
     stopData();
     try{await F.deleteUser(u)}catch(x){await F.signOut(F.auth)}
