@@ -9,3 +9,7 @@ window.SEASLATE_FIREBASE = {
   messagingSenderId: "237456601271",
   appId: "1:237456601271:web:07fa38180e7348299fdd32"
 };
+
+// SeaSlate's email sender (the Google Apps Script web app, run by seaslate.app@gmail.com).
+// Paste its Web app URL between the quotes. Leave it empty to use Firebase's plain emails.
+window.SEASLATE_MAILER = "";
