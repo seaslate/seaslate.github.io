@@ -589,7 +589,7 @@ function renderOverview(){const now=Date.now();
   const used=o+Math.max(0,sv);const m=$('#meter');m.classList.toggle('over',used>i);m.firstElementChild.style.width=(i>0?Math.min(100,used/i*100):used>0?100:0)+'%';
   {const row=$('#spentRow'),show=i>0||used>0;row.hidden=!show;row.classList.toggle('over',used>i);
    if(show){const cur=weekOff===0;$('#meterTxt').textContent=used>i&&i>0?'Spent more than came in':(sv>0?(cur?'Spent and saved so far':'Spent and saved'):(cur?'Spent so far':'Spent'));
-     $('#meterPct').textContent=i>0?Math.round(used/i*100)+'% of money in':'No money in yet';row.title=sv>0?'Includes money moved into goals':''}}
+     $('#meterPct').textContent=i>0?(used>i?money(used-i)+' over':Math.round(used/i*100)+'% of money in'):'No money in yet';row.title=sv>0?'Includes money moved into goals':''}}
   renderPinned();
   const R=ranges();
   $('#flowTitle').textContent=flow==='in'?'Money in':'Spending';document.querySelectorAll('[data-act=flow]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===flow));
