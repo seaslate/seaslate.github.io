@@ -73,6 +73,15 @@ service cloud.firestore {
         && d.paused is bool && d.created is number;
     }
 
+    function validLimit() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['cat', 'amount', 'per', 'created'])
+        && d.cat is string && d.cat.size() > 0 && d.cat.size() <= 40
+        && d.amount is number && d.amount > 0 && d.amount < 1000000000
+        && d.per in ['week', 'month']
+        && d.created is number;
+    }
+
     // Activity only: no amounts, notes or categories.
     function validProfile() {
       let d = request.resource.data;
@@ -111,6 +120,12 @@ service cloud.firestore {
       match /goals/{goalId} {
         allow read, delete: if isOwner(userId);
         allow create, update: if isOwner(userId) && !isGuest() && validGoal();
+      }
+
+      // Spending limits (accounts only, not guests)
+      match /limits/{limitId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && !isGuest() && validLimit();
       }
 
       // Recurring entries (weekly pay, monthly bills), guests included

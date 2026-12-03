@@ -351,6 +351,33 @@ body{-webkit-tap-highlight-color:transparent}
 .rgrid button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;font-weight:500;padding:0}
 .rgrid.rmonth{gap:5px}.rgrid.rmonth button{min-height:38px;border-radius:10px;font-size:14px}
 .rgrid button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--on);font-weight:700}
+.lhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.lhead h2{margin:0;font-size:17px}
+.savehead{margin:18px 2px 12px}.addlink{color:var(--teal);font-weight:600;font-size:15px;min-height:36px;padding:0 4px}
+#limCard{padding:16px 18px 4px;margin-bottom:12px}
+.limrow{display:block;width:100%;text-align:left;color:var(--ink);padding:14px 0 18px;border-top:1px solid var(--line)}.limrow:first-child{margin-top:10px}
+.limrow .lr1{display:flex;align-items:center;gap:12px}.limrow .t{flex:1;min-width:0}.limrow .t b{display:block;font-weight:600}
+.lper{font-weight:500;font-size:12px;color:var(--mute);background:var(--bg);border-radius:999px;padding:1px 7px;margin-left:4px}
+.lh{font-size:13px;color:var(--mute)}.lh.ok{color:var(--teal)}.lh.near{color:#a66f00}.lh.over{color:#c4553d}
+:root[data-theme=dark] .lh.near{color:#e8b450}:root[data-theme=dark] .lh.over{color:#ec9a85}
+.lam{text-align:right;white-space:nowrap}.lam b{font-weight:700}.lam span{color:var(--mute);font-size:13px}
+.lbar{position:relative;height:8px;border-radius:6px;background:var(--bg);margin-top:12px;display:flex}.lbar i{display:block;height:100%;border-radius:6px}
+.ltick{position:absolute;top:-5px;width:2px;height:18px;margin-left:-1px;background:var(--ink);opacity:.55;border-radius:2px}
+.lbar.thin{height:6px;margin-top:8px;overflow:hidden}.lbar .lnew{background:color-mix(in srgb,var(--teal) 35%,transparent);border-radius:0 6px 6px 0}
+.lnote{margin:0 0 14px}
+.limsug{padding:16px 18px;margin-bottom:12px;border:1px dashed color-mix(in srgb,var(--teal) 45%,var(--line));box-shadow:none}
+.limsug .lsh{display:flex;gap:12px;align-items:flex-start}.limsug .t{flex:1}.limsug .t b{font-weight:600}.limsug .t>b{display:block}.limsug .t span{font-size:14px;color:var(--mute)}.limsug .t span b{color:var(--ink)}
+.limsug .lsb{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}.limsug .lsb .primary{margin:0;min-height:42px;width:auto;flex:1 1 auto;padding:0 18px;font-size:15px;white-space:nowrap}
+.lsb2{min-height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-weight:600;color:var(--ink)}.lsb3{min-height:42px;padding:0 8px;color:var(--mute)}
+.limsheet{gap:12px;max-height:calc(100dvh - 32px);overflow:auto}
+.limhist{background:var(--bg);border-radius:14px;padding:12px 14px;display:grid;gap:8px}.limhist>span{font-size:13px;color:var(--mute)}
+.lhbars{position:relative;display:flex;align-items:flex-end;gap:8px;height:72px}.lhbars i{flex:1;border-radius:6px 6px 2px 2px;opacity:.8}
+.lhline{position:absolute;left:0;right:0;border-top:2px dashed var(--ink);opacity:.6;transition:bottom .15s}
+.limhint{margin-top:12px;background:var(--bg);border-radius:12px;padding:10px 12px}.lht{display:flex;justify-content:space-between;gap:10px;font-size:14px;flex-wrap:wrap}.lht .mute{color:var(--mute)}
+.lhafter{display:block;font-size:13px;color:var(--mute);margin-top:6px}.lhafter b{color:var(--ink)}
+.limnote{display:flex;align-items:center;gap:12px;width:100%;text-align:left;color:var(--ink);margin-bottom:12px;padding:12px 16px}
+.limnote .ldot{width:10px;height:10px;border-radius:50%;flex:none}.limnote .lnt{flex:1;font-size:15px}.limnote .lgo{color:var(--teal);font-weight:600;font-size:20px}
+.revsheet{gap:12px;text-align:center}.revic{justify-self:center;width:56px;height:56px;border-radius:18px;background:var(--tealsoft);display:grid;place-items:center}
+.revic svg{width:28px;height:28px;fill:none;stroke:var(--teal);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .addhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px}.addhead h2{margin:0}
 /* currency picker */
 .cpk{display:block;width:100%}#sCurPick,#onbCur{scroll-margin:16px 0 100px}
@@ -460,6 +487,7 @@ body{-webkit-tap-highlight-color:transparent}
     <div class="gap" id="dayGap" hidden></div>
     <div class="card" id="pinCard" hidden></div>
     <div class="gap" id="pinGap" hidden></div>
+    <button type="button" class="card limnote" id="limNote" data-act="nav" data-v="goals" hidden></button>
     <div class="card inscard" id="insCard">
       <button type="button" class="inshead" data-act="ins-toggle" aria-expanded="false" aria-controls="insBody">
         <span class="insmini" id="insMini" aria-hidden="true"></span>
@@ -489,7 +517,7 @@ body{-webkit-tap-highlight-color:transparent}
         <div class="seg"><button type="button" data-act="atype" data-v="out" aria-pressed="true">Spent</button><button type="button" data-act="atype" data-v="in" aria-pressed="false">Money in</button></div>
         <label class="field"><span id="amtLbl">Price</span><div class="amt"><em id="curSym">$</em><input id="fAmt" inputmode="decimal" placeholder="0" aria-label="Amount"></div></label>
       </div>
-      <div class="field addbox" id="catField"><span>Category</span><div class="chips" id="fCats"></div></div>
+      <div class="field addbox" id="catField"><span>Category</span><div class="chips" id="fCats"></div><div class="limhint" id="limHint" hidden></div></div>
       <label class="field addbox"><span id="noteLbl">What was it for?</span><input class="txt" id="fNote" maxlength="80" placeholder="e.g. Lunch with friends"></label>
       <div class="field addbox" id="repField"><span id="repLbl">Repeat</span><div class="seg repseg" role="group" aria-labelledby="repLbl"><button type="button" data-act="arep" data-v="once">Just once</button><button type="button" data-act="arep" data-v="week">Every week</button><button type="button" data-act="arep" data-v="month">Every month</button></div><div id="repPick"></div><p class="note" id="repNote" style="margin:10px 0 0"></p></div>
       <div class="field addbox"><span>Date</span><div class="chips" id="fDays"></div><div class="cal" id="fCal" hidden></div><p class="note" id="whenNote" style="margin:10px 0 0"></p></div>
@@ -524,10 +552,13 @@ body{-webkit-tap-highlight-color:transparent}
 
   <!-- GOALS -->
   <section id="v-goals" hidden>
-    <div class="ghead"><h2>Goals</h2><button class="small-btn" data-act="goal-new" id="goalNewBtn">New goal</button></div>
+    <div class="ghead"><h2>Plans</h2><span class="note" id="plansWeek" style="margin:0"></span></div>
+    <div id="limSuggest"></div>
+    <div class="card" id="limCard"><div class="lhead"><h2>Limits</h2><button type="button" class="addlink" data-act="lim-new">+ Add</button></div><div id="limList"></div></div>
+    <div class="lhead savehead"><h2>Saving for</h2><button type="button" class="addlink" data-act="goal-new" id="goalNewBtn">+ Add</button></div>
     <div class="card" id="goalsGuest" hidden><div style="text-align:center"><svg class="tide" viewBox="0 0 80 80" aria-hidden="true" id="ggTide"></svg></div>
-      <h2 style="margin:12px 0 8px;text-align:center">Save up for something</h2>
-      <p style="margin:0 0 16px">Goals are for SeaSlate accounts. Create a free account to set savings goals, watch them fill up and keep everything safe across your devices. Everything you've logged as a guest comes with you.</p>
+      <h2 style="margin:12px 0 8px;text-align:center">Make a plan for your money</h2>
+      <p style="margin:0 0 16px">Plans are for SeaSlate accounts. Create a free account to set spending limits and savings goals, and keep everything safe across your devices. Everything you've logged as a guest comes with you.</p>
       <div class="ctarow"><button class="primary" data-act="upgrade">Create an account</button><button class="secbtn" data-act="upgrade-login">Log in</button></div></div>
     <form class="card" id="goalForm" hidden autocomplete="off" novalidate>
       <h2 id="gfTitle" style="margin-bottom:14px">New goal</h2>
@@ -597,7 +628,7 @@ body{-webkit-tap-highlight-color:transparent}
   <button data-act="nav" data-v="history"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>History</button>
   <button data-act="nav" data-v="add" class="add" aria-label="Add"><span class="pl"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
   <button data-act="nav" data-v="cats"><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg>Categories</button>
-  <button data-act="nav" data-v="goals"><svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg>Goals</button>
+  <button data-act="nav" data-v="goals"><svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg>Plans</button>
 </div></nav>
 <div class="modal" id="mergeModal" role="dialog" aria-modal="true" aria-labelledby="mergeTitle" hidden><div class="sheet">
   <h2 id="mergeTitle">Bring your guest data?</h2>
@@ -621,6 +652,8 @@ body{-webkit-tap-highlight-color:transparent}
 <div class="modal" id="newsModal" role="dialog" aria-modal="true" aria-labelledby="newsT" hidden><div class="sheet newsheet"><span class="newsver" id="newsVer"></span><h2 id="newsT">A few new things</h2><div id="newsList" class="newslist"></div><button type="button" class="primary" data-act="news-ok">Got it</button></div></div>
 <div class="modal" id="entModal" role="dialog" aria-modal="true" aria-labelledby="entT" hidden><div class="sheet entsheet" id="entSheet"></div></div>
 <div class="modal" id="hfModal" role="dialog" aria-modal="true" aria-labelledby="hfT" hidden><div class="sheet hfsheet" id="hfSheet"></div></div>
+<div class="modal" id="limModal" role="dialog" aria-modal="true" aria-labelledby="limT" hidden><div class="sheet limsheet" id="limSheet"></div></div>
+<div class="modal" id="revModal" role="dialog" aria-modal="true" aria-labelledby="revT" hidden><div class="sheet revsheet"><div class="revic"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div><h2 id="revT"></h2><p id="revTxt" style="color:var(--mute)"></p><div id="revGoals"></div><button type="button" class="primary" id="revGo" data-act="rev" data-v="move" style="margin:0"></button><button type="button" class="ghostbtn" data-act="rev" data-v="keep" style="justify-self:center">Keep it</button></div></div>
 <div class="modal" id="onbModal" role="dialog" aria-modal="true" aria-labelledby="onbTitle" hidden><div class="sheet onb" id="onbSheet"></div></div>
 <div class="toast" id="toast" role="status"><span id="toastT"></span><button id="toastB" hidden>Undo</button></div>
 
@@ -633,11 +666,11 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const PAL=['#0f766e','#14b8a6','#0891b2','#4f7fe0','#8b7cf6','#c25a8a','#d97757','#e0a030','#7a9e3b','#6b7a78'];
 const DEF={cats:[{id:'food',name:'Food',color:'#0f766e'},{id:'transport',name:'Transport',color:'#0891b2'},{id:'shopping',name:'Shopping',color:'#8b7cf6'},{id:'fun',name:'Fun',color:'#d97757'},{id:'bills',name:'Bills',color:'#e0a030'},{id:'other',name:'Other',color:'#6b7a78'}],cur:'$',ws:1};
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-let S={settings:JSON.parse(JSON.stringify(DEF)),entries:[],goals:[]};
+let S={settings:JSON.parse(JSON.stringify(DEF)),entries:[],goals:[],limits:[]};
 let selDay=null;
 let catEdit=false,catColor=null,flow='out';
 let gOpen=null,gMode=null,gEdit=null,gColor='#0f766e',gArm=null,gDelArm=false;
-let aRepDays=[],aRepTouched=false,recs=[],gotRec=false,recSynced=null,aRep='once',recOpen=null,recStopArm=false,fbType='idea',profWrote={};
+let gotLim=false,aRepDays=[],aRepTouched=false,recs=[],gotRec=false,recSynced=null,aRep='once',recOpen=null,recStopArm=false,fbType='idea',profWrote={};
 let F=null,user=null,loaded=false,authMode='login',formKind='signin',mergeFrom=null,logoutArm=false,unsubs=[],view='overview',period='week',weekOff=0,ctype='donut',hType='all',hCat='all',editing=null,aType='out',aCat=null,newColor=PAL[1],delArm=false,catArm=null,chart=null,aDay=0,aPick=false,calM=0;
 
 /* ---------- storage (Firebase Firestore) ---------- */
@@ -660,14 +693,15 @@ function putSettings(){render();if(!user)return;const st=S.settings;
   F.setDoc(F.doc(F.db,'users',user.uid),{cats:st.cats,cur:st.cur,ws:st.ws,updated:Date.now()},{merge:true}).catch(saveFail)}
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10));
 function stopData(){unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[]}
-function startData(){stopData();const me=user.uid;loaded=false;S.entries=[];S.goals=[];S.settings=JSON.parse(JSON.stringify(DEF));status('Loading…');render();
+function startData(){stopData();const me=user.uid;loaded=false;S.entries=[];S.goals=[];S.limits=[];gotLim=false;S.settings=JSON.parse(JSON.stringify(DEF));status('Loading…');render();
+  if(!user.isAnonymous)unsubs.push(F.onSnapshot(F.collection(F.db,'users',me,'limits'),s=>{if(!user||user.uid!==me)return;S.limits=s.docs.map(d=>cleanLimit(d.data(),d.id)).filter(Boolean);gotLim=true;render();maybeReview()},e=>{gotLim=true}));else gotLim=true;
   unsubs.push(F.onSnapshot(F.collection(F.db,'users',me,'goals'),s=>{if(!user||user.uid!==me)return;S.goals=s.docs.map(d=>cleanGoal(d.data(),d.id)).filter(Boolean).sort((a,b)=>a.created-b.created);render()},e=>{}));
   let gotE=false;const t=setTimeout(()=>{if(!gotE)status("Can't reach SeaSlate's server yet. Still trying…")},10000);
   gotSet=false;hasDoc=false;gotRec=false;recs=[];
   unsubs.push(F.onSnapshot(F.collection(F.db,'users',me,'recurring'),s=>{if(!user||user.uid!==me)return;recs=s.docs.map(d=>cleanRec(d.data(),d.id)).filter(Boolean).sort((a,b)=>a.created-b.created);gotRec=true;render();syncRecurring()},e=>{gotRec=true}));
   unsubs.push(F.onSnapshot(F.doc(F.db,'users',me),s=>{if(!user||user.uid!==me)return;S.settings=JSON.parse(JSON.stringify(DEF));gotSet=true;hasDoc=s.exists();if(hasDoc)applySettings(s.data());render();maybeOnboard()},e=>status("Couldn't load your settings.")));
   unsubs.push(F.onSnapshot(F.query(F.collection(F.db,'users',me,'entries'),F.orderBy('ts','desc')),s=>{if(!user||user.uid!==me)return;gotE=true;clearTimeout(t);
-    S.entries=s.docs.map(d=>clean({...d.data(),id:d.id})).filter(Boolean);loaded=true;status('');render();maybeOnboard();maybeNews();syncRecurring();syncProfile()},
+    S.entries=s.docs.map(d=>clean({...d.data(),id:d.id})).filter(Boolean);loaded=true;status('');render();maybeOnboard();maybeNews();syncRecurring();syncProfile();maybeReview()},
     e=>{clearTimeout(t);loaded=true;status("Couldn't load your entries.");render()}))}
 
 /* ---------- dates & money ---------- */
@@ -695,7 +729,7 @@ function chartData(){const now=Date.now(),L=[],out=[],inc=[];let pts=[];
   // main line = the chosen flow; the dashed line = the other one, for comparison
   const main=flow==='in'?inc:out,other=flow==='in'?out:inc;
   return{L,full:pts.map(p=>p[3]),out:main,inc:other,showIn:period!=='day'&&other.some(v=>v>0),mainName:flow==='in'?'Money in':'Spent',otherName:flow==='in'?'Spent':'Money in',mainWord:flow==='in'?'in':'spent',otherWord:flow==='in'?'spent':'in'}}
-function renderOverview(){const now=Date.now();renderInstall();
+function renderOverview(){const now=Date.now();renderInstall();renderLimHint();
   const ws=addD(sow(now),7*weekOff),we=addD(ws,7),i=sum(ws,we,'in'),o=sum(ws,we,'out'),sv=sum(ws,we,'save')-sum(ws,we,'take'),n=i-o-sv;
   const showSave=!isGuest()&&(S.goals.length>0||sv!==0);$('#wkSaveBox').hidden=!showSave;$('#inout').classList.toggle('three',showSave);$('#wkSave').textContent=money(sv);
   $('#wkName').textContent=weekOff===0?'This week':weekOff===-1?'Last week':Math.abs(weekOff)+' weeks ago';
@@ -774,7 +808,7 @@ const ro=new ResizeObserver(drawChart);ro.observe($('#fig'));
 /* ---------- add / edit ---------- */
 function openAdd(entry){editing=entry||null;aRep='once';aRepDays=[];aRepTouched=false;delArm=false;aDay=sod(entry?entry.ts:Date.now());aPick=false;calM=som(aDay);aType=entry?entry.type:'out';aCat=entry?entry.cat:null;
   $('#fAmt').value=entry?String(entry.amount):'';$('#fNote').value=entry?entry.note:'';go('add');setTimeout(()=>{try{$('#fAmt').focus()}catch(e){}},50)}
-function renderAdd(){$('#addTitle').textContent=editing?'Edit entry':aType==='out'?'Add a spend':'Add money in';
+function renderAdd(){setTimeout(renderAddLimit,0);$('#addTitle').textContent=editing?'Edit entry':aType==='out'?'Add a spend':'Add money in';
   document.querySelectorAll('[data-act=atype]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===aType));
   $('#curSym').textContent=S.settings.cur;$('#catField').hidden=aType!=='out';$('#amtLbl').textContent=aType==='out'?'Price':'Amount';
   $('#repField').hidden=!!editing;document.querySelectorAll('[data-act=arep]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===aRep));
@@ -802,7 +836,7 @@ $('#addForm').addEventListener('submit',e=>{e.preventDefault();const a=Math.roun
   const ent={id:editing?editing.id:uid(),type:aType,amount:a,cat:aType==='out'?aCat:'',note:$('#fNote').value.trim().slice(0,80),ts:entryTs()};
   if(editing&&editing.rec)ent.rec=editing.rec;
   let repTxt='';if(!editing&&aRep!=='once'){const ds=aRepDays.slice().sort((x,y)=>x-y),r={id:uid(),type:aType,amount:a,cat:ent.cat,note:ent.note,every:aRep,day:ds[0],days:ds,start:aDay,last:aDay,paused:false,created:Date.now()};ent.rec=r.id;putRec(r);repTxt=aRep==='week'?' · repeats every week':' · repeats every month'}
-  const was=editing;putEntry(ent);toast(was?'Changes saved':'Logged '+money(a)+(aType==='out'?' spent':' money in')+(aDay===sod(Date.now())?'':' to '+fd(aDay,{weekday:'short',day:'numeric',month:'short'}))+repTxt);editing=null;go(was?'history':'overview')});
+  const was=editing,lim0=ent.type==='out'&&!isGuest()?limFor(ent.cat):null,lb=lim0?limState(lim0):null;putEntry(ent);const la=lim0?limState(lim0):null;if(lim0&&la.st==='over'&&lb.st!=='over'&&ent.ts>=limRange(lim0.per)[0]){toast('Logged '+money(a)+' · '+catOf(ent.cat).name+' is now '+money(la.spent-lim0.amount)+' over its limit');editing=null;go(was?'history':'overview');return}toast(was?'Changes saved':'Logged '+money(a)+(aType==='out'?' spent':' money in')+(aDay===sod(Date.now())?'':' to '+fd(aDay,{weekday:'short',day:'numeric',month:'short'}))+repTxt);editing=null;go(was?'history':'overview')});
 
 /* ---------- history ---------- */
 
@@ -876,7 +910,7 @@ function goalCard(g){const saved=goalSaved(g.id),pct=g.target>0?saved/g.target*1
   if(open&&(gMode==='add'||gMode==='take'))h+=`<form class="gform" data-goal="${g.id}" autocomplete="off" novalidate><div class="amt"><em>${esc(S.settings.cur)}</em><input id="gmAmt" inputmode="decimal" placeholder="0" aria-label="Amount"></div><input class="txt" id="gmNote" maxlength="80" placeholder="${gMode==='add'?'Note (optional)':'What was it for? (optional)'}"><p class="err" id="gmErr" style="min-height:0"></p><div class="row"><button type="button" class="gbtn" data-act="goal-mcancel">Cancel</button><button class="small-btn" type="submit" style="flex:1">${gMode==='add'?'Add to goal':'Take out of goal'}</button></div></form>`;
   if(open&&gMode==='hist')h+=`<div class="ghist">${deps.length?deps.map(e=>`<div class="ghrow"><span class="t">${esc(e.note||(e.type==='save'?'Added':'Taken out'))}<span>${esc(fd(e.ts,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))}</span></span><span class="num" style="color:${e.type==='save'?'var(--teal)':'var(--warm)'}">${e.type==='save'?'+':'−'}${esc(money(e.amount))}</span><button class="ghostbtn danger" style="min-height:36px;padding:0 6px" data-act="gdep-del" data-v="${esc(e.id)}">${gArm===e.id?'Remove?':'Remove'}</button></div>`).join(''):'<div class="empty">Nothing added yet.</div>'}</div>`;
   return h+'</div>'}
-function renderGoals(){const guest=isGuest();$('#goalsGuest').hidden=!guest;
+function renderGoals(){renderLimits();const guest=isGuest();$('#goalsGuest').hidden=!guest;
   if(guest){$('#ggTide').outerHTML=tideSvg({color:'#0f766e'},35).replace('<svg class="tide ','<svg id="ggTide" class="tide ');$('#goalNewBtn').hidden=true;$('#goalForm').hidden=true;$('#goalList').innerHTML='';$('#goalDoneWrap').hidden=true;return}
   $('#goalNewBtn').hidden=!$('#goalForm').hidden;
   const act=S.goals.filter(g=>!g.done),done=S.goals.filter(g=>g.done);
@@ -975,6 +1009,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='hf-open'){openHf()}
   else if(a==='hf'){hfAct(v,b)}
   else if(a==='export'){exportCSV()}
+  else if(a==='lim-new'){openLim(null)}
+  else if(a==='lim-open'){openLim(v)}
+  else if(a==='lim-ed'){limEdAct(v,b)}
+  else if(a==='lim-sug'){limSugAct(v)}
+  else if(a==='rev'){revAct(v,b)}
   else if(a==='other'){otherAct(v)}
   else if(a==='sort-open'){openSort()}
   else if(a==='sort-pick'){sortPick(b.dataset.id,b.dataset.c)}
@@ -1380,7 +1419,7 @@ function recAct(v){const r=recs.find(x=>x.id===recOpen);if(v==='close'||!r){$('#
     const ds=recEditDays.slice().sort((x,y)=>x-y);putRec({...r,amount:a,note:$('#recNote').value.trim().slice(0,80),days:ds,day:ds[0]});$('#recModal').hidden=true;render();toast('Recurring entry updated')}
   else if(v==='pause'){const nr={...r,paused:!r.paused};if(r.paused)nr.last=Math.max(r.last,sod(Date.now()));putRec(nr);render();renderRecSheet();toast(r.paused?'Resumed':'Paused. Nothing new will be added until you resume it.')}
   else if(v==='stop'){if(!recStopArm){recStopArm=true;renderRecSheet();return}dropRec(r.id);$('#recModal').hidden=true;toast('Stopped repeating. Past entries stay in your history.')}}
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#newsModal').hidden)newsOk();['recModal','recAdded','fbModal','otherModal','sortModal','entModal','hfModal'].forEach(id=>{const m=$('#'+id);if(m&&!m.hidden)m.hidden=true})});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#newsModal').hidden)newsOk();['recModal','recAdded','fbModal','otherModal','sortModal','entModal','hfModal','limModal','revModal'].forEach(id=>{const m=$('#'+id);if(m&&!m.hidden)m.hidden=true})});
 
 /* ---------- activity profile (what the admin page shows: no amounts or notes) ---------- */
 function syncProfile(){if(!user||!loaded)return;const u=user,now=Date.now(),logs=S.entries.length,logs7=S.entries.filter(e=>e.ts>=now-7*864e5&&e.ts<=now+864e5).length;
@@ -1439,10 +1478,10 @@ function ensureOtherIdFor(e){const ids=otherIds();return ids[0]||ensureOther()}
 function sortDone(){$('#sortModal').hidden=true;const n=Object.keys(sortPicked).length;if(n)toast('Sorted '+n+(n===1?' entry':' entries'));render()}
 
 /* ---------- What's new ---------- */
-const APP_VER='1.10';
-const NEWS=[['A simpler History','Each day shows just what you logged. Tap an entry to see its note, time and whether it repeats.'],
-  ['Open a day','Tap a day to see everything from it, with money in, spent and net.'],
-  ['Pick dates','Use the date button to see one day or a period, and filter by type or category.']];
+const APP_VER='1.12';
+const NEWS=[['Goals are now Plans','Your savings goals live there, next to a new kind of plan: limits.'],
+  ['Spending limits','Set a weekly or monthly limit for a category, or take a suggested one based on your usual spending.'],
+  ['See what\'s left as you log','Pick a category with a limit on the Add screen to see how much is left.']];
 const NEWS_KEY='seaslate-seen-ver';let newsChecked=null;
 function maybeNews(){if(!user||!loaded||!gotSet||newsChecked===user.uid)return;newsChecked=user.uid;
   let seen=null;try{seen=localStorage.getItem(NEWS_KEY)}catch(e){}
@@ -1452,7 +1491,7 @@ function maybeNews(){if(!user||!loaded||!gotSet||newsChecked===user.uid)return;n
   $('#newsVer').textContent="What's new · "+APP_VER;
   $('#newsList').innerHTML=NEWS.map(n=>`<div class="onbrow"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div><div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div></div>`).join('');
   const show=()=>{if(!$('#onbModal').hidden||!$('#mergeModal').hidden){setTimeout(show,800);return}$('#newsModal').hidden=false;setTimeout(()=>{try{$('#newsModal .primary').focus()}catch(_){}},40)};show()}
-function newsOk(){try{localStorage.setItem(NEWS_KEY,APP_VER)}catch(e){}$('#newsModal').hidden=true}
+function newsOk(){try{localStorage.setItem(NEWS_KEY,APP_VER)}catch(e){}$('#newsModal').hidden=true;maybeReview()}
 
 
 /* ---------- folding Charts card + donut ---------- */
@@ -1604,6 +1643,110 @@ let recEditDays=[];
 function toggleDay(list,d){const has=list.includes(d);if(has&&list.length===1)return list;return has?list.filter(x=>x!==d):list.concat([d])}
 function repGrid(every,days,act){if(every==='week'){const order=[1,2,3,4,5,6,0];return`<div class="rgrid rweek" role="group" aria-label="Days of the week">${order.map(i=>`<button type="button" data-act="${act}" data-v="${i}" aria-pressed="${days.includes(i)}" aria-label="${DAYS[i]}">${DAYS[i][0]}</button>`).join('')}</div>`}
   return`<div class="rgrid rmonth" role="group" aria-label="Days of the month">${Array.from({length:31},(_,i)=>i+1).map(d=>`<button type="button" data-act="${act}" data-v="${d}" aria-pressed="${days.includes(d)}">${d}</button>`).join('')}</div>${days.some(d=>d>28)?'<p class="note" style="margin:8px 0 0">In shorter months, 29–31 move to the last day.</p>':''}`}
+
+
+/* ---------- Limits (Plans tab) ---------- */
+const LIM_DISMISS='seaslate-limsugg-',LIM_REVIEW='seaslate-review-';
+function cleanLimit(v,id){if(!v)return null;const a=Number(v.amount);if(!(a>0)||!v.cat)return null;return{id:String(id),cat:String(v.cat),amount:a,per:v.per==='month'?'month':'week',created:Number(v.created)||0}}
+const limRow=l=>({cat:l.cat,amount:l.amount,per:l.per,created:l.created});
+const limRef=id=>F.doc(F.db,'users',user.uid,'limits',id);
+function putLimit(l){if(!user)return;const i=S.limits.findIndex(x=>x.id===l.id);if(i>=0)S.limits[i]=l;else S.limits.push(l);render();F.setDoc(limRef(l.id),limRow(l)).catch(saveFail)}
+function dropLimit(id){if(!user)return;S.limits=S.limits.filter(x=>x.id!==id);render();F.deleteDoc(limRef(id)).catch(saveFail)}
+const limFor=cat=>S.limits.find(l=>l.cat===cat);
+function limRange(per,now){now=now||Date.now();if(per==='month'){const a=som(now);return[a,som(addD(a,32))]}const a=sow(now);return[a,addD(a,7)]}
+function spentIn(cat,a,b){let t=0;for(const e of S.entries)if(e.type==='out'&&e.cat===cat&&e.ts>=a&&e.ts<b)t+=e.amount;return t}
+function limState(l){const [a,b]=limRange(l.per),spent=spentIn(l.cat,a,b),now=Date.now();
+  const days=Math.round((b-a)/864e5),dayIdx=Math.min(days,Math.floor((sod(now)-a)/864e5)+1),tick=dayIdx/days,left=l.amount-spent,daysLeft=Math.max(1,days-dayIdx+1);
+  let st='ok',hint;
+  if(spent>l.amount){st='over';hint=money(spent-l.amount)+' over this '+l.per}
+  else if(spent>=l.amount*0.85){st='near';hint='Almost there · '+money(left)+' left'}
+  else if(spent>0&&spent/l.amount>tick+0.02){st='near';hint="Ahead of today's pace · "+money(left)+' left'}
+  else hint=(spent===0?'Nothing spent yet · ':'On track · ')+money(left)+' left'+(daysLeft>1&&left>0?' · about '+money(Math.floor(left/daysLeft))+' a day':'');
+  return{spent,left,tick,st,hint}}
+// weekly (or monthly) totals for a category, oldest first, not counting the current period
+function periodTotals(cat,per,n){const out=[];let [a]=limRange(per);for(let i=0;i<n;i++){const b=a;a=per==='month'?som(addD(a,-1)):addD(a,-7);out.unshift({a,v:spentIn(cat,a,b)})}return out}
+const median=xs=>{const s=xs.slice().sort((x,y)=>x-y),m=s.length>>1;return s.length?(s.length%2?s[m]:(s[m-1]+s[m])/2):0};
+const niceDown=v=>{const st=v<200?10:v<2000?50:100;return Math.max(st,Math.floor(v/st)*st)};
+function typicalFor(cat,per){const t=periodTotals(cat,per,8).map(x=>x.v).filter(v=>v>0);return t.length>=3?median(t):0}
+function limSuggestion(){if(isGuest())return null;let best=null;
+  for(const c of S.settings.cats){if(c.hidden||limFor(c.id))continue;let dis=0;try{dis=+localStorage.getItem(LIM_DISMISS+c.id)||0}catch(e){}if(Date.now()-dis<30*864e5)continue;
+    const typ=typicalFor(c.id,'week');if(typ>0&&(!best||typ>best.typ))best={cat:c.id,typ,sug:niceDown(typ*0.92)}}
+  return best}
+const LIM_COL={ok:'var(--teal)',near:'#e0a030',over:'#d9785f'};
+function limBar(st){return`<div class="lbar"><i style="width:${Math.min(100,st.spent/Math.max(1,st.left+st.spent)*100)}%;background:${LIM_COL[st.st]}"></i><span class="ltick" style="left:${(st.tick*100).toFixed(1)}%"></span></div>`}
+function renderLimits(){const box=$('#limCard');if(!box)return;const g=isGuest();box.hidden=g;$('#limSuggest').hidden=g;if(g)return;
+  const sg=limSuggestion();
+  $('#limSuggest').innerHTML=sg?`<div class="card limsug"><div class="lsh">${entIcon(catOf(sg.cat).name,catOf(sg.cat).color)}<span class="t"><b>Suggested limit for ${esc(catOf(sg.cat).name)}</b><span>You usually spend about <b>${esc(money(Math.round(sg.typ)))}</b> a week. Try <b>${esc(money(sg.sug))}</b>?</span></span></div>
+    <div class="lsb"><button type="button" class="primary" data-act="lim-sug" data-v="set">Set ${esc(money(sg.sug))}</button><button type="button" class="lsb2" data-act="lim-sug" data-v="change">Change</button><button type="button" class="lsb3" data-act="lim-sug" data-v="no">Not now</button></div></div>`:'';
+  const ls=S.limits.slice().sort((a,b)=>catOf(a.cat).name.localeCompare(catOf(b.cat).name));
+  $('#limList').innerHTML=ls.length?ls.map(l=>{const c=catOf(l.cat),st=limState(l);return`<button type="button" class="limrow" data-act="lim-open" data-v="${esc(l.id)}"><span class="lr1">${entIcon(c.name,c.color)}<span class="t"><b>${esc(c.name)}${l.per==='month'?' <span class="lper">monthly</span>':''}</b><span class="lh ${st.st}">${esc(st.hint)}</span></span><span class="lam"><b class="num">${esc(money(st.spent))}</b><span> / ${esc(money(l.amount))}</span></span></span>${limBar(st)}</button>`}).join('')+'<p class="note lnote">The tick shows where you’d be if you spent evenly.</p>'
+    :`<p class="note" style="margin:6px 0 14px">Set a weekly or monthly limit for a category, and see how you're doing as you go.</p>`;
+  const k=sod(Date.now()),[a,b]=limRange('week');$('#plansWeek').textContent='This week · '+(Math.round((b-k)/864e5)===1?'last day':Math.round((b-k)/864e5)+' days left')}
+/* limit sheet: new or edit */
+let limEd=null;
+function openLim(id,preset){const l=id?S.limits.find(x=>x.id===id):null;
+  const cats=S.settings.cats.filter(c=>!c.hidden&&(l?c.id===l.cat:!limFor(c.id)));
+  if(!l&&!cats.length){toast('Every category already has a limit');return}
+  const cat=l?l.cat:(preset&&preset.cat)||cats[0].id;
+  limEd={id:l?l.id:null,cat,per:l?l.per:'week',amount:l?l.amount:(preset&&preset.amount)||0,arm:false};
+  if(!limEd.amount){const t=typicalFor(cat,'week');limEd.amount=t?niceDown(t*0.92):0}
+  renderLimSheet();$('#limModal').hidden=false;setTimeout(()=>{try{$('#limAmt').focus({preventScroll:true})}catch(_){}},60)}
+function renderLimSheet(){const E=limEd,l=E.id?S.limits.find(x=>x.id===E.id):null,cats=S.settings.cats.filter(c=>!c.hidden&&(l?c.id===l.cat:!limFor(c.id)));
+  const hist=periodTotals(E.cat,E.per,6),mx=Math.max(E.amount||0,...hist.map(h=>h.v),1),typ=typicalFor(E.cat,E.per),c=catOf(E.cat);
+  $('#limSheet').innerHTML=`<div class="onbtop"><h2 id="limT">${l?esc(c.name)+' limit':'New limit'}</h2><button type="button" class="xbtn" data-act="lim-ed" data-v="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  ${l?'':`<div class="hfchips">${cats.map(x=>`<button type="button" data-act="lim-ed" data-v="cat" data-c="${esc(x.id)}" aria-pressed="${x.id===E.cat}"><i style="background:${esc(x.color)}"></i>${esc(x.name)}</button>`).join('')}</div>`}
+  <div class="seg hfseg"><button type="button" data-act="lim-ed" data-v="per" data-p="week" aria-pressed="${E.per==='week'}">Per week</button><button type="button" data-act="lim-ed" data-v="per" data-p="month" aria-pressed="${E.per==='month'}">Per month</button></div>
+  <label class="field" style="margin:0"><span>Limit</span><div class="recedit"><div class="amtrow"><em>${esc(S.settings.cur)}</em><input id="limAmt" inputmode="decimal" value="${E.amount||''}" placeholder="0" aria-label="Limit amount"></div></div></label>
+  <div class="limhist"><span>Your last 6 ${E.per==='week'?'weeks':'months'} on ${esc(c.name)}</span>
+    <div class="lhbars">${hist.map(h=>`<i style="height:${Math.max(3,h.v/mx*100)}%;background:${esc(c.color)}" title="${esc(money(h.v))}"></i>`).join('')}<span class="lhline" id="limLine" style="bottom:${Math.min(100,(E.amount||0)/mx*100)}%"></span></div>
+    <span>${typ?'Usually about '+esc(money(Math.round(typ)))+' · the dashed line is your limit':'Not much history yet · the dashed line is your limit'}</span></div>
+  <p class="err" id="limErr"></p>
+  <button type="button" class="primary" data-act="lim-ed" data-v="save" style="margin:0">${l?'Save changes':'Set limit'}</button>
+  ${l?`<button type="button" class="ghostbtn danger" data-act="lim-ed" data-v="del" style="justify-self:center">${E.arm?'Tap again to remove':'Remove limit'}</button>`:''}`;
+  $('#limAmt').addEventListener('input',e=>{const v=parseFloat(e.target.value.replace(',','.'))||0;E.amount=v;const ln=$('#limLine');if(ln)ln.style.bottom=Math.min(100,v/mx*100)+'%';$('#limErr').textContent=''})}
+function limEdAct(v,b){const E=limEd;if(!E)return;
+  if(v==='close'){$('#limModal').hidden=true;return}
+  if(v==='cat'){E.cat=b.dataset.c;const t=typicalFor(E.cat,E.per);E.amount=t?niceDown(t*(E.per==='week'?0.92:0.92)):0;renderLimSheet();return}
+  if(v==='per'){E.per=b.dataset.p;const t=typicalFor(E.cat,E.per);if(t)E.amount=niceDown(t*0.92);renderLimSheet();return}
+  if(v==='del'){if(!E.arm){E.arm=true;renderLimSheet();return}dropLimit(E.id);$('#limModal').hidden=true;toast('Limit removed');return}
+  if(v==='save'){const a=Math.round((parseFloat(String($('#limAmt').value).replace(',','.'))||0)*100)/100;if(!(a>0)){$('#limErr').textContent='Enter an amount.';return}
+    const l=E.id?S.limits.find(x=>x.id===E.id):null;putLimit({id:E.id||uid(),cat:E.cat,amount:a,per:E.per,created:l?l.created:Date.now()});$('#limModal').hidden=true;toast((l?'Limit updated':'Limit set')+' · '+catOf(E.cat).name+' '+money(a)+(E.per==='week'?' a week':' a month'))}}
+function limSugAct(v){const sg=limSuggestion();if(!sg)return;
+  if(v==='set'){putLimit({id:uid(),cat:sg.cat,amount:sg.sug,per:'week',created:Date.now()});toast('Limit set · '+catOf(sg.cat).name+' '+money(sg.sug)+' a week')}
+  else if(v==='change')openLim(null,{cat:sg.cat,amount:sg.sug});
+  else{try{localStorage.setItem(LIM_DISMISS+sg.cat,String(Date.now()))}catch(e){}render()}}
+/* Add screen: what's left */
+function renderAddLimit(){const box=$('#limHint');if(!box)return;const l=aType==='out'&&aCat&&!isGuest()?limFor(aCat):null;box.hidden=!l;if(!l)return;
+  const st=limState(l),a=parseFloat($('#fAmt').value.replace(',','.'))||0,was=editing&&editing.type==='out'&&editing.cat===aCat&&editing.ts>=limRange(l.per)[0]?editing.amount:0;
+  const after=st.left+was-a,base=st.spent-was,c=catOf(aCat);
+  box.innerHTML=`<div class="lht"><span>${esc(c.name)} · <b>${esc(st.left>=0?money(st.left)+' left':money(-st.left)+' over')}</b> this ${l.per}</span><span class="mute">${esc(money(st.spent))} / ${esc(money(l.amount))}</span></div>
+   <div class="lbar thin"><i style="width:${Math.min(100,base/l.amount*100)}%;background:${LIM_COL[st.st]}"></i><i class="lnew" style="width:${Math.max(0,Math.min(100-base/l.amount*100,a/l.amount*100))}%"></i></div>
+   ${a>0?`<span class="lhafter">After this: <b>${esc(after>=0?money(after)+' left':money(-after)+' over')}</b></span>`:''}`}
+/* Overview: one quiet line, only when it matters */
+function renderLimHint(){const c=$('#limNote');if(!c)return;if(isGuest()||!S.limits.length){c.hidden=true;return}
+  let pick=null;for(const l of S.limits){const st=limState(l);if(st.st==='over'&&(!pick||pick.st.st!=='over'||st.spent-l.amount>pick.st.spent-pick.l.amount))pick={l,st};else if(st.st==='near'&&st.spent>=l.amount*0.85&&(!pick||pick.st.st==='near'&&st.left<pick.st.left))pick=pick&&pick.st.st==='over'?pick:{l,st}}
+  if(!pick){c.hidden=true;return}const n=catOf(pick.l.cat).name;c.hidden=false;
+  c.innerHTML=`<span class="ldot" style="background:${LIM_COL[pick.st.st]}"></span><span class="lnt">${pick.st.st==='over'?esc(n)+' is '+esc(money(pick.st.spent-pick.l.amount))+' over its limit':esc(n)+' is close to its limit · <b>'+esc(money(pick.st.left))+' left</b>'}</span><span class="lgo">›</span>`}
+/* End of the week: stayed under → offer to move it to a goal */
+let reviewChecked=null,revGoal=null,revAmt=0;
+function maybeReview(){if(!user||isGuest()||!loaded||!gotLim||newsChecked!==user.uid||reviewChecked===user.uid)return;reviewChecked=user.uid;
+  const key=LIM_REVIEW+user.uid,wk=sow(Date.now());let last=0;try{last=+localStorage.getItem(key)||0}catch(e){}
+  try{localStorage.setItem(key,String(wk))}catch(e){}
+  if(!last||last>=wk)return;
+  const pa=addD(wk,-7),under=[];for(const l of S.limits){if(l.per!=='week'||l.created>=wk)continue;const sp=spentIn(l.cat,pa,wk);if(sp<l.amount)under.push({l,sp,left:l.amount-sp})}
+  const goals=S.goals.filter(g=>!g.done);if(!under.length||!goals.length)return;
+  revAmt=Math.floor(under.reduce((t,x)=>t+x.left,0));if(revAmt<=0)return;revGoal=(goals.find(g=>g.pinned)||goals[0]).id;
+  const names=under.map(x=>catOf(x.l.cat).name);
+  $('#revT').textContent='You stayed under on '+(names.length===1?names[0]:names.slice(0,-1).join(', ')+' and '+names[names.length-1]);
+  $('#revTxt').innerHTML=(under.length===1?'Last week you spent '+esc(money(under[0].sp))+' of your '+esc(money(under[0].l.amount))+' limit. ':'Last week you stayed under '+under.length+' of your limits. ')+'That’s <b>'+esc(money(revAmt))+'</b> you didn’t spend.';
+  renderRevGoals();
+  const show=()=>{if(['#onbModal','#newsModal','#recAdded','#mergeModal'].some(s=>!$(s).hidden)){setTimeout(show,900);return}$('#revModal').hidden=false};show()}
+function renderRevGoals(){const goals=S.goals.filter(g=>!g.done),g=goals.find(x=>x.id===revGoal)||goals[0];
+  $('#revGoals').innerHTML=goals.length>1?`<div class="hfchips" style="justify-content:center">${goals.map(x=>`<button type="button" data-act="rev" data-v="goal" data-g="${esc(x.id)}" aria-pressed="${x.id===g.id}"><i style="background:${esc(x.color)}"></i>${esc(x.name)}</button>`).join('')}</div>`:'';
+  $('#revGo').textContent='Move '+money(revAmt)+' to '+g.name}
+function revAct(v,b){if(v==='goal'){revGoal=b.dataset.g;renderRevGoals();return}
+  if(v==='move'){const g=S.goals.find(x=>x.id===revGoal);if(g){putEntry({id:uid(),type:'save',amount:revAmt,cat:'',note:'Unspent from last week',ts:sow(Date.now())-60e3,goal:g.id});toast('Moved '+money(revAmt)+' to '+g.name)}}
+  $('#revModal').hidden=true}
 
 /* ---------- start ---------- */
 render();
