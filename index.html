@@ -298,6 +298,25 @@ body{-webkit-tap-highlight-color:transparent}
 .newslist{display:grid;gap:14px}.newslist .ic{width:38px;height:38px;border-radius:12px;background:var(--tealsoft);display:grid;place-items:center;flex:none}
 .newslist .ic svg{width:18px;height:18px;fill:none;stroke:var(--teal);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.newslist b{display:block;font-weight:600}.newslist span{color:var(--mute);font-size:14px}
 #newsModal{background:rgb(4 24 21 / .62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.inscard{padding:0;transition:margin .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,border-radius .35s ease}
+.inscard.open{margin:0 -6px;border-radius:24px;box-shadow:0 14px 34px rgb(10 50 45 / .14),0 2px 6px rgb(10 50 45 / .06)}
+.inshead{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;text-align:left;color:var(--ink);border-radius:20px}
+.insmini{width:44px;height:44px;flex:none;display:grid;place-items:center;transition:transform .35s ease,opacity .25s ease}
+.inscard.open .insmini{transform:scale(.6);opacity:0;width:0;margin-right:-14px}
+.inst{flex:1;min-width:0}.inst b{display:block;font-weight:600;font-size:17px}.inst span{font-size:13px;color:var(--mute);display:block;transition:opacity .25s}
+.inscard.open .inst span{opacity:0;height:0}
+.inschev{width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s ease;flex:none}
+.inscard.open .inschev{transform:rotate(180deg)}
+.insbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.2,.8,.2,1)}
+.inscard.open .insbody{grid-template-rows:1fr}
+.insinner{overflow:hidden;min-height:0;padding:0 18px;opacity:0;transition:opacity .25s ease .05s,padding .35s ease}
+.inscard.open .insinner{opacity:1;padding:0 18px 18px}
+.ctabs{display:flex;width:100%;margin:14px 0 6px}.ctabs button{flex:1}
+.donutwrap{display:grid;place-items:center;padding:10px 0 6px}.donutwrap svg{width:min(240px,70vw);height:auto;overflow:visible}
+.donutwrap .seg-s{cursor:pointer;transition:stroke-width .2s}.donutwrap .seg-s:hover{stroke-width:34}
+.cattitle{margin:14px 0 10px;font-size:15px;color:var(--mute);font-weight:600}
+.crow.tap{cursor:pointer;border-radius:10px}.crow.tap:hover{background:var(--bg)}
+@media (prefers-reduced-motion:reduce){.inscard,.insbody,.insinner,.insmini,.inschev{transition:none}}
 .addhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px}.addhead h2{margin:0}
 /* currency picker */
 .cpk{display:block;width:100%}#sCurPick,#onbCur{scroll-margin:16px 0 100px}
@@ -407,16 +426,25 @@ body{-webkit-tap-highlight-color:transparent}
     <div class="gap" id="dayGap" hidden></div>
     <div class="card" id="pinCard" hidden></div>
     <div class="gap" id="pinGap" hidden></div>
-    <div class="card">
-      <div class="sechead"><h2 id="flowTitle">Spending</h2><div class="seg"><button data-act="flow" data-v="out" aria-pressed="true">Spent</button><button data-act="flow" data-v="in" aria-pressed="false">Money in</button></div></div>
-      <div class="tiles" id="tiles"></div>
-      <div class="chhead"><div class="readout" id="readout"></div>
-        <div class="seg"><button data-act="ctype" data-v="line" aria-pressed="true">Line</button><button data-act="ctype" data-v="bar" aria-pressed="false">Bars</button></div></div>
-      <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Spending over time"></svg></div>
-      <div class="legend" id="legend"></div>
+    <div class="card inscard" id="insCard">
+      <button type="button" class="inshead" data-act="ins-toggle" aria-expanded="false" aria-controls="insBody">
+        <span class="insmini" id="insMini" aria-hidden="true"></span>
+        <span class="inst"><b>Charts</b><span id="insSum"></span></span>
+        <svg class="inschev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="insbody" id="insBody"><div class="insinner" id="insInner">
+        <div class="sechead"><h2 id="flowTitle">Spending</h2><div class="seg"><button data-act="flow" data-v="out" aria-pressed="true">Spent</button><button data-act="flow" data-v="in" aria-pressed="false">Money in</button></div></div>
+        <div class="tiles" id="tiles"></div>
+        <div class="seg ctabs" role="group" aria-label="Chart type"><button data-act="ctype" data-v="donut" aria-pressed="true">Donut</button><button data-act="ctype" data-v="line" aria-pressed="false">Line</button><button data-act="ctype" data-v="bar" aria-pressed="false">Bars</button></div>
+        <div class="donutwrap" id="donutWrap"></div>
+        <div id="lineWrap" hidden>
+          <div class="chhead"><div class="readout" id="readout"></div></div>
+          <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Spending over time"></svg></div>
+          <div class="legend" id="legend"></div>
+        </div>
+        <h2 id="catTitle" class="cattitle">By category</h2><div class="rows" id="catRows"></div>
+      </div></div>
     </div>
-    <div class="gap"></div>
-    <div class="card"><h2 id="catTitle">By category</h2><div class="rows" id="catRows"></div></div>
   </section>
 
   <!-- ADD -->
@@ -551,7 +579,7 @@ body{-webkit-tap-highlight-color:transparent}
 <div class="modal" id="recAdded" role="dialog" aria-modal="true" aria-labelledby="recAddedT" hidden><div class="sheet"><h2 id="recAddedT">Added automatically</h2><p style="color:var(--mute)">These recurring entries came due since you last opened SeaSlate.</p><div id="recAddedList" class="reclist"></div><button class="primary" data-act="rec-ok">OK</button></div></div>
 <div class="modal" id="recModal" role="dialog" aria-modal="true" aria-labelledby="recT" hidden><div class="sheet" id="recSheet"></div></div>
 <div class="modal" id="fbModal" role="dialog" aria-modal="true" aria-labelledby="fbT" hidden><div class="sheet"><div class="onbtop"><h2 id="fbT">Send feedback</h2><button type="button" class="xbtn" data-act="fb-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-<p style="color:var(--mute)">Found a bug or have an idea? It goes straight to Elias.</p>
+<p style="color:var(--mute)">Found a bug or have an idea? It goes straight to our developer.</p>
 <div class="fbchips" role="group" aria-label="Kind of feedback"><button type="button" data-act="fb-type" data-v="bug">Bug</button><button type="button" data-act="fb-type" data-v="idea">Idea</button><button type="button" data-act="fb-type" data-v="other">Other</button></div>
 <textarea class="txt" id="fbText" rows="5" maxlength="2000" placeholder="What happened, or what would you like?" aria-label="Your feedback"></textarea>
 <label class="fbmail"><input type="checkbox" id="fbMail" checked>Include my email so I can reply</label>
@@ -578,7 +606,7 @@ let selDay=null;
 let catEdit=false,catColor=null,flow='out';
 let gOpen=null,gMode=null,gEdit=null,gColor='#0f766e',gArm=null,gDelArm=false;
 let recs=[],gotRec=false,recSynced=null,aRep='once',recOpen=null,recStopArm=false,fbType='idea',profWrote={};
-let F=null,user=null,loaded=false,authMode='login',formKind='signin',mergeFrom=null,logoutArm=false,unsubs=[],view='overview',period='week',weekOff=0,ctype='line',hType='all',hCat='all',editing=null,aType='out',aCat=null,newColor=PAL[1],delArm=false,catArm=null,chart=null,aDay=0,aPick=false,calM=0;
+let F=null,user=null,loaded=false,authMode='login',formKind='signin',mergeFrom=null,logoutArm=false,unsubs=[],view='overview',period='week',weekOff=0,ctype='donut',hType='all',hCat='all',editing=null,aType='out',aCat=null,newColor=PAL[1],delArm=false,catArm=null,chart=null,aDay=0,aPick=false,calM=0;
 
 /* ---------- storage (Firebase Firestore) ---------- */
 function clean(v){if(!v)return null;const a=Number(v.amount),t=Number(v.ts);if(!isFinite(a)||!isFinite(t))return null;const ty=['in','out','save','take'].includes(v.type)?v.type:'out';const o={id:String(v.id),type:ty,amount:a,cat:String(v.cat||''),note:String(v.note||''),ts:t};if(ty==='save'||ty==='take')o.goal=String(v.goal||'');if(v.rec&&(ty==='in'||ty==='out'))o.rec=String(v.rec);return o}
@@ -654,7 +682,10 @@ function renderOverview(){const now=Date.now();renderInstall();
   const R=ranges();
   $('#flowTitle').textContent=flow==='in'?'Money in':'Spending';document.querySelectorAll('[data-act=flow]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===flow));
   $('#tiles').innerHTML=['day','week','month','all'].map(k=>`<button class="tile" data-act="period" data-v="${k}" aria-pressed="${k===period}"><span>${R[k][2]}</span><b class="num">${esc(money(sum(R[k][0],R[k][1],flow)))}</b></button>`).join('');
-  chart=chartData();drawChart();setReadout(chart.L.length-1);
+  document.querySelectorAll('[data-act=ctype]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===ctype));
+  $('#lineWrap').hidden=ctype==='donut';$('#donutWrap').hidden=ctype!=='donut';
+  chart=chartData();if(ctype!=='donut'){drawChart();setReadout(chart.L.length-1)}
+  renderInsSummary();
   $('#legend').innerHTML=`<span><i style="background:var(--teal)"></i>${chart.mainName}</span>`+(chart.showIn?`<span><i style="background:var(--mute)"></i>${chart.otherName}</span>`:'');
   const [a,b,lbl]=R[period],by={};let tot=0;
   if(flow==='in'){
@@ -662,13 +693,15 @@ function renderOverview(){const now=Date.now();renderInstall();
     for(const e of S.entries)if(e.type==='in'&&e.ts>=a&&e.ts<b){const k=(e.note||'Other').trim()||'Other',key=k.toLowerCase();if(!src[key])src[key]={name:k,v:0};src[key].v+=e.amount;tot+=e.amount}
     const rs=Object.values(src).sort((x,y)=>y.v-x.v);
     $('#catTitle').textContent='By source · '+lbl.toLowerCase();
+    $('#donutWrap').innerHTML=donutSVG(rs.map((r,i)=>({name:r.name,v:r.v,color:SRC[i%SRC.length]})),tot,'Money in · '+lbl.toLowerCase(),'No money in yet');
     $('#catRows').innerHTML=rs.length?rs.map((r,i)=>{const col=SRC[i%SRC.length],p=r.v/tot*100;return`<div class="crow"><span><span class="dot" style="background:${col}"></span>${esc(r.name)}</span><span class="num">${esc(money(r.v))} <span class="note">${Math.round(p)}%</span></span><div class="bar"><i style="width:${p}%;background:${col}"></i></div></div>`}).join('')
       :`<div class="empty">No money in ${period==='all'?'yet':lbl.toLowerCase()==='today'?'today':'in '+lbl.toLowerCase()}. Add your pay with + and choose Money in.</div>`;
     return}
   for(const e of S.entries)if(e.type==='out'&&e.ts>=a&&e.ts<b){by[e.cat]=(by[e.cat]||0)+e.amount;tot+=e.amount}
   $('#catTitle').textContent='By category · '+lbl.toLowerCase();
   const rows=Object.entries(by).sort((x,y)=>y[1]-x[1]);
-  $('#catRows').innerHTML=rows.length?rows.map(([id,v])=>{const c=catOf(id),p=v/tot*100;return`<div class="crow"><span><span class="dot" style="background:${c.color}"></span>${esc(c.name)}</span><span class="num">${esc(money(v))} <span class="note">${Math.round(p)}%</span></span><div class="bar"><i style="width:${p}%;background:${c.color}"></i></div></div>`}).join('')
+  $('#donutWrap').innerHTML=donutSVG(rows.map(([id,v])=>({id,name:catOf(id).name,v,color:catOf(id).color})),tot,'Spent · '+lbl.toLowerCase(),'Nothing spent yet');
+  $('#catRows').innerHTML=rows.length?rows.map(([id,v])=>{const c=catOf(id),p=v/tot*100;return`<div class="crow tap" role="button" tabindex="0" data-act="cat-hist" data-v="${esc(id)}" aria-label="See ${esc(c.name)} entries"><span><span class="dot" style="background:${c.color}"></span>${esc(c.name)}</span><span class="num">${esc(money(v))} <span class="note">${Math.round(p)}%</span></span><div class="bar"><i style="width:${p}%;background:${c.color}"></i></div></div>`}).join('')
     :`<div class="empty">${S.entries.length?'No spending '+(period==='all'?'yet':lbl.toLowerCase()==='today'?'today':'in '+lbl.toLowerCase())+'.':'Nothing logged yet. Tap + to add a purchase or your pay.'}</div>`}
 // how far back the week arrows go: the week of your first entry (or this week)
 function minWeekOff(){const ts=S.entries.filter(e=>e.type==='in'||e.type==='out').map(e=>e.ts);if(!ts.length)return 0;
@@ -909,7 +942,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='day-add'){const d=+v;openAdd();aDay=d;aPick=d<addD(sod(Date.now()),-1);calM=som(d);renderAdd()}
   else if(a==='flow'){flow=v;renderOverview()}
   else if(a==='period'){period=v;renderOverview()}
-  else if(a==='ctype'){ctype=v;document.querySelectorAll('[data-act=ctype]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v));drawChart();setReadout(chart.L.length-1)}
+  else if(a==='ins-toggle'){toggleIns()}
+  else if(a==='cat-hist'){openCatHistory(v)}
+  else if(a==='ctype'){ctype=v;try{localStorage.setItem('seaslate-ctype',v)}catch(_){}renderOverview()}
   else if(a==='atype'){aType=v;renderAdd()}
   else if(a==='acat'){aCat=v;renderAdd()}
   else if(a==='aday'){const td=sod(Date.now());if(v==='pick'){aPick=true;if(aPick&&aDay<addD(td,-1)){renderAdd();return}aPick=true;calM=som(aDay);renderAdd()}else{aPick=false;aDay=addD(td,-v);calM=som(aDay);renderAdd()}}
@@ -1374,10 +1409,9 @@ function ensureOtherIdFor(e){const ids=otherIds();return ids[0]||ensureOther()}
 function sortDone(){$('#sortModal').hidden=true;const n=Object.keys(sortPicked).length;if(n)toast('Sorted '+n+(n===1?' entry':' entries'));render()}
 
 /* ---------- What's new ---------- */
-const APP_VER='1.7';
-const NEWS=[['Recurring entries','Set your pay or bills to repeat every week or month. Find them in Profile → Recurring.'],
-  ['No category? No problem','Entries without a category now go to Other, and you can sort them later from History.'],
-  ['Send feedback in the app','Profile → Send feedback. Bugs and ideas go straight to Elias.']];
+const APP_VER='1.8';
+const NEWS=[['A calmer overview','Your charts now fold away. Tap Charts on the overview to open them.'],
+  ['New donut chart','See where your money went at a glance. Tap a slice or a category to see its entries.']];
 const NEWS_KEY='seaslate-seen-ver';let newsChecked=null;
 function maybeNews(){if(!user||!loaded||!gotSet||newsChecked===user.uid)return;newsChecked=user.uid;
   let seen=null;try{seen=localStorage.getItem(NEWS_KEY)}catch(e){}
@@ -1388,6 +1422,35 @@ function maybeNews(){if(!user||!loaded||!gotSet||newsChecked===user.uid)return;n
   $('#newsList').innerHTML=NEWS.map(n=>`<div class="onbrow"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div><div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div></div>`).join('');
   const show=()=>{if(!$('#onbModal').hidden||!$('#mergeModal').hidden){setTimeout(show,800);return}$('#newsModal').hidden=false;setTimeout(()=>{try{$('#newsModal .primary').focus()}catch(_){}},40)};show()}
 function newsOk(){try{localStorage.setItem(NEWS_KEY,APP_VER)}catch(e){}$('#newsModal').hidden=true}
+
+
+/* ---------- folding Charts card + donut ---------- */
+const INS_KEY='seaslate-ins-open';
+try{const c=localStorage.getItem('seaslate-ctype');if(c==='donut'||c==='line'||c==='bar')ctype=c}catch(_){}
+function insOpen(){try{return localStorage.getItem(INS_KEY)==='1'}catch(e){return false}}
+function applyIns(animate){const o=insOpen(),c=$('#insCard');if(!c)return;c.classList.toggle('open',o);$('#insCard .inshead').setAttribute('aria-expanded',o);$('#insInner').inert=!o;
+  if(o&&ctype!=='donut')setTimeout(()=>{drawChart();if(chart)setReadout(chart.L.length-1)},animate?360:0)}
+function toggleIns(){const o=!insOpen();try{localStorage.setItem(INS_KEY,o?'1':'0')}catch(e){}applyIns(true);
+  if(o)setTimeout(()=>{try{$('#insCard').scrollIntoView({behavior:'smooth',block:'nearest'})}catch(_){}},380)}
+// Donut: slices in each category's colour, tiny ones grouped, total in the middle.
+function donutSVG(items,total,label,empty){const S0=200,sw=30,r=(S0-sw)/2,C=2*Math.PI*r,cx=S0/2;
+  if(!items.length||!(total>0))return`<svg viewBox="0 0 ${S0} ${S0}" role="img" aria-label="${esc(empty)}"><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="var(--line)" stroke-width="${sw}"/><text x="50%" y="52%" text-anchor="middle" font-size="14" fill="var(--mute)">${esc(empty)}</text></svg>`;
+  let list=items.slice();if(list.length>6){const top=list.slice(0,5),rest=list.slice(5);list=top.concat([{name:'Smaller ones',v:rest.reduce((t,x)=>t+x.v,0),color:'#9aa9a6'}])}
+  const gap=list.length>1?2.5:0;let o=0;
+  const segs=list.map(x=>{const L=x.v/total*C,len=Math.max(.5,L-gap);const sg=`<circle class="${x.id?'seg-s':''}"${x.id?` data-act="cat-hist" data-v="${esc(x.id)}"`:''} cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${esc(x.color)}" stroke-width="${sw}" stroke-dasharray="${len} ${C}" stroke-dashoffset="${-o}" transform="rotate(-90 ${cx} ${cx})"><title>${esc(x.name)}: ${esc(money(x.v))} (${Math.round(x.v/total*100)}%)</title></circle>`;o+=L;return sg}).join('');
+  return`<svg viewBox="0 0 ${S0} ${S0}" role="img" aria-label="${esc(label)}: ${esc(money(total))}">${segs}<text x="50%" y="45%" text-anchor="middle" font-size="12" fill="var(--mute)">${esc(label)}</text><text x="50%" y="58%" text-anchor="middle" font-size="24" font-weight="700" fill="var(--ink)" class="num">${esc(money(total))}</text></svg>`}
+function miniDonut(items,total){const S0=44,sw=8,r=(S0-sw)/2,C=2*Math.PI*r,cx=S0/2;let o=0;
+  if(!items.length)return`<svg viewBox="0 0 44 44" width="44" height="44"><circle cx="22" cy="22" r="${r}" fill="none" stroke="var(--line)" stroke-width="${sw}"/></svg>`;
+  return`<svg viewBox="0 0 44 44" width="44" height="44">${items.map(x=>{const L=x.v/total*C;const s=`<circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${esc(x.color)}" stroke-width="${sw}" stroke-dasharray="${Math.max(.5,L-(items.length>1?1.5:0))} ${C}" stroke-dashoffset="${-o}" transform="rotate(-90 ${cx} ${cx})"/>`;o+=L;return s}).join('')}</svg>`}
+// Folded summary: always this week's spending, so it reads the same every time.
+function renderInsSummary(){const a=sow(Date.now()),b=addD(a,7),by={};let tot=0;
+  for(const e of S.entries)if(e.type==='out'&&e.ts>=a&&e.ts<b){by[e.cat]=(by[e.cat]||0)+e.amount;tot+=e.amount}
+  const rows=Object.entries(by).sort((x,y)=>y[1]-x[1]).map(([id,v])=>({name:catOf(id).name,v,color:catOf(id).color}));
+  $('#insMini').innerHTML=miniDonut(rows,tot);
+  $('#insSum').textContent=rows.length?rows[0].name+' was '+Math.round(rows[0].v/tot*100)+'% of this week':'Nothing spent this week yet';
+  applyIns(false)}
+function openCatHistory(id){if(flow==='in')return;hType='out';hCat=id;$('#hSearch').value='';go('history')}
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.crow.tap')){e.preventDefault();e.target.click()}});
 
 /* ---------- start ---------- */
 render();

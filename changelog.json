@@ -2,10 +2,22 @@
   "repo": "seaslate/seaslate.github.io",
   "versions": [
     {
-      "v": "1.7",
+      "v": "1.8",
       "date": "2026-12-03",
       "commit": null,
-      "match": "1.7 ",
+      "match": "1.8 ",
+      "shown": true,
+      "user": [
+        "Calmer overview: charts fold away into a Charts card",
+        "New donut chart, shown first",
+        "Tap a slice or category to see its entries"
+      ],
+      "admin": "Feedback text now says \"our developer\" instead of a name"
+    },
+    {
+      "v": "1.7",
+      "date": "2026-12-03",
+      "commit": "83fa339",
       "shown": true,
       "user": [
         "Entries without a category go to Other",
