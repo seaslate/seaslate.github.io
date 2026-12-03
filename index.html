@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="SeaSlate">
+<script>(function(){try{var t=localStorage.getItem('seaslate-theme')||'light';if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.dataset.theme='dark';document.querySelector('meta[name=theme-color]').content='#0b1615'}}catch(e){}})()</script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>SeaSlate</title>
@@ -26,7 +27,9 @@
 --ink:light-dark(#0e2926,#e2eeeb);--mute:light-dark(#5a736f,#8ea7a2);
 --teal:light-dark(#0f766e,#2ec4b0);--tealsoft:light-dark(#d4eeea,#163833);--on:light-dark(#ffffff,#03201c);
 --warm:light-dark(#b4533c,#e58f78)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--bg:#0b1615;--soft:#13221f;--line:#223633;--ink:#e2eeeb;--mute:#8ea7a2;--teal:#178a7e;--tealsoft:#173a35;--on:#ffffff;--warm:#e58f78}
+:root[data-theme=dark] .net,:root[data-theme=dark] .addhero{background:#11645c}
+:root[data-theme=dark] .addhero .seg button[aria-pressed=true]{color:#0f5e57}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 .app{max-width:520px;margin:0 auto;padding:20px 18px 112px}
@@ -258,6 +261,20 @@ body{-webkit-tap-highlight-color:transparent}
 .addbox>span{color:var(--ink);font-weight:600}.addbox .txt,.addbox .chip:not([aria-pressed=true]){background:var(--bg)}
 #v-add #fDays .chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}#v-add #fCats .chip[aria-pressed=true]{background:var(--tealsoft);border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);font-weight:600}
 #addForm>.primary{margin-top:4px}.addbox .cal{background:var(--bg)}
+.installcard{display:flex;gap:14px;align-items:flex-start;margin:0 0 14px}.installcard>img{width:46px;height:46px;border-radius:12px;flex:none}
+.installcard b{display:block;font-weight:600}.installcard .sub{font-size:14px;color:var(--mute)}
+.installcard .ibtns{display:flex;gap:8px;margin-top:10px}.installcard .ibtns button{min-height:40px;padding:0 14px;border-radius:12px;color:var(--mute)}
+.installcard .ibtns .go{background:var(--teal);color:var(--on);font-weight:600;padding:0 18px}
+.installcard ol{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}.installcard li{display:flex;gap:6px;align-items:center}
+.installcard .n{width:26px;height:26px;border-radius:50%;background:var(--tealsoft);color:var(--teal);display:grid;place-items:center;font-weight:600;font-size:13px;flex:none;margin-right:4px}
+.installcard li svg{width:20px;height:20px;fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.thseg{display:flex;width:100%}.thseg button{flex:1;white-space:nowrap;padding:6px 4px}
+.swipe{position:relative;overflow:hidden}
+.swipe .swbg{position:absolute;inset:1px 0 2px 0;background:#c4553d;display:flex;justify-content:flex-end;align-items:stretch;border-radius:12px}
+.swipe .swbg button{display:flex;align-items:center;gap:8px;color:#fff;font-weight:600;padding:0 18px;min-width:112px;justify-content:center}
+.swipe .swbg svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.swipe>.ent{position:relative;background:var(--bg);touch-action:pan-y;transition:transform .22s ease}
+.swipe>.ent.drag{transition:none}.swipe.gone{transition:height .22s ease,opacity .22s ease;opacity:0}
 .addhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px}.addhead h2{margin:0}
 /* currency picker */
 .cpk{display:block;width:100%}#sCurPick,#onbCur{scroll-margin:16px 0 100px}
@@ -350,6 +367,7 @@ body{-webkit-tap-highlight-color:transparent}
 
   <!-- OVERVIEW -->
   <section id="v-overview">
+    <div class="card installcard" id="installCard" hidden></div>
     <div class="net"><svg class="waves" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><g class="bob b1"><path class="slide s1" d="M0 68 Q50.0 54 100.0 68 T200 68 T300 68 T400 68 T500 68 T600 68 T700 68 T800 68 V140 H0Z" fill="var(--on)" opacity=".08"/></g><g class="bob b2"><path class="slide s2" d="M0 90 Q40.0 80 80.0 90 T160 90 T240 90 T320 90 T400 90 T480 90 T560 90 T640 90 T720 90 T800 90 V140 H0Z" fill="var(--on)" opacity=".09"/></g></svg>
       <div class="nethead">
         <button data-act="wk" data-d="-1" aria-label="Previous week" id="wkPrev">‹</button>
@@ -459,6 +477,7 @@ body{-webkit-tap-highlight-color:transparent}
     <div class="card"><h2>Settings</h2>
       <div class="field" style="margin:0 0 8px"><span id="sCurLbl">Currency</span><div id="sCurPick"></div></div>
       <div class="set"><label for="sWs">Week starts on</label><select class="sel" id="sWs"></select></div>
+      <div class="field" style="margin:6px 0 10px"><span id="thLbl">Appearance</span><div class="seg thseg" role="group" aria-labelledby="thLbl"><button type="button" data-act="theme" data-v="light">Light</button><button type="button" data-act="theme" data-v="dark">Dark</button><button type="button" data-act="theme" data-v="system">Match phone</button></div></div>
       <div class="linkrow" style="margin-top:4px"><span>Setup</span><button class="linkbtn" data-act="onb-redo">Run setup again</button></div>
     </div>
     <div class="card" id="pSecurity"><h2>Login and security</h2>
@@ -575,7 +594,7 @@ function chartData(){const now=Date.now(),L=[],out=[],inc=[];let pts=[];
   // main line = the chosen flow; the dashed line = the other one, for comparison
   const main=flow==='in'?inc:out,other=flow==='in'?out:inc;
   return{L,full:pts.map(p=>p[3]),out:main,inc:other,showIn:period!=='day'&&other.some(v=>v>0),mainName:flow==='in'?'Money in':'Spent',otherName:flow==='in'?'Spent':'Money in',mainWord:flow==='in'?'in':'spent',otherWord:flow==='in'?'spent':'in'}}
-function renderOverview(){const now=Date.now();
+function renderOverview(){const now=Date.now();renderInstall();
   const ws=addD(sow(now),7*weekOff),we=addD(ws,7),i=sum(ws,we,'in'),o=sum(ws,we,'out'),sv=sum(ws,we,'save')-sum(ws,we,'take'),n=i-o-sv;
   const showSave=!isGuest()&&(S.goals.length>0||sv!==0);$('#wkSaveBox').hidden=!showSave;$('#inout').classList.toggle('three',showSave);$('#wkSave').textContent=money(sv);
   $('#wkName').textContent=weekOff===0?'This week':weekOff===-1?'Last week':Math.abs(weekOff)+' weeks ago';
@@ -688,9 +707,9 @@ function renderHistory(){const s=$('#hSearch').value.trim().toLowerCase();
   for(const [k,es] of groups){const name=k===today?'Today':k===addD(today,-1)?'Yesterday':fd(k,{weekday:'short',day:'numeric',month:'short',year:new Date(k).getFullYear()!==new Date().getFullYear()?'numeric':undefined});
     const dt=es.reduce((t,e)=>e.type==='out'?t+e.amount:t,0);
     h+=`<div class="day"><div class="dayh"><span>${esc(name)}</span><span class="num">${dt?esc(money(dt))+' spent':''}</span></div>`+es.map(e=>{
-      if(e.type==='save'||e.type==='take'){const g=goalOf(e.goal);return`<button class="ent" data-act="goal-show" data-v="${esc(e.goal)}"><span class="dot" style="background:${g.color}"></span><span class="t"><b>${esc((e.type==='save'?'Saved to ':'Taken from ')+g.name)}</b><span>${esc(e.note?e.note+' · ':'')}Goal · ${new Date(e.ts).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}</span></span><span class="a num${e.type==='take'?' in':''}">${esc(money(e.type==='save'?-e.amount:e.amount))}</span></button>`}
+      if(e.type==='save'||e.type==='take'){const g=goalOf(e.goal);return SW_OPEN(e.id)+`<button class="ent" data-act="goal-show" data-v="${esc(e.goal)}"><span class="dot" style="background:${g.color}"></span><span class="t"><b>${esc((e.type==='save'?'Saved to ':'Taken from ')+g.name)}</b><span>${esc(e.note?e.note+' · ':'')}Goal · ${new Date(e.ts).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}</span></span><span class="a num${e.type==='take'?' in':''}">${esc(money(e.type==='save'?-e.amount:e.amount))}</span></button></div>`}
       const c=e.type==='in'?{name:'Money in',color:'var(--teal)'}:catOf(e.cat);
-      return`<button class="ent" data-act="edit" data-v="${esc(e.id)}"><span class="dot" style="background:${c.color}"></span><span class="t"><b>${esc(e.note||c.name)}</b><span>${esc(c.name)} · ${new Date(e.ts).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}</span></span><span class="a num${e.type==='in'?' in':''}">${esc(money(e.type==='in'?e.amount:-e.amount))}</span></button>`}).join('')+`</div>`}
+      return SW_OPEN(e.id)+`<button class="ent" data-act="edit" data-v="${esc(e.id)}"><span class="dot" style="background:${c.color}"></span><span class="t"><b>${esc(e.note||c.name)}</b><span>${esc(c.name)} · ${new Date(e.ts).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}</span></span><span class="a num${e.type==='in'?' in':''}">${esc(money(e.type==='in'?e.amount:-e.amount))}</span></button></div>`}).join('')+`</div>`}
   $('#hList').innerHTML=h}
 $('#hSearch').addEventListener('input',renderHistory);
 $('#hCat').addEventListener('change',e=>{hCat=e.target.value;renderHistory()});
@@ -717,6 +736,7 @@ function renderProfile(){if(!user)return;const g=isGuest();
   $('#pGuest').hidden=!g;$('#pNameCard').hidden=g;$('#pSecurity').hidden=g;
   if(document.activeElement!==$('#pNameIn'))$('#pNameIn').value=user.displayName||'';
   if(!sCurPk)sCurPk=curPicker($('#sCurPick'),()=>S.settings.cur,v=>{if(v!==S.settings.cur){S.settings.cur=v;putSettings();toast('Currency set to '+v)}},'sCurLbl');sCurPk.sync();
+  document.querySelectorAll('[data-act=theme]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===themePref()));
   $('#sWs').innerHTML=DAYS.map((d,i)=>`<option value="${i}"${i===S.settings.ws?' selected':''}>${d}</option>`).join('');
   $('#pKeep').checked=keepLoggedIn();
   $('#delPassWrap').hidden=g;
@@ -853,6 +873,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='htype'){hType=v;renderHistory()}
   else if(a==='edit'){const en=S.entries.find(x=>x.id===v);if(en)openAdd(en)}
   else if(a==='export'){exportCSV()}
+  else if(a==='theme'){setTheme(v)}
+  else if(a==='inst-go'){doInstall()}
+  else if(a==='inst-no'){dismissInstall()}
+  else if(a==='swdel'){swipeDelete(v)}
   else if(a==='add-close'){const back=editing?'history':addBack||'overview';editing=null;go(back==='add'?'overview':back)}
   else if(a==='onb-redo'){openOnb(true)}
   else if(a==='onb'){onbAct(v,b)}
@@ -1121,6 +1145,62 @@ function onbAct(v,b){const steps=onbSteps();
   else if(v==='finish'){onbClose();if(!onbRedo)go('overview');else render()}
   else if(v==='first'){onbClose();openAdd()}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#onbModal').hidden){if(!onbRedo)onbSave();onbClose()}});
+
+
+/* ---------- appearance ---------- */
+const TH_KEY='seaslate-theme',darkMQ=matchMedia('(prefers-color-scheme: dark)');
+function themePref(){try{return localStorage.getItem(TH_KEY)||'light'}catch(e){return'light'}}
+function applyTheme(){const t=themePref(),d=t==='dark'||(t==='system'&&darkMQ.matches);
+  if(d)document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme;
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#0b1615':'#0f766e';
+  document.querySelectorAll('[data-act=theme]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===t))}
+function setTheme(t){try{localStorage.setItem(TH_KEY,t)}catch(e){}applyTheme();if(user)render()}
+if(darkMQ.addEventListener)darkMQ.addEventListener('change',()=>{if(themePref()==='system'){applyTheme();if(user)render()}});
+applyTheme();
+
+/* ---------- install as an app ---------- */
+let instEvt=null;const INST_KEY='seaslate-install-hide';
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isPhone=()=>matchMedia('(pointer: coarse)').matches&&Math.min(screen.width,screen.height)<820;
+function instHidden(){try{const t=+localStorage.getItem(INST_KEY)||0;return Date.now()-t<30*864e5}catch(e){return false}}
+const SHARE_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg>';
+function renderInstall(){const c=$('#installCard');if(!c)return;
+  const ok=user&&loaded&&S.entries.length>0&&!isStandalone()&&isPhone()&&!instHidden()&&(instEvt||isIOS());
+  if(!ok){c.hidden=true;return}
+  const k=instEvt?'a':'i';
+  if(c.dataset.kind!==k){c.dataset.kind=k;
+    c.innerHTML=instEvt?`<img src="icons/icon-192.png" alt=""><div style="flex:1;min-width:0"><b>Install SeaSlate on your phone</b><span class="sub">Opens full screen from your home screen, like an app.</span><div class="ibtns"><button type="button" class="go" data-act="inst-go">Install</button><button type="button" data-act="inst-no">Not now</button></div></div>`
+    :`<img src="icons/icon-192.png" alt=""><div style="flex:1;min-width:0"><b>Add SeaSlate to your Home Screen</b><span class="sub">It opens full screen, like an app.</span><ol><li><span class="n">1</span>Tap ${SHARE_IC} Share</li><li><span class="n">2</span>Choose <b style="display:inline">Add to Home Screen</b></li></ol><div class="ibtns"><button type="button" data-act="inst-no" style="padding:0 4px">Not now</button></div></div>`}
+  c.hidden=false}
+function dismissInstall(){try{localStorage.setItem(INST_KEY,String(Date.now()))}catch(e){}renderInstall()}
+async function doInstall(){if(!instEvt)return;const e=instEvt;instEvt=null;try{e.prompt();const r=await e.userChoice;if(r&&r.outcome==='accepted')toast('SeaSlate is on your home screen');else dismissInstall()}catch(_){}renderInstall()}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;renderInstall()});
+addEventListener('appinstalled',()=>{instEvt=null;renderInstall()});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+/* ---------- swipe to delete (History) ---------- */
+const TRASH_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+const SW_OPEN=id=>`<div class="swipe" data-id="${esc(id)}"><div class="swbg"><button type="button" data-act="swdel" data-v="${esc(id)}" tabindex="-1">${TRASH_IC}Delete</button></div>`;
+let swOpen=null,swJust=0;
+function swClose(except){if(swOpen&&swOpen!==except){const r=swOpen.querySelector('.ent');if(r)r.style.transform='';swOpen=null}}
+function swipeDelete(id){const w=document.querySelector(`.swipe[data-id="${CSS.escape(id)}"]`),en=S.entries.find(x=>x.id===id);if(!en)return;
+  swOpen=null;const name=en.type==='save'||en.type==='take'?goalOf(en.goal).name:(en.note||(en.type==='in'?'Money in':catOf(en.cat).name));
+  const go=()=>{dropEntry(id);toast('Deleted “'+name+'”',()=>putEntry(en))};
+  if(w){w.style.height=w.offsetHeight+'px';w.offsetHeight;w.classList.add('gone');w.style.height='0px';setTimeout(go,230)}else go()}
+(function(){const list=$('#hList');let st=null;
+  list.addEventListener('pointerdown',e=>{const row=e.target.closest('.swipe>.ent');if(!row||e.button>0)return;st={row,w:row.parentElement,x:e.clientX,y:e.clientY,dx:0,on:false,base:row.parentElement===swOpen?-112:0}});
+  list.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;
+    if(!st.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){st=null;return}if(Math.abs(dx)<8)return;st.on=true;st.row.classList.add('drag');swClose(st.w);try{st.row.setPointerCapture(e.pointerId)}catch(_){}}
+    st.dx=Math.min(0,st.base+dx);st.row.style.transform=`translateX(${st.dx}px)`});
+  const end=()=>{if(!st)return;const s=st;st=null;if(!s.on)return;s.row.classList.remove('drag');swJust=Date.now();
+    const W=s.row.offsetWidth;if(s.dx<-W*0.55){s.row.style.transform=`translateX(${-W}px)`;swipeDelete(s.w.dataset.id)}
+    else if(s.dx<-56){s.row.style.transform='translateX(-112px)';swOpen=s.w}else{s.row.style.transform='';if(swOpen===s.w)swOpen=null}};
+  list.addEventListener('pointerup',end);list.addEventListener('pointercancel',end);
+  list.addEventListener('click',e=>{const row=e.target.closest('.swipe>.ent');if(!row)return;
+    if(Date.now()-swJust<350){e.stopPropagation();e.preventDefault();return}
+    if(swOpen===row.parentElement){e.stopPropagation();e.preventDefault();swClose()}},true);
+  document.addEventListener('pointerdown',e=>{if(swOpen&&!swOpen.contains(e.target))swClose()},true)})();
 
 /* ---------- start ---------- */
 render();
