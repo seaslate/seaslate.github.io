@@ -2,26 +2,38 @@
   "repo": "seaslate/seaslate.github.io",
   "versions": [
     {
+      "v": "1.10",
+      "date": "2026-12-03",
+      "commit": null,
+      "match": "1.10 ",
+      "shown": true,
+      "user": [
+        "Simpler History: just name and amount per entry",
+        "Tap an entry for its details, tap a day to open it",
+        "Date and period picker, with type and category filters"
+      ]
+    },
+    {
       "v": "1.9",
       "date": "2026-12-03",
       "commit": null,
-      "match": "1.9 ",
       "user": [
         "History redesigned: each day in its own card, with category icons"
-      ]
+      ],
+      "match": "1.9 "
     },
     {
       "v": "1.8",
       "date": "2026-12-03",
       "commit": null,
-      "match": "1.8 ",
       "shown": true,
       "user": [
         "Calmer overview: charts fold away into a Charts card",
         "New donut chart, shown first",
         "Tap a slice or category to see its entries"
       ],
-      "admin": "Feedback text now says \"our developer\" instead of a name"
+      "admin": "Feedback text now says \"our developer\" instead of a name",
+      "match": "1.8 "
     },
     {
       "v": "1.7",

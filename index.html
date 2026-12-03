@@ -324,6 +324,29 @@ body{-webkit-tap-highlight-color:transparent}
 .hday .swipe>.ent{background:var(--soft)}.hday .ent .t b{font-weight:600}
 .eic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none;font-weight:700;font-size:16px}
 .eic svg circle{fill:currentColor;stroke:none}.eic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.htop{display:flex;gap:8px;margin:0 0 12px}.htop .txt{flex:1;min-width:0}
+.datebtn{position:relative;display:flex;align-items:center;gap:8px;padding:0 14px;border-radius:14px;background:var(--soft);border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:15px;min-height:48px;white-space:nowrap;max-width:52%}
+.datebtn span{overflow:hidden;text-overflow:ellipsis}.datebtn svg{width:18px;height:18px;fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;flex:none}
+.fdot{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.dayopen{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:2px 0 8px!important;color:var(--ink)}
+.dayopen .chev{color:var(--teal);font-size:22px;font-weight:600;line-height:1}
+.hday .swipe:first-of-type .ent,.hday .dayopen+.swipe .ent{border-top:1px solid var(--line)}
+.hdayin .swipe:first-child .ent{border-top:0}.hdayin{padding-top:4px}
+.daynet{padding:18px 18px 16px;margin-bottom:12px}.daynet .inout{margin:0}.daynetl{text-align:center;margin-top:12px;font-size:14px;opacity:.9}.daynetl b{font-weight:700}
+.dsub{font-weight:400;color:var(--mute);font-size:15px}
+.entsheet{gap:14px}.enthead{display:flex;align-items:center;gap:12px}.enthead .eic{width:46px;height:46px;border-radius:15px}
+.enthead .t{flex:1;min-width:0}.enthead .t b{display:block;font-weight:700;font-size:18px;overflow-wrap:anywhere}.enthead .t span{color:var(--mute);font-size:14px}
+.entamt{font-size:22px;font-weight:700;white-space:nowrap}.entamt.in{color:var(--teal)}
+.kvs{display:grid}.kv{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px;padding:10px 0;border-top:1px solid var(--line)}
+.kv span{color:var(--mute)}.kv b{font-weight:600;text-align:right;margin-left:auto;max-width:100%;overflow-wrap:anywhere}
+.hfsheet{gap:12px;max-height:calc(100dvh - 32px);overflow:auto}.hfseg{display:flex;width:100%}.hfseg button{flex:1}
+.hfchips{display:flex;flex-wrap:wrap;gap:8px}.hfchips button{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px}
+.hfchips button i{width:8px;height:8px;border-radius:50%}.hfchips button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--on);font-weight:600}
+.hfmon{display:flex;justify-content:space-between;align-items:center}.hfmon button{width:40px;height:40px;border-radius:12px;font-size:22px;color:var(--teal)}.hfmon button:disabled{opacity:.3}
+.hfgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}.hfw{font-size:12px;color:var(--mute);padding:2px 0}
+.hfd{min-height:40px;border-radius:11px;font-size:15px;color:var(--ink)}.hfd:disabled{opacity:.3}.hfd.today{font-weight:700;color:var(--teal)}
+.hfd.sel{background:var(--tealsoft);color:var(--teal);font-weight:600}.hfd.edge{background:var(--teal);color:var(--on)}
+.hflbl{margin:6px 0 -4px;font-size:14px;color:var(--mute)}
 .addhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px}.addhead h2{margin:0}
 /* currency picker */
 .cpk{display:block;width:100%}#sCurPick,#onbCur{scroll-margin:16px 0 100px}
@@ -473,15 +496,11 @@ body{-webkit-tap-highlight-color:transparent}
 
   <!-- HISTORY -->
   <section id="v-history" hidden>
-    <div class="filters">
-      <input class="txt" id="hSearch" placeholder="Search notes" aria-label="Search notes">
-      <div class="frow">
-        <div class="seg" id="hTypes"><button data-act="htype" data-v="all" aria-pressed="true">All</button><button data-act="htype" data-v="out" aria-pressed="false">Spent</button><button data-act="htype" data-v="in" aria-pressed="false">In</button></div>
-        <select class="sel" id="hCat" aria-label="Filter by category"></select>
-      </div>
-      <div class="note" id="hSum"></div>
+    <div id="hTop">
+      <div class="htop"><input class="txt" id="hSearch" placeholder="Search notes" aria-label="Search notes" type="search"><button type="button" class="datebtn" data-act="hf-open" aria-label="Choose dates and filters"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="hDateLbl">All dates</span><i class="fdot" id="hFDot" hidden></i></button></div>
+      <button type="button" class="sortcard" id="sortCard" data-act="sort-open" hidden></button>
     </div>
-    <button type="button" class="sortcard" id="sortCard" data-act="sort-open" hidden></button>
+    <div id="hDayHead" hidden></div>
     <div id="hList"></div>
   </section>
 
@@ -596,6 +615,8 @@ body{-webkit-tap-highlight-color:transparent}
 <label class="fbmail" style="color:var(--mute)"><input type="checkbox" id="otherNoAsk">Don't ask again</label></div></div>
 <div class="modal" id="sortModal" role="dialog" aria-modal="true" aria-labelledby="sortT" hidden><div class="sheet" id="sortSheet"></div></div>
 <div class="modal" id="newsModal" role="dialog" aria-modal="true" aria-labelledby="newsT" hidden><div class="sheet newsheet"><span class="newsver" id="newsVer"></span><h2 id="newsT">A few new things</h2><div id="newsList" class="newslist"></div><button type="button" class="primary" data-act="news-ok">Got it</button></div></div>
+<div class="modal" id="entModal" role="dialog" aria-modal="true" aria-labelledby="entT" hidden><div class="sheet entsheet" id="entSheet"></div></div>
+<div class="modal" id="hfModal" role="dialog" aria-modal="true" aria-labelledby="hfT" hidden><div class="sheet hfsheet" id="hfSheet"></div></div>
 <div class="modal" id="onbModal" role="dialog" aria-modal="true" aria-labelledby="onbTitle" hidden><div class="sheet onb" id="onbSheet"></div></div>
 <div class="toast" id="toast" role="status"><span id="toastT"></span><button id="toastB" hidden>Undo</button></div>
 
@@ -778,27 +799,8 @@ $('#addForm').addEventListener('submit',e=>{e.preventDefault();const a=Math.roun
   const was=editing;putEntry(ent);toast(was?'Changes saved':'Logged '+money(a)+(aType==='out'?' spent':' money in')+(aDay===sod(Date.now())?'':' to '+fd(aDay,{weekday:'short',day:'numeric',month:'short'}))+repTxt);editing=null;go(was?'history':'overview')});
 
 /* ---------- history ---------- */
-function renderHistory(){renderSortCard();const s=$('#hSearch').value.trim().toLowerCase();
-  const opts=[['all','All categories'],...S.settings.cats.map(c=>[c.id,c.name+(c.hidden?' (removed)':'')])];
-  $('#hCat').innerHTML=opts.map(([v,t])=>`<option value="${esc(v)}"${v===hCat?' selected':''}>${esc(t)}</option>`).join('');
-  $('#hCat').disabled=hType==='in';
-  document.querySelectorAll('[data-act=htype]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===hType));
-  const list=S.entries.filter(e=>(hType==='all'||e.type===hType)&&(hCat==='all'||(e.type!=='save'&&e.type!=='take'))&&(hCat==='all'||hType==='in'||(e.type==='out'&&e.cat===hCat))&&(!s||e.note.toLowerCase().includes(s)||catOf(e.cat).name.toLowerCase().includes(s))).sort((a,b)=>b.ts-a.ts);
-  const out=list.reduce((t,e)=>e.type==='out'?t+e.amount:t,0),inn=list.reduce((t,e)=>e.type==='in'?t+e.amount:t,0);
-  $('#hSum').textContent=list.length?`${list.length} ${list.length===1?'entry':'entries'} · ${money(out)} spent`+(inn?` · ${money(inn)} in`:''):'';
-  if(!list.length){$('#hList').innerHTML=`<div class="empty">${S.entries.length?'Nothing matches these filters.':'Your history will show up here once you add something.'}</div>`;return}
-  const groups=new Map();for(const e of list){const k=sod(e.ts);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e)}
-  const today=sod(Date.now());let h='';
-  for(const [k,es] of groups){const rel=k===today?'Today':k===addD(today,-1)?'Yesterday':'';const full=fd(k,{weekday:'short',day:'numeric',month:'short',year:new Date(k).getFullYear()!==new Date().getFullYear()?'numeric':undefined});
-    const dt=es.reduce((t,e)=>e.type==='out'?t+e.amount:t,0),di=es.reduce((t,e)=>e.type==='in'?t+e.amount:t,0);
-    const tm=e=>new Date(e.ts).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
-    h+=`<div class="day hday"><div class="dayh"><b>${esc(rel||full)}${rel?` <span class="dsub">${esc(full)}</span>`:''}</b><span class="num">${di?`<b class="din">+${esc(money(di))}</b>${dt?' · ':''}`:''}${dt?esc(money(dt))+' spent':''}</span></div>`+es.map(e=>{
-      if(e.type==='save'||e.type==='take'){const g=goalOf(e.goal);return SW_OPEN(e.id)+`<button class="ent" data-act="goal-show" data-v="${esc(e.goal)}">${entIcon(e.type==='save'?'goal':'goaltake',g.color)}<span class="t"><b>${esc((e.type==='save'?'Saved to ':'Taken from ')+g.name)}</b><span>${esc(e.note?e.note+' · ':'')}Goal · ${tm(e)}</span></span><span class="a num${e.type==='take'?' in':''}">${esc(money(e.type==='save'?-e.amount:e.amount))}</span></button></div>`}
-      const c=e.type==='in'?{name:'Money in',color:'var(--teal)'}:catOf(e.cat);
-      return SW_OPEN(e.id)+`<button class="ent" data-act="edit" data-v="${esc(e.id)}">${entIcon(e.type==='in'?'in':c.name,c.color)}<span class="t"><b>${esc(e.note||c.name)}</b><span>${e.rec?REC_IC:''}${esc(c.name)} · ${tm(e)}</span></span><span class="a num${e.type==='in'?' in':''}">${esc((e.type==='in'?'+':'')+money(e.type==='in'?e.amount:-e.amount))}</span></button></div>`}).join('')+`</div>`}
-  $('#hList').innerHTML=h}
+
 $('#hSearch').addEventListener('input',renderHistory);
-$('#hCat').addEventListener('change',e=>{hCat=e.target.value;renderHistory()});
 
 /* ---------- categories & settings ---------- */
 function renderCats(){const ms=som(Date.now());$('#catEditBtn').textContent=catEdit?'Done':'Edit';
@@ -932,7 +934,7 @@ function enhanceSelect(sel){if(!sel||sel.dataset.dd)return;sel.dataset.dd='1';
   new MutationObserver(sync).observe(sel,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});
   sel.addEventListener('change',sync);sel._ddSync=sync;sync()}
 document.addEventListener('click',ev=>{if(!ev.target.closest('.dd'))document.querySelectorAll('.dd-pop').forEach(p=>{if(!p.hidden){p.hidden=true;p.previousSibling.setAttribute('aria-expanded','false')}})});
-['#sWs','#hCat','#gfMonth','#gfYear'].forEach(s=>enhanceSelect($(s)));
+['#sWs','#gfMonth','#gfYear'].forEach(s=>enhanceSelect($(s)));
 
 /* ---------- shell ---------- */
 function go(v){if(v==='add'&&view!=='add')addBack=view;view=v;logoutArm=false;if(v!=='cats'){catArm=null;catEdit=false;catColor=null}if(v!=='profile')delReset();if(v!=='goals'){gArm=null;gDelArm=false}for(const k of['overview','add','history','cats','profile','goals'])$('#v-'+k).hidden=k!==v;
@@ -943,7 +945,7 @@ let tt=null,undoFn=null,addBack='overview';
 function toast(t,undo){$('#toastT').textContent=t;undoFn=undo||null;$('#toastB').hidden=!undo;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),undo?5000:2400)}
 $('#toastB').addEventListener('click',()=>{if(undoFn)undoFn();undoFn=null;$('#toast').classList.remove('on')});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
-  if(a==='nav'){if(v==='add')openAdd();else{editing=null;go(v)}}
+  if(a==='nav'){if(v==='add')openAdd();else{editing=null;if(v==='history')hDay=null;go(v)}}
   else if(a==='wk'){weekOff=Math.max(minWeekOff(),Math.min(0,weekOff+ +b.dataset.d));selDay=null;renderOverview()}
   else if(a==='day'){const d=+v;selDay=selDay===d?null:d;renderOverview();if(selDay!=null)setTimeout(()=>{try{$('#dayCard').scrollIntoView({behavior:'smooth',block:'nearest'})}catch(_){}},30)}
   else if(a==='day-close'){selDay=null;renderOverview()}
@@ -960,6 +962,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='cmon'){calM=addM(calM,+v);renderAdd()}
   else if(a==='htype'){hType=v;renderHistory()}
   else if(a==='edit'){const en=S.entries.find(x=>x.id===v);if(en)openAdd(en)}
+  else if(a==='ent-show'){showEnt(v)}
+  else if(a==='ent-close'||a==='ent-edit'||a==='ent-goal'||a==='ent-del'){entAct(a)}
+  else if(a==='hday-open'){openHistDay(v)}
+  else if(a==='hday-back'){hDay=null;renderHistory()}
+  else if(a==='hf-open'){openHf()}
+  else if(a==='hf'){hfAct(v,b)}
   else if(a==='export'){exportCSV()}
   else if(a==='other'){otherAct(v)}
   else if(a==='sort-open'){openSort()}
@@ -1358,7 +1366,7 @@ function recAct(v){const r=recs.find(x=>x.id===recOpen);if(v==='close'||!r){$('#
     putRec({...r,amount:a,note:$('#recNote').value.trim().slice(0,80)});$('#recModal').hidden=true;render();toast('Recurring entry updated')}
   else if(v==='pause'){const nr={...r,paused:!r.paused};if(r.paused)nr.last=Math.max(r.last,sod(Date.now()));putRec(nr);render();renderRecSheet();toast(r.paused?'Resumed':'Paused. Nothing new will be added until you resume it.')}
   else if(v==='stop'){if(!recStopArm){recStopArm=true;renderRecSheet();return}dropRec(r.id);$('#recModal').hidden=true;toast('Stopped repeating. Past entries stay in your history.')}}
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#newsModal').hidden)newsOk();['recModal','recAdded','fbModal','otherModal','sortModal'].forEach(id=>{const m=$('#'+id);if(m&&!m.hidden)m.hidden=true})});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#newsModal').hidden)newsOk();['recModal','recAdded','fbModal','otherModal','sortModal','entModal','hfModal'].forEach(id=>{const m=$('#'+id);if(m&&!m.hidden)m.hidden=true})});
 
 /* ---------- activity profile (what the admin page shows: no amounts or notes) ---------- */
 function syncProfile(){if(!user||!loaded)return;const u=user,now=Date.now(),logs=S.entries.length,logs7=S.entries.filter(e=>e.ts>=now-7*864e5&&e.ts<=now+864e5).length;
@@ -1417,9 +1425,10 @@ function ensureOtherIdFor(e){const ids=otherIds();return ids[0]||ensureOther()}
 function sortDone(){$('#sortModal').hidden=true;const n=Object.keys(sortPicked).length;if(n)toast('Sorted '+n+(n===1?' entry':' entries'));render()}
 
 /* ---------- What's new ---------- */
-const APP_VER='1.8';
-const NEWS=[['A calmer overview','Your charts now fold away. Tap Charts on the overview to open them.'],
-  ['New donut chart','See where your money went at a glance. Tap a slice or a category to see its entries.']];
+const APP_VER='1.10';
+const NEWS=[['A simpler History','Each day shows just what you logged. Tap an entry to see its note, time and whether it repeats.'],
+  ['Open a day','Tap a day to see everything from it, with money in, spent and net.'],
+  ['Pick dates','Use the date button to see one day or a period, and filter by type or category.']];
 const NEWS_KEY='seaslate-seen-ver';let newsChecked=null;
 function maybeNews(){if(!user||!loaded||!gotSet||newsChecked===user.uid)return;newsChecked=user.uid;
   let seen=null;try{seen=localStorage.getItem(NEWS_KEY)}catch(e){}
@@ -1457,7 +1466,7 @@ function renderInsSummary(){const a=sow(Date.now()),b=addD(a,7),by={};let tot=0;
   $('#insMini').innerHTML=miniDonut(rows,tot);
   $('#insSum').textContent=rows.length?rows[0].name+' was '+Math.round(rows[0].v/tot*100)+'% of this week':'Nothing spent this week yet';
   applyIns(false)}
-function openCatHistory(id){if(flow==='in')return;hType='out';hCat=id;$('#hSearch').value='';go('history')}
+function openCatHistory(id){if(flow==='in')return;hType='out';hCat=id;hDay=null;$('#hSearch').value='';go('history')}
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.crow.tap')){e.preventDefault();e.target.click()}});
 
 
@@ -1491,6 +1500,89 @@ function entIcon(name,color){const k=String(name||'').toLowerCase();let key=EIC[
   const bg=`background:color-mix(in srgb,${color} 16%,var(--soft));color:${color}`;
   return key?`<span class="eic" style="${bg}" aria-hidden="true"><svg viewBox="0 0 24 24">${EIC[key]}</svg></span>`
     :`<span class="eic" style="${bg}" aria-hidden="true">${esc((String(name||'?').trim()[0]||'?').toUpperCase())}</span>`}
+
+
+/* ---------- History 2.0: clean list, day pages, entry sheet, date/filter sheet ---------- */
+let hFrom=null,hTo=null,hDay=null,hShort='',hf=null;
+const tmOf=e=>new Date(e.ts).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+const dayName=k=>{const t=sod(Date.now());return k===t?'Today':k===addD(t,-1)?'Yesterday':fd(k,{weekday:'short',day:'numeric',month:'short',year:new Date(k).getFullYear()!==new Date().getFullYear()?'numeric':undefined})};
+const fullDate=k=>fd(k,{weekday:'short',day:'numeric',month:'short',year:new Date(k).getFullYear()!==new Date().getFullYear()?'numeric':undefined});
+function entTitle(e){if(e.type==='save'||e.type==='take'){const g=goalOf(e.goal);return(e.type==='save'?'Saved to ':'Taken from ')+g.name}return e.note||(e.type==='in'?'Money in':catOf(e.cat).name)}
+function entIc(e){if(e.type==='save'||e.type==='take')return entIcon(e.type==='save'?'goal':'goaltake',goalOf(e.goal).color);if(e.type==='in')return entIcon('in','var(--teal)');const c=catOf(e.cat);return entIcon(c.name,c.color)}
+function entAmt(e){const inn=e.type==='in'||e.type==='take';return`<span class="a num${inn?' in':''}">${esc((e.type==='in'?'+':'')+money(inn?e.amount:-e.amount))}</span>`}
+function entRow(e,meta){const m=meta?`<span>${e.rec?REC_IC:''}${esc(e.type==='in'?'Money in':(e.type==='save'||e.type==='take')?'Goal':catOf(e.cat).name)} · ${tmOf(e)}</span>`:'';
+  return SW_OPEN(e.id)+`<button class="ent" data-act="ent-show" data-v="${esc(e.id)}">${entIc(e)}<span class="t"><b>${esc(entTitle(e))}</b>${m}</span>${entAmt(e)}</button></div>`}
+function histFiltered(){const s=$('#hSearch').value.trim().toLowerCase(),a=hFrom,b=hTo!=null?addD(hTo,1):null;
+  return S.entries.filter(e=>(hType==='all'||e.type===hType)&&(hCat==='all'||(e.type==='out'&&e.cat===hCat))&&(a==null||(e.ts>=a&&e.ts<b))
+    &&(!s||(e.note||'').toLowerCase().includes(s)||(e.type==='out'&&catOf(e.cat).name.toLowerCase().includes(s))||((e.type==='save'||e.type==='take')&&goalOf(e.goal).name.toLowerCase().includes(s)))).sort((x,y)=>y.ts-x.ts)}
+function hDateLabel(){if(hFrom==null)return'All dates';if(hShort)return hShort;if(hFrom===hTo)return dayName(hFrom);
+  const o={day:'numeric',month:'short'};return fd(hFrom,o)+' – '+fd(hTo,o)}
+function renderHistory(){renderSortCard();
+  if(hDay!=null){renderHistDay();return}
+  $('#hTop').hidden=false;$('#hDayHead').hidden=true;
+  $('#hDateLbl').textContent=hDateLabel();$('#hFDot').hidden=hType==='all'&&hCat==='all';
+  const list=histFiltered();
+  if(!list.length){$('#hList').innerHTML=`<div class="empty">${S.entries.length?'Nothing here for these dates or filters.':'Your history will show up here once you add something.'}</div>`;return}
+  const groups=new Map();for(const e of list){const k=sod(e.ts);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e)}
+  let h='';for(const [k,es] of groups)h+=`<div class="day hday"><button type="button" class="dayh dayopen" data-act="hday-open" data-v="${k}"><b>${esc(dayName(k))}</b><span class="chev" aria-hidden="true">›</span></button>${es.map(e=>entRow(e,false)).join('')}</div>`;
+  $('#hList').innerHTML=h}
+function renderHistDay(){const k=hDay,de=addD(k,1),es=S.entries.filter(e=>e.ts>=k&&e.ts<de).sort((x,y)=>y.ts-x.ts);
+  const i=es.reduce((t,e)=>e.type==='in'?t+e.amount:t,0),o=es.reduce((t,e)=>e.type==='out'?t+e.amount:t,0),sv=es.reduce((t,e)=>e.type==='save'?t+e.amount:e.type==='take'?t-e.amount:t,0),n=i-o-sv;
+  $('#hTop').hidden=true;const hd=$('#hDayHead');hd.hidden=false;const rel=dayName(k);
+  hd.innerHTML=`<div class="addhead"><h2 style="font-size:20px">${esc(rel)}${rel!==fullDate(k)?` <span class="dsub">${esc(fullDate(k))}</span>`:''}</h2><button type="button" class="xbtn" data-act="hday-back" aria-label="Back to History"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+  <div class="net daynet"><div class="inout"><div><span>Money in</span><b class="num">${esc(money(i))}</b></div><div><span>Spent</span><b class="num">${esc(money(o))}</b></div>${sv?`<div><span>Saved</span><b class="num">${esc(money(sv))}</b></div>`:''}</div><div class="daynetl">Net for the day <b class="num">${esc((n>0?'+':'')+money(n))}</b></div></div>`;
+  $('#hList').innerHTML=es.length?`<div class="day hday hdayin">${es.map(e=>entRow(e,true)).join('')}</div>`:'<div class="empty">Nothing logged on this day.</div>'}
+function openHistDay(k){hDay=+k;renderHistory();window.scrollTo({top:0})}
+
+/* entry sheet */
+let entOpen=null,entDelArm=false;
+function showEnt(id){entOpen=id;entDelArm=false;renderEntSheet();$('#entModal').hidden=false}
+function renderEntSheet(){const e=S.entries.find(x=>x.id===entOpen);if(!e){$('#entModal').hidden=true;return}
+  const goal=e.type==='save'||e.type==='take',sub=goal?'Goal · '+goalOf(e.goal).name:e.type==='in'?'Money in':catOf(e.cat).name;
+  const r=e.rec?recs.find(x=>x.id===e.rec):null,rows=[['When',fullDate(sod(e.ts))+' · '+tmOf(e)]];
+  if(e.rec)rows.push(['Repeats',r?(r.every==='week'?'Every week on '+DAYS[r.day%7]:'Every month on the '+ordinal(r.day||1))+(r.paused?' (paused)':''):'No longer repeating']);
+  if(e.note&&!goal)rows.push(['Note',e.note]);if(goal&&e.note)rows.push(['Note',e.note]);
+  $('#entSheet').innerHTML=`<div class="enthead">${entIc(e)}<span class="t"><b id="entT">${esc(entTitle(e))}</b><span>${esc(sub)}</span></span><b class="num entamt${e.type==='in'||e.type==='take'?' in':''}">${esc((e.type==='in'?'+':'')+money(e.type==='in'||e.type==='take'?e.amount:-e.amount))}</b></div>
+  <div class="kvs">${rows.map(([a,b])=>`<div class="kv"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>
+  <div class="recbtns"><button type="button" class="secbtn danger" data-act="ent-del">${entDelArm?'Tap again to delete':'Delete'}</button>${goal?`<button type="button" class="primary" data-act="ent-goal" style="margin:0">Open goal</button>`:`<button type="button" class="primary" data-act="ent-edit" style="margin:0">Edit</button>`}</div>
+  <button type="button" class="ghostbtn" data-act="ent-close" style="justify-self:center">Close</button>`}
+function entAct(a){const e=S.entries.find(x=>x.id===entOpen);if(!e){$('#entModal').hidden=true;return}
+  if(a==='ent-close'){$('#entModal').hidden=true}
+  else if(a==='ent-edit'){$('#entModal').hidden=true;openAdd(e)}
+  else if(a==='ent-goal'){$('#entModal').hidden=true;showGoal(e.goal,'hist')}
+  else if(a==='ent-del'){if(!entDelArm){entDelArm=true;renderEntSheet();return}$('#entModal').hidden=true;dropEntry(e.id);toast('Deleted “'+entTitle(e)+'”',()=>putEntry(e))}}
+
+/* date + filter sheet */
+function openHf(){const t=sod(Date.now());hf={mode:hFrom!=null&&hFrom!==hTo?'range':'day',a:hFrom,b:hTo,short:hShort,month:som(hFrom!=null?hFrom:t),type:hType,cat:hCat};renderHf();$('#hfModal').hidden=false}
+function hfShortcuts(){const t=sod(Date.now()),w=sow(Date.now());const m=som(t);
+  return[['Today',t,t],['This week',w,addD(w,6)],['Last week',addD(w,-7),addD(w,-1)],['This month',m,addD(som(addD(m,32)),-1)],['Last 30 days',addD(t,-29),t]]}
+function renderHf(){const S0=hf,m=new Date(S0.month),y=m.getFullYear(),mo=m.getMonth(),dim=new Date(y,mo+1,0).getDate(),ws=S.settings.ws,lead=(new Date(y,mo,1).getDay()-ws+7)%7,t=sod(Date.now());
+  const inSel=d=>S0.a!=null&&(S0.b==null?d===S0.a:d>=S0.a&&d<=S0.b),edge=d=>d===S0.a||d===S0.b;
+  let cells='';for(let i=0;i<7;i++)cells+=`<span class="hfw">${DAYS[(ws+i)%7][0]}</span>`;for(let i=0;i<lead;i++)cells+='<span></span>';
+  for(let d=1;d<=dim;d++){const k=new Date(y,mo,d).getTime();cells+=`<button type="button" class="hfd${inSel(k)?' sel':''}${edge(k)?' edge':''}${k===t?' today':''}" data-act="hf" data-v="day" data-d="${k}"${k>t?' disabled':''}>${d}</button>`}
+  const cats=S.settings.cats.filter(c=>!c.hidden);
+  const lbl=S0.a==null?'Show all dates':S0.b==null||S0.a===S0.b?'Show '+fd(S0.a,{day:'numeric',month:'short'}):'Show '+fd(S0.a,{day:'numeric',month:'short'})+' – '+fd(S0.b,{day:'numeric',month:'short'});
+  $('#hfSheet').innerHTML=`<div class="onbtop"><h2 id="hfT">Show</h2><button type="button" class="xbtn" data-act="hf" data-v="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="seg hfseg"><button type="button" data-act="hf" data-v="mode" data-m="day" aria-pressed="${S0.mode==='day'}">One day</button><button type="button" data-act="hf" data-v="mode" data-m="range" aria-pressed="${S0.mode==='range'}">A period</button></div>
+  <div class="hfchips"><button type="button" data-act="hf" data-v="all" aria-pressed="${S0.a==null}">All dates</button>${hfShortcuts().filter(x=>S0.mode==='range'?x[0]!=='Today':x[0]==='Today').map(x=>`<button type="button" data-act="hf" data-v="short" data-n="${esc(x[0])}" aria-pressed="${S0.short===x[0]}">${esc(x[0])}</button>`).join('')}</div>
+  <div class="hfmon"><button type="button" data-act="hf" data-v="mon" data-d="-1" aria-label="Previous month">‹</button><b>${esc(fd(S0.month,{month:'long',year:'numeric'}))}</b><button type="button" data-act="hf" data-v="mon" data-d="1" aria-label="Next month"${som(t)<=S0.month?' disabled':''}>›</button></div>
+  <div class="hfgrid">${cells}</div>
+  <p class="note" style="margin:0">${S0.mode==='range'?'Tap a start day, then an end day.':'Tap a day.'}</p>
+  <p class="hflbl">Type</p><div class="seg hfseg"><button type="button" data-act="hf" data-v="type" data-t="all" aria-pressed="${S0.type==='all'}">All</button><button type="button" data-act="hf" data-v="type" data-t="out" aria-pressed="${S0.type==='out'}">Spent</button><button type="button" data-act="hf" data-v="type" data-t="in" aria-pressed="${S0.type==='in'}">Money in</button></div>
+  ${S0.type==='in'?'':`<p class="hflbl">Category</p><div class="hfchips"><button type="button" data-act="hf" data-v="cat" data-c="all" aria-pressed="${S0.cat==='all'}">All</button>${cats.map(c=>`<button type="button" data-act="hf" data-v="cat" data-c="${esc(c.id)}" aria-pressed="${S0.cat===c.id}"><i style="background:${esc(c.color)}"></i>${esc(c.name)}</button>`).join('')}</div>`}
+  <div class="recbtns"><button type="button" class="secbtn" data-act="hf" data-v="reset">Reset</button><button type="button" class="primary" data-act="hf" data-v="apply" style="margin:0">${esc(lbl)}</button></div>`}
+function hfAct(v,b){const S0=hf;if(!S0)return;
+  if(v==='close'){$('#hfModal').hidden=true;return}
+  if(v==='mode'){S0.mode=b.dataset.m;if(S0.mode==='day'&&S0.a!=null)S0.b=S0.a;S0.short=''}
+  else if(v==='all'){S0.a=S0.b=null;S0.short=''}
+  else if(v==='short'){const x=hfShortcuts().find(z=>z[0]===b.dataset.n);if(x){S0.a=x[1];S0.b=x[2];S0.short=x[0];S0.month=som(x[2])}}
+  else if(v==='mon'){S0.month=som(addD(S0.month,+b.dataset.d>0?32:-1))}
+  else if(v==='day'){const d=+b.dataset.d;S0.short='';if(S0.mode==='day'){S0.a=S0.b=d}else if(S0.a==null||S0.b!=null){S0.a=d;S0.b=null}else{if(d<S0.a){S0.b=S0.a;S0.a=d}else S0.b=d}}
+  else if(v==='type'){S0.type=b.dataset.t;if(S0.type==='in')S0.cat='all'}
+  else if(v==='cat'){S0.cat=b.dataset.c}
+  else if(v==='reset'){S0.a=S0.b=null;S0.short='';S0.type='all';S0.cat='all'}
+  else if(v==='apply'){hFrom=S0.a;hTo=S0.a==null?null:(S0.b==null?S0.a:S0.b);hShort=S0.short;hType=S0.type;hCat=S0.cat;$('#hfModal').hidden=true;hDay=null;renderHistory();return}
+  renderHf()}
 
 /* ---------- start ---------- */
 render();
