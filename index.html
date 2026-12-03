@@ -275,6 +275,19 @@ body{-webkit-tap-highlight-color:transparent}
 .swipe .swbg svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .swipe>.ent{position:relative;background:var(--bg);touch-action:pan-y;transition:transform .22s ease}
 .swipe>.ent.drag{transition:none}.swipe.gone{transition:height .22s ease,opacity .22s ease;opacity:0}
+.repseg{display:flex;width:100%}.repseg button{flex:1;white-space:nowrap;padding:6px 4px}
+#v-add .repseg button[aria-pressed=true]{background:var(--teal);color:var(--on)}
+.recic{display:inline-block;width:13px;height:13px;vertical-align:-2px;margin-right:4px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.reclist{display:grid}.recrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);width:100%;text-align:left;color:var(--ink)}.recrow:first-child{border-top:0}
+.recrow .ri{width:34px;height:34px;border-radius:10px;background:var(--tealsoft);display:grid;place-items:center;flex:none}.recrow .ri svg{width:18px;height:18px;fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.recrow .rt{flex:1;min-width:0}.recrow .rt b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.recrow .rt span{font-size:13px;color:var(--mute)}
+.recrow .ra{font-weight:600}.recrow .ra.in{color:var(--teal)}.recrow.paused{opacity:.55}
+.fbchips{display:flex;gap:8px}.fbchips button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px}
+.fbchips button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--on);font-weight:600}
+#fbText{resize:none;font:inherit;padding:12px;min-height:120px}
+.fbmail{display:flex;gap:10px;align-items:center;font-size:14px}.fbmail input{width:20px;height:20px;accent-color:var(--teal);margin:0}
+.recedit{display:grid;gap:14px}.recedit .amtrow{display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--teal);padding-bottom:4px}.recedit .amtrow em{font-style:normal;font-size:22px;color:var(--mute)}.recedit .amtrow input{border:0;background:none;font:600 30px Figtree,system-ui;color:var(--ink);width:100%;outline:none}
+.recbtns{display:flex;gap:10px}.recbtns>*{flex:1}
 .addhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px}.addhead h2{margin:0}
 /* currency picker */
 .cpk{display:block;width:100%}#sCurPick,#onbCur{scroll-margin:16px 0 100px}
@@ -406,6 +419,7 @@ body{-webkit-tap-highlight-color:transparent}
       </div>
       <div class="field addbox" id="catField"><span>Category</span><div class="chips" id="fCats"></div></div>
       <label class="field addbox"><span id="noteLbl">What was it for?</span><input class="txt" id="fNote" maxlength="80" placeholder="e.g. Lunch with friends"></label>
+      <div class="field addbox" id="repField"><span id="repLbl">Repeat</span><div class="seg repseg" role="group" aria-labelledby="repLbl"><button type="button" data-act="arep" data-v="once">Just once</button><button type="button" data-act="arep" data-v="week">Every week</button><button type="button" data-act="arep" data-v="month">Every month</button></div><p class="note" id="repNote" style="margin:10px 0 0"></p></div>
       <div class="field addbox"><span>Date</span><div class="chips" id="fDays"></div><div class="cal" id="fCal" hidden></div><p class="note" id="whenNote" style="margin:10px 0 0"></p></div>
       <button class="primary" id="saveBtn" type="submit">Save</button>
       <div class="btnrow" id="editBtns" hidden><button type="button" class="ghostbtn" data-act="cancel">Cancel</button><button type="button" class="ghostbtn danger" data-act="del" id="delBtn">Delete</button></div>
@@ -484,11 +498,12 @@ body{-webkit-tap-highlight-color:transparent}
       <label class="check"><input type="checkbox" id="pKeep"><span>Keep me logged in on this device<small>When this is off, you're logged out when you close the browser.</small></span></label>
       <div class="linkrow"><span>Password</span><button class="linkbtn" data-act="pw-reset" id="pwBtn">Send me a reset email</button></div>
     </div>
+    <div class="card" id="recCard" hidden><h2>Recurring</h2><div id="recList" class="reclist"></div><p class="note" style="margin:6px 0 0">Tap one to change the amount, pause it or stop it.</p></div>
     <div class="card"><h2>Your data</h2>
       <div class="linklist">
         <button data-act="export">Download my data<span>CSV</span></button>
         <a href="privacy.html">Privacy policy<span>Read</span></a>
-        <a id="fbLink" href="mailto:seaslate.app@gmail.com?subject=SeaSlate%20feedback">Send feedback<span>Email</span></a>
+        <button type="button" id="fbRow" data-act="fb-open">Send feedback<span>Write</span></button>
       </div>
     </div>
     <div class="card"><h2>Account</h2>
@@ -522,6 +537,14 @@ body{-webkit-tap-highlight-color:transparent}
   <button class="secbtn" data-act="merge-no" id="mergeNo">Leave it behind</button>
   <p class="note" id="mergeNote">If you leave it behind, the guest data can't be recovered.</p>
 </div></div>
+<div class="modal" id="recAdded" role="dialog" aria-modal="true" aria-labelledby="recAddedT" hidden><div class="sheet"><h2 id="recAddedT">Added automatically</h2><p style="color:var(--mute)">These recurring entries came due since you last opened SeaSlate.</p><div id="recAddedList" class="reclist"></div><button class="primary" data-act="rec-ok">OK</button></div></div>
+<div class="modal" id="recModal" role="dialog" aria-modal="true" aria-labelledby="recT" hidden><div class="sheet" id="recSheet"></div></div>
+<div class="modal" id="fbModal" role="dialog" aria-modal="true" aria-labelledby="fbT" hidden><div class="sheet"><div class="onbtop"><h2 id="fbT">Send feedback</h2><button type="button" class="xbtn" data-act="fb-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p style="color:var(--mute)">Found a bug or have an idea? It goes straight to Elias.</p>
+<div class="fbchips" role="group" aria-label="Kind of feedback"><button type="button" data-act="fb-type" data-v="bug">Bug</button><button type="button" data-act="fb-type" data-v="idea">Idea</button><button type="button" data-act="fb-type" data-v="other">Other</button></div>
+<textarea class="txt" id="fbText" rows="5" maxlength="2000" placeholder="What happened, or what would you like?" aria-label="Your feedback"></textarea>
+<label class="fbmail"><input type="checkbox" id="fbMail" checked>Include my email so I can reply</label>
+<p class="err" id="fbErr"></p><button class="primary" data-act="fb-send" id="fbSend">Send</button></div></div>
 <div class="modal" id="onbModal" role="dialog" aria-modal="true" aria-labelledby="onbTitle" hidden><div class="sheet onb" id="onbSheet"></div></div>
 <div class="toast" id="toast" role="status"><span id="toastT"></span><button id="toastB" hidden>Undo</button></div>
 
@@ -538,15 +561,16 @@ let S={settings:JSON.parse(JSON.stringify(DEF)),entries:[],goals:[]};
 let selDay=null;
 let catEdit=false,catColor=null,flow='out';
 let gOpen=null,gMode=null,gEdit=null,gColor='#0f766e',gArm=null,gDelArm=false;
+let recs=[],gotRec=false,recSynced=null,aRep='once',recOpen=null,recStopArm=false,fbType='idea',profWrote={};
 let F=null,user=null,loaded=false,authMode='login',formKind='signin',mergeFrom=null,logoutArm=false,unsubs=[],view='overview',period='week',weekOff=0,ctype='line',hType='all',hCat='all',editing=null,aType='out',aCat=null,newColor=PAL[1],delArm=false,catArm=null,chart=null,aDay=0,aPick=false,calM=0;
 
 /* ---------- storage (Firebase Firestore) ---------- */
-function clean(v){if(!v)return null;const a=Number(v.amount),t=Number(v.ts);if(!isFinite(a)||!isFinite(t))return null;const ty=['in','out','save','take'].includes(v.type)?v.type:'out';const o={id:String(v.id),type:ty,amount:a,cat:String(v.cat||''),note:String(v.note||''),ts:t};if(ty==='save'||ty==='take')o.goal=String(v.goal||'');return o}
+function clean(v){if(!v)return null;const a=Number(v.amount),t=Number(v.ts);if(!isFinite(a)||!isFinite(t))return null;const ty=['in','out','save','take'].includes(v.type)?v.type:'out';const o={id:String(v.id),type:ty,amount:a,cat:String(v.cat||''),note:String(v.note||''),ts:t};if(ty==='save'||ty==='take')o.goal=String(v.goal||'');if(v.rec&&(ty==='in'||ty==='out'))o.rec=String(v.rec);return o}
 function cleanGoal(v,id){if(!v)return null;const t=Number(v.target);if(!(t>0))return null;return{id:String(id),name:String(v.name||'Goal').slice(0,40),target:t,color:/^#[0-9a-f]{6}$/i.test(v.color)?v.color:'#0f766e',due:typeof v.due==='number'&&isFinite(v.due)?v.due:null,pinned:!!v.pinned,done:!!v.done,created:Number(v.created)||0}}
 function applySettings(st){if(!st)return;S.settings={cats:Array.isArray(st.cats)&&st.cats.length?st.cats.map(c=>({id:String(c.id),name:String(c.name),color:/^#[0-9a-f]{6}$/i.test(c.color)?c.color:'#6b7a78',hidden:!!c.hidden})):JSON.parse(JSON.stringify(DEF.cats)),cur:typeof st.cur==='string'?st.cur.slice(0,4):'$',ws:[0,1,2,3,4,5,6].includes(st.ws)?st.ws:1}}
 const saveFail=e=>toast(friendly(e,"Couldn't save. It will retry when you're back online."));
 const entryRef=id=>F.doc(F.db,'users',user.uid,'entries',id);
-const row=e=>{const r={type:e.type,amount:e.amount,cat:e.cat,note:e.note,ts:e.ts};if(e.goal)r.goal=e.goal;return r};
+const row=e=>{const r={type:e.type,amount:e.amount,cat:e.cat,note:e.note,ts:e.ts};if(e.goal)r.goal=e.goal;if(e.rec)r.rec=e.rec;return r};
 const goalRef=id=>F.doc(F.db,'users',user.uid,'goals',id);
 const goalRow=g=>({name:g.name,target:g.target,color:g.color,due:g.due,pinned:g.pinned,done:g.done,created:g.created});
 function putGoal(g){if(!user)return;const i=S.goals.findIndex(x=>x.id===g.id);if(i>=0)S.goals[i]=g;else S.goals.push(g);render();F.setDoc(goalRef(g.id),goalRow(g)).catch(saveFail)}
@@ -563,10 +587,11 @@ function stopData(){unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[]}
 function startData(){stopData();const me=user.uid;loaded=false;S.entries=[];S.goals=[];S.settings=JSON.parse(JSON.stringify(DEF));status('Loading…');render();
   unsubs.push(F.onSnapshot(F.collection(F.db,'users',me,'goals'),s=>{if(!user||user.uid!==me)return;S.goals=s.docs.map(d=>cleanGoal(d.data(),d.id)).filter(Boolean).sort((a,b)=>a.created-b.created);render()},e=>{}));
   let gotE=false;const t=setTimeout(()=>{if(!gotE)status("Can't reach SeaSlate's server yet. Still trying…")},10000);
-  gotSet=false;hasDoc=false;
+  gotSet=false;hasDoc=false;gotRec=false;recs=[];
+  unsubs.push(F.onSnapshot(F.collection(F.db,'users',me,'recurring'),s=>{if(!user||user.uid!==me)return;recs=s.docs.map(d=>cleanRec(d.data(),d.id)).filter(Boolean).sort((a,b)=>a.created-b.created);gotRec=true;render();syncRecurring()},e=>{gotRec=true}));
   unsubs.push(F.onSnapshot(F.doc(F.db,'users',me),s=>{if(!user||user.uid!==me)return;S.settings=JSON.parse(JSON.stringify(DEF));gotSet=true;hasDoc=s.exists();if(hasDoc)applySettings(s.data());render();maybeOnboard()},e=>status("Couldn't load your settings.")));
   unsubs.push(F.onSnapshot(F.query(F.collection(F.db,'users',me,'entries'),F.orderBy('ts','desc')),s=>{if(!user||user.uid!==me)return;gotE=true;clearTimeout(t);
-    S.entries=s.docs.map(d=>clean({...d.data(),id:d.id})).filter(Boolean);loaded=true;status('');render();maybeOnboard()},
+    S.entries=s.docs.map(d=>clean({...d.data(),id:d.id})).filter(Boolean);loaded=true;status('');render();maybeOnboard();syncRecurring();syncProfile()},
     e=>{clearTimeout(t);loaded=true;status("Couldn't load your entries.");render()}))}
 
 /* ---------- dates & money ---------- */
@@ -666,11 +691,13 @@ fig.addEventListener('pointerleave',()=>{if(chart)setReadout(chart.L.length-1);c
 const ro=new ResizeObserver(drawChart);ro.observe($('#fig'));
 
 /* ---------- add / edit ---------- */
-function openAdd(entry){editing=entry||null;delArm=false;aDay=sod(entry?entry.ts:Date.now());aPick=false;calM=som(aDay);aType=entry?entry.type:'out';aCat=entry?entry.cat:null;
+function openAdd(entry){editing=entry||null;aRep='once';delArm=false;aDay=sod(entry?entry.ts:Date.now());aPick=false;calM=som(aDay);aType=entry?entry.type:'out';aCat=entry?entry.cat:null;
   $('#fAmt').value=entry?String(entry.amount):'';$('#fNote').value=entry?entry.note:'';go('add');setTimeout(()=>{try{$('#fAmt').focus()}catch(e){}},50)}
 function renderAdd(){$('#addTitle').textContent=editing?'Edit entry':aType==='out'?'Add a spend':'Add money in';
   document.querySelectorAll('[data-act=atype]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===aType));
   $('#curSym').textContent=S.settings.cur;$('#catField').hidden=aType!=='out';$('#amtLbl').textContent=aType==='out'?'Price':'Amount';
+  $('#repField').hidden=!!editing;document.querySelectorAll('[data-act=arep]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===aRep));
+  $('#repNote').innerHTML=aRep==='once'?'Logged one time only.':'Adds itself every '+(aRep==='week'?'<b>'+DAYS[new Date(aDay).getDay()]+'</b>':'month on the <b>'+ordinal(new Date(aDay).getDate())+'</b>')+'. Change or stop it any time in Profile → Recurring.';
   $('#noteLbl').textContent=aType==='out'?'What was it for?':'Where is it from?';$('#fNote').placeholder=aType==='out'?'e.g. Lunch with friends':'e.g. Weekly pay';
   const cats=S.settings.cats.filter(c=>!c.hidden||c.id===aCat);
   $('#fCats').innerHTML=cats.map(c=>`<button type="button" class="chip" data-act="acat" data-v="${esc(c.id)}" aria-pressed="${c.id===aCat}"><span class="dot" style="background:${c.color}"></span>${esc(c.name)}</button>`).join('')+`<button type="button" class="chip ghost" data-act="nav" data-v="cats">+ New category</button>`;
@@ -690,7 +717,9 @@ function entryTs(){if(editing&&sod(editing.ts)===aDay)return editing.ts;if(!edit
   const b=new Date(editing?editing.ts:Date.now()),d=new Date(aDay);d.setHours(b.getHours(),b.getMinutes(),b.getSeconds());return d.getTime()}
 $('#addForm').addEventListener('submit',e=>{e.preventDefault();const a=Math.round(parseFloat($('#fAmt').value.replace(',','.'))*100)/100;if(!(a>0)||(aType==='out'&&!aCat)||!loaded)return;
   const ent={id:editing?editing.id:uid(),type:aType,amount:a,cat:aType==='out'?aCat:'',note:$('#fNote').value.trim().slice(0,80),ts:entryTs()};
-  const was=editing;putEntry(ent);toast(was?'Changes saved':'Logged '+money(a)+(aType==='out'?' spent':' money in')+(aDay===sod(Date.now())?'':' to '+fd(aDay,{weekday:'short',day:'numeric',month:'short'})));editing=null;go(was?'history':'overview')});
+  if(editing&&editing.rec)ent.rec=editing.rec;
+  let repTxt='';if(!editing&&aRep!=='once'){const d=new Date(aDay),r={id:uid(),type:aType,amount:a,cat:ent.cat,note:ent.note,every:aRep,day:aRep==='week'?d.getDay():d.getDate(),start:aDay,last:aDay,paused:false,created:Date.now()};ent.rec=r.id;putRec(r);repTxt=aRep==='week'?' · repeats every week':' · repeats every month'}
+  const was=editing;putEntry(ent);toast(was?'Changes saved':'Logged '+money(a)+(aType==='out'?' spent':' money in')+(aDay===sod(Date.now())?'':' to '+fd(aDay,{weekday:'short',day:'numeric',month:'short'}))+repTxt);editing=null;go(was?'history':'overview')});
 
 /* ---------- history ---------- */
 function renderHistory(){const s=$('#hSearch').value.trim().toLowerCase();
@@ -709,7 +738,7 @@ function renderHistory(){const s=$('#hSearch').value.trim().toLowerCase();
     h+=`<div class="day"><div class="dayh"><span>${esc(name)}</span><span class="num">${dt?esc(money(dt))+' spent':''}</span></div>`+es.map(e=>{
       if(e.type==='save'||e.type==='take'){const g=goalOf(e.goal);return SW_OPEN(e.id)+`<button class="ent" data-act="goal-show" data-v="${esc(e.goal)}"><span class="dot" style="background:${g.color}"></span><span class="t"><b>${esc((e.type==='save'?'Saved to ':'Taken from ')+g.name)}</b><span>${esc(e.note?e.note+' · ':'')}Goal · ${new Date(e.ts).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}</span></span><span class="a num${e.type==='take'?' in':''}">${esc(money(e.type==='save'?-e.amount:e.amount))}</span></button></div>`}
       const c=e.type==='in'?{name:'Money in',color:'var(--teal)'}:catOf(e.cat);
-      return SW_OPEN(e.id)+`<button class="ent" data-act="edit" data-v="${esc(e.id)}"><span class="dot" style="background:${c.color}"></span><span class="t"><b>${esc(e.note||c.name)}</b><span>${esc(c.name)} · ${new Date(e.ts).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}</span></span><span class="a num${e.type==='in'?' in':''}">${esc(money(e.type==='in'?e.amount:-e.amount))}</span></button></div>`}).join('')+`</div>`}
+      return SW_OPEN(e.id)+`<button class="ent" data-act="edit" data-v="${esc(e.id)}"><span class="dot" style="background:${c.color}"></span><span class="t"><b>${esc(e.note||c.name)}</b><span>${e.rec?REC_IC:''}${esc(c.name)} · ${new Date(e.ts).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}</span></span><span class="a num${e.type==='in'?' in':''}">${esc(money(e.type==='in'?e.amount:-e.amount))}</span></button></div>`}).join('')+`</div>`}
   $('#hList').innerHTML=h}
 $('#hSearch').addEventListener('input',renderHistory);
 $('#hCat').addEventListener('change',e=>{hCat=e.target.value;renderHistory()});
@@ -724,7 +753,7 @@ function renderCats(){const ms=som(Date.now());$('#catEditBtn').textContent=catE
   $('#cSw').innerHTML=PAL.map(p=>`<button type="button" data-act="sw" data-v="${p}" style="background:${p}" aria-label="Colour ${p}" aria-pressed="${p===newColor}"></button>`).join('');
   renderAccount()}
 function initial(){const n=(user&&(user.displayName||user.email))||'';return isGuest()||!n?'G':n.trim()[0].toUpperCase()}
-function renderProfile(){if(!user)return;const g=isGuest();
+function renderProfile(){if(!user)return;const g=isGuest();renderRecList();$('#fbRow').hidden=g;
   $('#pAv').textContent=initial();
   $('#pName').textContent=g?'Guest':(user.displayName||'Your profile');
   $('#pEmail').textContent=g?'Not signed in with an email':(user.email||'');
@@ -873,6 +902,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='htype'){hType=v;renderHistory()}
   else if(a==='edit'){const en=S.entries.find(x=>x.id===v);if(en)openAdd(en)}
   else if(a==='export'){exportCSV()}
+  else if(a==='arep'){aRep=v;renderAdd()}
+  else if(a==='rec-ok'){$('#recAdded').hidden=true}
+  else if(a==='rec-open'){openRec(v)}
+  else if(a==='rec-act'){recAct(v)}
+  else if(a==='fb-open'){openFb()}
+  else if(a==='fb-close'){$('#fbModal').hidden=true}
+  else if(a==='fb-type'){fbType=v;renderFb()}
+  else if(a==='fb-send'){sendFb()}
   else if(a==='theme'){setTheme(v)}
   else if(a==='inst-go'){doInstall()}
   else if(a==='inst-no'){dismissInstall()}
@@ -962,7 +999,7 @@ async function submitForm(){const email=$('#aEmail').value.trim(),pass=$('#aPass
         await sendVerify(user).catch(()=>{});showAuth('verify')}
       else{const r=await F.createUserWithEmailAndPassword(F.auth,email,pass);await sendVerify(r.user).catch(()=>{})}
     }else{
-      if(isGuest())mergeFrom={entries:S.entries.slice(),goals:S.goals.slice(),settings:JSON.parse(JSON.stringify(S.settings))};
+      if(isGuest())mergeFrom={entries:S.entries.slice(),goals:S.goals.slice(),recs:recs.slice(),settings:JSON.parse(JSON.stringify(S.settings))};
       try{await F.signInWithEmailAndPassword(F.auth,email,pass)}catch(e){mergeFrom=null;throw e}
     }
     $('#aPass').value=''}
@@ -987,6 +1024,7 @@ async function sendVerify(u){if(!u)return;
   await F.sendEmailVerification(u)}
 async function mergeGuest(m){const me=user.uid;
   for(const g of (m.goals||[]))await F.setDoc(F.doc(F.db,'users',me,'goals',g.id),{...goalRow(g),pinned:false});
+  for(const r of (m.recs||[]))await F.setDoc(F.doc(F.db,'users',me,'recurring',r.id),recRow(r));
   const ents=m.entries;for(let i=0;i<ents.length;i+=400){const b=F.writeBatch(F.db);for(const e of ents.slice(i,i+400))b.set(F.doc(F.db,'users',me,'entries',uid()),row(e));await b.commit()}
   const cur=await F.getDoc(F.doc(F.db,'users',me));const d=cur.exists()?cur.data():null;
   const base=d&&Array.isArray(d.cats)&&d.cats.length?d.cats:JSON.parse(JSON.stringify(DEF.cats));
@@ -1023,6 +1061,8 @@ $('#delForm').addEventListener('submit',async e=>{e.preventDefault();const err=$
     const ids=S.entries.map(x=>x.id);
     for(let i=0;i<ids.length;i+=400){const bt=F.writeBatch(F.db);for(const id of ids.slice(i,i+400))bt.delete(F.doc(F.db,'users',u.uid,'entries',id));await bt.commit()}
     for(const g of S.goals)await F.deleteDoc(F.doc(F.db,'users',u.uid,'goals',g.id)).catch(()=>{});
+    for(const r of recs)await F.deleteDoc(F.doc(F.db,'users',u.uid,'recurring',r.id)).catch(()=>{});
+    await F.deleteDoc(F.doc(F.db,'profiles',u.uid)).catch(()=>{});
     await F.deleteDoc(F.doc(F.db,'users',u.uid)).catch(()=>{});
     stopData();
     try{await F.deleteUser(u)}catch(x){await F.signOut(F.auth)}
@@ -1036,7 +1076,7 @@ setInterval(silentVerifyCheck,8000);
 
 /* ---------- ask before adding guest data to an account ---------- */
 let pendingMerge=null,mergeNoArm=false;
-function guestHasData(m){return m&&(m.entries.length||(m.goals||[]).length||m.settings.cats.some(c=>!DEF.cats.some(d=>d.id===c.id)))}
+function guestHasData(m){return m&&(m.entries.length||(m.goals||[]).length||(m.recs||[]).length||m.settings.cats.some(c=>!DEF.cats.some(d=>d.id===c.id)))}
 function askMerge(m){pendingMerge=m;mergeNoArm=false;
   const n=m.entries.filter(e=>e.type==='in'||e.type==='out').length,g=(m.goals||[]).length,c=m.settings.cats.filter(x=>!DEF.cats.some(d=>d.id===x.id)&&!x.hidden).length;
   const parts=[];if(n)parts.push(n+(n===1?' entry':' entries'));if(g)parts.push(g+(g===1?' goal':' goals'));if(c)parts.push(c+(c===1?' custom category':' custom categories'));
@@ -1201,6 +1241,79 @@ function swipeDelete(id){const w=document.querySelector(`.swipe[data-id="${CSS.e
     if(Date.now()-swJust<350){e.stopPropagation();e.preventDefault();return}
     if(swOpen===row.parentElement){e.stopPropagation();e.preventDefault();swClose()}},true);
   document.addEventListener('pointerdown',e=>{if(swOpen&&!swOpen.contains(e.target))swClose()},true)})();
+
+
+/* ---------- recurring entries ---------- */
+const REC_IC='<svg class="recic" viewBox="0 0 24 24" aria-label="Recurring"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>';
+const REC_BIG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>';
+const ordinal=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th');
+const sessionStart=Date.now();let recBusy=false;
+function cleanRec(v,id){if(!v)return null;const a=Number(v.amount);if(!(a>0))return null;
+  return{id:String(id),type:v.type==='in'?'in':'out',amount:a,cat:String(v.cat||''),note:String(v.note||'').slice(0,80),every:v.every==='month'?'month':'week',
+    day:Math.max(0,Math.min(31,Math.round(Number(v.day)||0))),start:Number(v.start)||0,last:Number(v.last)||0,paused:!!v.paused,created:Number(v.created)||0}}
+const recRow=r=>({type:r.type,amount:r.amount,cat:r.cat,note:r.note,every:r.every,day:r.day,start:r.start,last:r.last,paused:r.paused,created:r.created});
+const recRef=id=>F.doc(F.db,'users',user.uid,'recurring',id);
+function putRec(r){if(!user)return;const i=recs.findIndex(x=>x.id===r.id);if(i>=0)recs[i]=r;else recs.push(r);F.setDoc(recRef(r.id),recRow(r)).catch(saveFail)}
+function dropRec(id){if(!user)return;recs=recs.filter(x=>x.id!==id);render();F.deleteDoc(recRef(id)).catch(saveFail)}
+// Next date (start of day) strictly after `after` on which this repeats.
+function nextOcc(r,after){const d=new Date(after);
+  if(r.every==='week'){const n=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);while(n.getDay()!==r.day%7)n.setDate(n.getDate()+1);return n.getTime()}
+  let y=d.getFullYear(),m=d.getMonth();for(let k=0;k<3;k++){const dim=new Date(y,m+1,0).getDate(),c=new Date(y,m,Math.min(r.day||1,dim)).getTime();if(c>after)return c;m++;if(m>11){m=0;y++}}
+  return after+31*864e5}
+const recName=r=>r.note||(r.type==='in'?'Money in':catOf(r.cat).name);
+const recWhen=r=>r.every==='week'?'Every week · '+DAYS[r.day%7]:'Every month · '+ordinal(r.day||1);
+async function syncRecurring(){if(!user||!loaded||!gotRec||recBusy)return;recBusy=true;const me=user.uid;
+  try{const today=sod(Date.now()),added=[];let quiet=0;
+    for(const r of recs.slice()){if(r.paused)continue;let t=r.last,n=0,changed=false;
+      while(n<104){const o=nextOcc(r,t);if(o>today)break;t=o;n++;changed=true;
+        const od=new Date(o),id=('r-'+r.id+'-'+od.getFullYear()+String(od.getMonth()+1).padStart(2,'0')+String(od.getDate()).padStart(2,'0')).slice(0,120);
+        if(S.entries.some(e=>e.id===id))continue;
+        const e={id,type:r.type,amount:r.amount,cat:r.type==='out'?r.cat:'',note:r.note,ts:o+12*3600e3,rec:r.id};
+        if(!user||user.uid!==me)return;putEntry(e);
+        if(r.created>=sessionStart)quiet++;else added.push(e)}
+      if(changed&&user&&user.uid===me)putRec({...r,last:t})}
+    if(quiet)toast('Also added '+quiet+(quiet===1?' earlier repeat':' earlier repeats'));
+    if(added.length)showRecAdded(added)}
+  finally{recBusy=false}}
+function showRecAdded(list){const el=$('#recAddedList'),prev=el.dataset.n?JSON.parse(el.dataset.n):[];const all=$('#recAdded').hidden?list:prev.concat(list);el.dataset.n=JSON.stringify(all);
+  el.innerHTML=all.sort((a,b)=>a.ts-b.ts).map(e=>`<div class="recrow"><span class="ri">${REC_BIG}</span><span class="rt"><b>${esc(e.note||(e.type==='in'?'Money in':catOf(e.cat).name))}</b><span>${esc(fd(e.ts,{weekday:'short',day:'numeric',month:'short'}))}</span></span><span class="ra num${e.type==='in'?' in':''}">${esc(money(e.type==='in'?e.amount:-e.amount))}</span></div>`).join('');
+  const show=()=>{if(!$('#onbModal').hidden){setTimeout(show,800);return}$('#recAdded').hidden=false};show()}
+function renderRecList(){const c=$('#recCard');if(!c)return;c.hidden=!recs.length;
+  $('#recList').innerHTML=recs.map(r=>`<button type="button" class="recrow${r.paused?' paused':''}" data-act="rec-open" data-v="${esc(r.id)}"><span class="ri">${REC_BIG}</span><span class="rt"><b>${esc(recName(r))}</b><span>${esc(recWhen(r))}${r.type==='out'?' · '+esc(catOf(r.cat).name):''}${r.paused?' · Paused':''}</span></span><span class="ra num${r.type==='in'?' in':''}">${esc(money(r.type==='in'?r.amount:-r.amount))}</span></button>`).join('')}
+function openRec(id){const r=recs.find(x=>x.id===id);if(!r)return;recOpen=id;recStopArm=false;renderRecSheet();$('#recModal').hidden=false}
+function renderRecSheet(){const r=recs.find(x=>x.id===recOpen);if(!r){$('#recModal').hidden=true;return}
+  $('#recSheet').innerHTML=`<div class="onbtop"><h2 id="recT">${esc(recName(r))}</h2><button type="button" class="xbtn" data-act="rec-act" data-v="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p style="color:var(--mute);margin-top:-6px">${esc(recWhen(r))}${r.type==='out'?' · '+esc(catOf(r.cat).name):' · Money in'}${r.paused?' · Paused':''}</p>
+  <div class="recedit"><label class="field" style="margin:0"><span>Amount</span><div class="amtrow"><em>${esc(S.settings.cur)}</em><input id="recAmt" inputmode="decimal" value="${r.amount}" aria-label="Amount"></div></label>
+  <label class="field" style="margin:0"><span>${r.type==='in'?'Where is it from?':'What is it for?'}</span><input class="txt" id="recNote" maxlength="80" value="${esc(r.note)}"></label>
+  <p class="note" style="margin:0">Changes apply to future entries. Ones already logged stay as they are.</p>
+  <button type="button" class="primary" data-act="rec-act" data-v="save">Save changes</button>
+  <div class="recbtns"><button type="button" class="secbtn" data-act="rec-act" data-v="pause">${r.paused?'Resume':'Pause'}</button><button type="button" class="secbtn danger" data-act="rec-act" data-v="stop">${recStopArm?'Tap again to stop':'Stop repeating'}</button></div></div>`}
+function recAct(v){const r=recs.find(x=>x.id===recOpen);if(v==='close'||!r){$('#recModal').hidden=true;recOpen=null;return}
+  if(v==='save'){const a=Math.round(parseFloat($('#recAmt').value.replace(',','.'))*100)/100;if(!(a>0)){$('#recAmt').focus();return}
+    putRec({...r,amount:a,note:$('#recNote').value.trim().slice(0,80)});$('#recModal').hidden=true;render();toast('Recurring entry updated')}
+  else if(v==='pause'){const nr={...r,paused:!r.paused};if(r.paused)nr.last=Math.max(r.last,sod(Date.now()));putRec(nr);render();renderRecSheet();toast(r.paused?'Resumed':'Paused. Nothing new will be added until you resume it.')}
+  else if(v==='stop'){if(!recStopArm){recStopArm=true;renderRecSheet();return}dropRec(r.id);$('#recModal').hidden=true;toast('Stopped repeating. Past entries stay in your history.')}}
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;['recModal','recAdded','fbModal'].forEach(id=>{const m=$('#'+id);if(m&&!m.hidden)m.hidden=true})});
+
+/* ---------- activity profile (what the admin page shows: no amounts or notes) ---------- */
+function syncProfile(){if(!user||!loaded)return;const u=user,now=Date.now(),logs=S.entries.length,logs7=S.entries.filter(e=>e.ts>=now-7*864e5&&e.ts<=now+864e5).length;
+  const last=profWrote[u.uid];if(last&&last.logs===logs&&last.logs7===logs7&&now-last.t<30*60e3)return;
+  profWrote[u.uid]={t:now,logs,logs7};
+  const joined=Date.parse(u.metadata&&u.metadata.creationTime)||now;
+  F.setDoc(F.doc(F.db,'profiles',u.uid),{email:u.isAnonymous?null:(u.email||null),name:String(u.displayName||'').slice(0,40),guest:!!u.isAnonymous,joined,lastActive:now,logs,logs7}).catch(()=>{})}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){syncProfile();syncRecurring()}});
+$('#fbText').addEventListener('input',()=>{$('#fbErr').textContent=''});
+
+/* ---------- feedback ---------- */
+function openFb(){if(!user||isGuest())return;fbType='idea';$('#fbText').value='';$('#fbMail').checked=true;$('#fbErr').textContent='';renderFb();$('#fbModal').hidden=false;setTimeout(()=>{try{$('#fbText').focus()}catch(_){}},60)}
+function renderFb(){document.querySelectorAll('[data-act=fb-type]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===fbType))}
+async function sendFb(){const t=$('#fbText').value.trim().slice(0,2000),err=$('#fbErr');err.textContent='';if(!t){err.textContent='Write a few words first.';$('#fbText').focus();return}
+  const b=$('#fbSend');b.disabled=true;b.textContent='Sending…';
+  try{await F.setDoc(F.doc(F.db,'feedback',uid()),{uid:user.uid,email:$('#fbMail').checked?(user.email||null):null,name:String(user.displayName||'').slice(0,40),type:fbType,text:t,created:Date.now(),done:false});
+    $('#fbModal').hidden=true;toast('Thanks! Your feedback was sent.')}
+  catch(e){err.textContent="Couldn't send it. Check your connection and try again."}
+  finally{b.disabled=false;b.textContent='Send'}}
 
 /* ---------- start ---------- */
 render();
