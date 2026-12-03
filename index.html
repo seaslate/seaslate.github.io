@@ -288,6 +288,16 @@ body{-webkit-tap-highlight-color:transparent}
 .fbmail{display:flex;gap:10px;align-items:center;font-size:14px}.fbmail input{width:20px;height:20px;accent-color:var(--teal);margin:0}
 .recedit{display:grid;gap:14px}.recedit .amtrow{display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--teal);padding-bottom:4px}.recedit .amtrow em{font-style:normal;font-size:22px;color:var(--mute)}.recedit .amtrow input{border:0;background:none;font:600 30px Figtree,system-ui;color:var(--ink);width:100%;outline:none}
 .recbtns{display:flex;gap:10px}.recbtns>*{flex:1}
+.sortcard{display:flex;align-items:center;gap:12px;width:100%;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 12px;text-align:left;color:var(--ink)}
+.sortcard .sdot{width:10px;height:10px;border-radius:50%;flex:none}.sortcard .stx{flex:1;min-width:0}.sortcard .stx b{display:block;font-weight:600}.sortcard .stx span{font-size:13px;color:var(--mute)}.sortcard .sgo{color:var(--teal);font-weight:600}
+#sortSheet{gap:12px;max-height:calc(100dvh - 40px);overflow:auto}
+.srow{border-top:1px solid var(--line);padding-top:12px}.srow .sh{display:flex;justify-content:space-between;gap:10px}.srow .sh b{font-weight:600}.srow .sd{font-size:13px;color:var(--mute)}
+.schips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.schips button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.schips button i{width:8px;height:8px;border-radius:50%}.schips button[aria-pressed=true]{background:var(--tealsoft);border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);font-weight:600}
+.newsheet{gap:14px}.newsver{justify-self:start;align-self:flex-start;font-size:12px;font-weight:600;background:var(--tealsoft);color:var(--teal);border-radius:999px;padding:3px 10px}
+.newslist{display:grid;gap:14px}.newslist .ic{width:38px;height:38px;border-radius:12px;background:var(--tealsoft);display:grid;place-items:center;flex:none}
+.newslist .ic svg{width:18px;height:18px;fill:none;stroke:var(--teal);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.newslist b{display:block;font-weight:600}.newslist span{color:var(--mute);font-size:14px}
+#newsModal{background:rgb(4 24 21 / .62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .addhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px}.addhead h2{margin:0}
 /* currency picker */
 .cpk{display:block;width:100%}#sCurPick,#onbCur{scroll-margin:16px 0 100px}
@@ -436,6 +446,7 @@ body{-webkit-tap-highlight-color:transparent}
       </div>
       <div class="note" id="hSum"></div>
     </div>
+    <button type="button" class="sortcard" id="sortCard" data-act="sort-open" hidden></button>
     <div id="hList"></div>
   </section>
 
@@ -545,6 +556,11 @@ body{-webkit-tap-highlight-color:transparent}
 <textarea class="txt" id="fbText" rows="5" maxlength="2000" placeholder="What happened, or what would you like?" aria-label="Your feedback"></textarea>
 <label class="fbmail"><input type="checkbox" id="fbMail" checked>Include my email so I can reply</label>
 <p class="err" id="fbErr"></p><button class="primary" data-act="fb-send" id="fbSend">Send</button></div></div>
+<div class="modal" id="otherModal" role="dialog" aria-modal="true" aria-labelledby="otherT" hidden><div class="sheet"><h2 id="otherT">No category picked</h2><p style="color:var(--mute)">Save this <b id="otherAmt" style="color:var(--ink)"></b> under <b style="color:var(--ink)">Other</b>? You can move it to a category later.</p>
+<button type="button" class="primary" data-act="other" data-v="yes">Save under Other</button><button type="button" class="secbtn" data-act="other" data-v="pick">Pick a category</button>
+<label class="fbmail" style="color:var(--mute)"><input type="checkbox" id="otherNoAsk">Don't ask again</label></div></div>
+<div class="modal" id="sortModal" role="dialog" aria-modal="true" aria-labelledby="sortT" hidden><div class="sheet" id="sortSheet"></div></div>
+<div class="modal" id="newsModal" role="dialog" aria-modal="true" aria-labelledby="newsT" hidden><div class="sheet newsheet"><span class="newsver" id="newsVer"></span><h2 id="newsT">A few new things</h2><div id="newsList" class="newslist"></div><button type="button" class="primary" data-act="news-ok">Got it</button></div></div>
 <div class="modal" id="onbModal" role="dialog" aria-modal="true" aria-labelledby="onbTitle" hidden><div class="sheet onb" id="onbSheet"></div></div>
 <div class="toast" id="toast" role="status"><span id="toastT"></span><button id="toastB" hidden>Undo</button></div>
 
@@ -591,7 +607,7 @@ function startData(){stopData();const me=user.uid;loaded=false;S.entries=[];S.go
   unsubs.push(F.onSnapshot(F.collection(F.db,'users',me,'recurring'),s=>{if(!user||user.uid!==me)return;recs=s.docs.map(d=>cleanRec(d.data(),d.id)).filter(Boolean).sort((a,b)=>a.created-b.created);gotRec=true;render();syncRecurring()},e=>{gotRec=true}));
   unsubs.push(F.onSnapshot(F.doc(F.db,'users',me),s=>{if(!user||user.uid!==me)return;S.settings=JSON.parse(JSON.stringify(DEF));gotSet=true;hasDoc=s.exists();if(hasDoc)applySettings(s.data());render();maybeOnboard()},e=>status("Couldn't load your settings.")));
   unsubs.push(F.onSnapshot(F.query(F.collection(F.db,'users',me,'entries'),F.orderBy('ts','desc')),s=>{if(!user||user.uid!==me)return;gotE=true;clearTimeout(t);
-    S.entries=s.docs.map(d=>clean({...d.data(),id:d.id})).filter(Boolean);loaded=true;status('');render();maybeOnboard();syncRecurring();syncProfile()},
+    S.entries=s.docs.map(d=>clean({...d.data(),id:d.id})).filter(Boolean);loaded=true;status('');render();maybeOnboard();maybeNews();syncRecurring();syncProfile()},
     e=>{clearTimeout(t);loaded=true;status("Couldn't load your entries.");render()}))}
 
 /* ---------- dates & money ---------- */
@@ -710,19 +726,19 @@ function renderAdd(){$('#addTitle').textContent=editing?'Edit entry':aType==='ou
     cal.innerHTML=`<div class="calh"><button type="button" data-act="cmon" data-v="-1" aria-label="Previous month">‹</button><b>${esc(fd(calM,{month:'long',year:'numeric'}))}</b><button type="button" data-act="cmon" data-v="1" aria-label="Next month"${calM>=som(td)?' disabled':''}>›</button></div><div class="calg">${g}</div>`}
   $('#whenNote').textContent=editing?'Originally logged at '+new Date(editing.ts).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'.':aDay===td?'The time is added automatically.':'Saved to '+fd(aDay,{weekday:'long',day:'numeric',month:'long'})+'.';
   $('#editBtns').hidden=!editing;$('#delBtn').textContent=delArm?'Tap again to delete':'Delete';$('#saveBtn').textContent=editing?'Save changes':'Save';
-  const a=parseFloat($('#fAmt').value.replace(',','.'));$('#saveBtn').disabled=!loaded||!(a>0)||(aType==='out'&&!aCat)}
+  const a=parseFloat($('#fAmt').value.replace(',','.'));$('#saveBtn').disabled=!loaded||!(a>0)}
 $('#fAmt').addEventListener('input',renderAdd);
 const iso=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function entryTs(){if(editing&&sod(editing.ts)===aDay)return editing.ts;if(!editing&&aDay===sod(Date.now()))return Date.now();
   const b=new Date(editing?editing.ts:Date.now()),d=new Date(aDay);d.setHours(b.getHours(),b.getMinutes(),b.getSeconds());return d.getTime()}
-$('#addForm').addEventListener('submit',e=>{e.preventDefault();const a=Math.round(parseFloat($('#fAmt').value.replace(',','.'))*100)/100;if(!(a>0)||(aType==='out'&&!aCat)||!loaded)return;
+$('#addForm').addEventListener('submit',e=>{e.preventDefault();const a=Math.round(parseFloat($('#fAmt').value.replace(',','.'))*100)/100;if(!(a>0)||!loaded)return;if(aType==='out'&&!aCat){askOther(a);return}
   const ent={id:editing?editing.id:uid(),type:aType,amount:a,cat:aType==='out'?aCat:'',note:$('#fNote').value.trim().slice(0,80),ts:entryTs()};
   if(editing&&editing.rec)ent.rec=editing.rec;
   let repTxt='';if(!editing&&aRep!=='once'){const d=new Date(aDay),r={id:uid(),type:aType,amount:a,cat:ent.cat,note:ent.note,every:aRep,day:aRep==='week'?d.getDay():d.getDate(),start:aDay,last:aDay,paused:false,created:Date.now()};ent.rec=r.id;putRec(r);repTxt=aRep==='week'?' · repeats every week':' · repeats every month'}
   const was=editing;putEntry(ent);toast(was?'Changes saved':'Logged '+money(a)+(aType==='out'?' spent':' money in')+(aDay===sod(Date.now())?'':' to '+fd(aDay,{weekday:'short',day:'numeric',month:'short'}))+repTxt);editing=null;go(was?'history':'overview')});
 
 /* ---------- history ---------- */
-function renderHistory(){const s=$('#hSearch').value.trim().toLowerCase();
+function renderHistory(){renderSortCard();const s=$('#hSearch').value.trim().toLowerCase();
   const opts=[['all','All categories'],...S.settings.cats.map(c=>[c.id,c.name+(c.hidden?' (removed)':'')])];
   $('#hCat').innerHTML=opts.map(([v,t])=>`<option value="${esc(v)}"${v===hCat?' selected':''}>${esc(t)}</option>`).join('');
   $('#hCat').disabled=hType==='in';
@@ -902,6 +918,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='htype'){hType=v;renderHistory()}
   else if(a==='edit'){const en=S.entries.find(x=>x.id===v);if(en)openAdd(en)}
   else if(a==='export'){exportCSV()}
+  else if(a==='other'){otherAct(v)}
+  else if(a==='sort-open'){openSort()}
+  else if(a==='sort-pick'){sortPick(b.dataset.id,b.dataset.c)}
+  else if(a==='sort-done'){sortDone()}
+  else if(a==='news-ok'){newsOk()}
   else if(a==='arep'){aRep=v;renderAdd()}
   else if(a==='rec-ok'){$('#recAdded').hidden=true}
   else if(a==='rec-open'){openRec(v)}
@@ -1277,7 +1298,7 @@ async function syncRecurring(){if(!user||!loaded||!gotRec||recBusy)return;recBus
   finally{recBusy=false}}
 function showRecAdded(list){const el=$('#recAddedList'),prev=el.dataset.n?JSON.parse(el.dataset.n):[];const all=$('#recAdded').hidden?list:prev.concat(list);el.dataset.n=JSON.stringify(all);
   el.innerHTML=all.sort((a,b)=>a.ts-b.ts).map(e=>`<div class="recrow"><span class="ri">${REC_BIG}</span><span class="rt"><b>${esc(e.note||(e.type==='in'?'Money in':catOf(e.cat).name))}</b><span>${esc(fd(e.ts,{weekday:'short',day:'numeric',month:'short'}))}</span></span><span class="ra num${e.type==='in'?' in':''}">${esc(money(e.type==='in'?e.amount:-e.amount))}</span></div>`).join('');
-  const show=()=>{if(!$('#onbModal').hidden){setTimeout(show,800);return}$('#recAdded').hidden=false};show()}
+  const show=()=>{if(!$('#onbModal').hidden||!$('#newsModal').hidden){setTimeout(show,800);return}$('#recAdded').hidden=false};show()}
 function renderRecList(){const c=$('#recCard');if(!c)return;c.hidden=!recs.length;
   $('#recList').innerHTML=recs.map(r=>`<button type="button" class="recrow${r.paused?' paused':''}" data-act="rec-open" data-v="${esc(r.id)}"><span class="ri">${REC_BIG}</span><span class="rt"><b>${esc(recName(r))}</b><span>${esc(recWhen(r))}${r.type==='out'?' · '+esc(catOf(r.cat).name):''}${r.paused?' · Paused':''}</span></span><span class="ra num${r.type==='in'?' in':''}">${esc(money(r.type==='in'?r.amount:-r.amount))}</span></button>`).join('')}
 function openRec(id){const r=recs.find(x=>x.id===id);if(!r)return;recOpen=id;recStopArm=false;renderRecSheet();$('#recModal').hidden=false}
@@ -1294,7 +1315,7 @@ function recAct(v){const r=recs.find(x=>x.id===recOpen);if(v==='close'||!r){$('#
     putRec({...r,amount:a,note:$('#recNote').value.trim().slice(0,80)});$('#recModal').hidden=true;render();toast('Recurring entry updated')}
   else if(v==='pause'){const nr={...r,paused:!r.paused};if(r.paused)nr.last=Math.max(r.last,sod(Date.now()));putRec(nr);render();renderRecSheet();toast(r.paused?'Resumed':'Paused. Nothing new will be added until you resume it.')}
   else if(v==='stop'){if(!recStopArm){recStopArm=true;renderRecSheet();return}dropRec(r.id);$('#recModal').hidden=true;toast('Stopped repeating. Past entries stay in your history.')}}
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;['recModal','recAdded','fbModal'].forEach(id=>{const m=$('#'+id);if(m&&!m.hidden)m.hidden=true})});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#newsModal').hidden)newsOk();['recModal','recAdded','fbModal','otherModal','sortModal'].forEach(id=>{const m=$('#'+id);if(m&&!m.hidden)m.hidden=true})});
 
 /* ---------- activity profile (what the admin page shows: no amounts or notes) ---------- */
 function syncProfile(){if(!user||!loaded)return;const u=user,now=Date.now(),logs=S.entries.length,logs7=S.entries.filter(e=>e.ts>=now-7*864e5&&e.ts<=now+864e5).length;
@@ -1314,6 +1335,59 @@ async function sendFb(){const t=$('#fbText').value.trim().slice(0,2000),err=$('#
     $('#fbModal').hidden=true;toast('Thanks! Your feedback was sent.')}
   catch(e){err.textContent="Couldn't send it. Check your connection and try again."}
   finally{b.disabled=false;b.textContent='Send'}}
+
+
+/* ---------- Other: the fallback for entries without a category ---------- */
+const OTHER_KEY='seaslate-other-noask',OTHER_COLOR='#6b7a78';
+const isOtherCat=c=>c&&String(c.name).trim().toLowerCase()==='other';
+const otherIds=()=>S.settings.cats.filter(isOtherCat).map(c=>c.id);
+function ensureOther(){let c=S.settings.cats.find(x=>isOtherCat(x)&&!x.hidden)||S.settings.cats.find(isOtherCat);
+  if(c&&!c.hidden)return c.id;
+  if(c){c.hidden=false}else{let id='other';if(S.settings.cats.some(x=>x.id===id))id='other-'+uid().slice(0,6);c={id,name:'Other',color:OTHER_COLOR};S.settings.cats.push(c)}
+  putSettings();return c.id}
+function otherNoAsk(){try{return localStorage.getItem(OTHER_KEY)==='1'}catch(e){return false}}
+function askOther(a){if(otherNoAsk()){saveAsOther();return}
+  $('#otherAmt').textContent=money(a);$('#otherNoAsk').checked=false;$('#otherModal').hidden=false;setTimeout(()=>{try{$('#otherModal .primary').focus()}catch(_){}},40)}
+function saveAsOther(){aCat=ensureOther();renderAdd();setTimeout(()=>$('#addForm').requestSubmit(),0)}
+function otherAct(v){if(v==='yes'){if($('#otherNoAsk').checked)try{localStorage.setItem(OTHER_KEY,'1')}catch(e){}$('#otherModal').hidden=true;saveAsOther()}
+  else{$('#otherModal').hidden=true;setTimeout(()=>{try{$('#fCats').scrollIntoView({behavior:'smooth',block:'center'});$('#fCats .chip').focus({preventScroll:true})}catch(_){}},60)}}
+
+/* ---------- sort the week's Other entries ---------- */
+let sortPicked={};
+function otherThisWeek(){const ids=otherIds(),a=sow(Date.now());return S.entries.filter(e=>e.type==='out'&&e.ts>=a&&ids.includes(e.cat)).sort((x,y)=>y.ts-x.ts)}
+function renderSortCard(){const c=$('#sortCard');if(!c)return;const n=otherThisWeek().length;c.hidden=!n;
+  if(n)c.innerHTML=`<span class="sdot" style="background:${esc((S.settings.cats.find(isOtherCat)||{}).color||OTHER_COLOR)}"></span><span class="stx"><b>${n} ${n===1?'entry':'entries'} in Other this week</b><span>Sort them so your charts stay useful</span></span><span class="sgo">Sort</span>`}
+function openSort(){sortPicked={};renderSortSheet();$('#sortModal').hidden=false}
+function renderSortSheet(){const ids=otherIds(),cats=S.settings.cats.filter(c=>!c.hidden&&!ids.includes(c.id));
+  const list=S.entries.filter(e=>e.type==='out'&&e.ts>=sow(Date.now())&&(ids.includes(e.cat)||sortPicked[e.id])).sort((x,y)=>y.ts-x.ts);
+  $('#sortSheet').innerHTML=`<div class="onbtop"><h2 id="sortT">Sort “Other”</h2><button type="button" class="xbtn" data-act="sort-done" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p style="color:var(--mute);margin-top:-6px">Tap a category for each one. Leave any that really are “other”.</p>
+  ${list.length?list.map(e=>`<div class="srow"><div class="sh"><b>${esc(e.note||'No note')}</b><b class="num">${esc(money(-e.amount))}</b></div><span class="sd">${esc(fd(e.ts,{weekday:'short',day:'numeric',month:'short'}))}</span>
+    <div class="schips">${cats.map(c=>`<button type="button" data-act="sort-pick" data-id="${esc(e.id)}" data-c="${esc(c.id)}" aria-pressed="${sortPicked[e.id]===c.id}"><i style="background:${esc(c.color)}"></i>${esc(c.name)}</button>`).join('')}</div></div>`).join('')
+  :'<p class="note">Nothing left in Other this week.</p>'}
+  ${cats.length?'':'<p class="note">Add some categories first, in the Categories tab.</p>'}
+  <button type="button" class="primary" data-act="sort-done">Done</button>`}
+function sortPick(id,c){const e=S.entries.find(x=>x.id===id);if(!e)return;
+  if(sortPicked[id]===c){delete sortPicked[id];putEntry({...e,cat:ensureOtherIdFor(e)})}else{sortPicked[id]=c;putEntry({...e,cat:c})}
+  renderSortSheet()}
+function ensureOtherIdFor(e){const ids=otherIds();return ids[0]||ensureOther()}
+function sortDone(){$('#sortModal').hidden=true;const n=Object.keys(sortPicked).length;if(n)toast('Sorted '+n+(n===1?' entry':' entries'));render()}
+
+/* ---------- What's new ---------- */
+const APP_VER='1.7';
+const NEWS=[['Recurring entries','Set your pay or bills to repeat every week or month. Find them in Profile → Recurring.'],
+  ['No category? No problem','Entries without a category now go to Other, and you can sort them later from History.'],
+  ['Send feedback in the app','Profile → Send feedback. Bugs and ideas go straight to Elias.']];
+const NEWS_KEY='seaslate-seen-ver';let newsChecked=null;
+function maybeNews(){if(!user||!loaded||!gotSet||newsChecked===user.uid)return;newsChecked=user.uid;
+  let seen=null;try{seen=localStorage.getItem(NEWS_KEY)}catch(e){}
+  const fresh=!S.entries.length&&!S.goals.length;
+  if(seen===APP_VER)return;
+  if(fresh||onbFor===user.uid){try{localStorage.setItem(NEWS_KEY,APP_VER)}catch(e){}return}
+  $('#newsVer').textContent="What's new · "+APP_VER;
+  $('#newsList').innerHTML=NEWS.map(n=>`<div class="onbrow"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div><div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div></div>`).join('');
+  const show=()=>{if(!$('#onbModal').hidden||!$('#mergeModal').hidden){setTimeout(show,800);return}$('#newsModal').hidden=false;setTimeout(()=>{try{$('#newsModal .primary').focus()}catch(_){}},40)};show()}
+function newsOk(){try{localStorage.setItem(NEWS_KEY,APP_VER)}catch(e){}$('#newsModal').hidden=true}
 
 /* ---------- start ---------- */
 render();

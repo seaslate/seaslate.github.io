@@ -1,0 +1,92 @@
+{
+  "repo": "seaslate/seaslate.github.io",
+  "versions": [
+    {
+      "v": "1.7",
+      "date": "2026-12-03",
+      "commit": null,
+      "match": "1.7 ",
+      "shown": true,
+      "user": [
+        "Entries without a category go to Other",
+        "Sort this week's Other entries from History",
+        "What's new popup after updates"
+      ],
+      "admin": "Update log with version downloads on the admin page"
+    },
+    {
+      "v": "1.6",
+      "date": "2026-12-03",
+      "commit": "33509c3",
+      "shown": true,
+      "user": [
+        "Recurring entries, weekly or monthly",
+        "Send feedback in the app"
+      ],
+      "admin": "Admin page, activity summaries, new security rules, privacy policy update"
+    },
+    {
+      "v": "1.5",
+      "date": "2026-12-03",
+      "commit": "dbd3da5",
+      "user": [
+        "Install as an app",
+        "Dark mode setting",
+        "Swipe to delete in History"
+      ]
+    },
+    {
+      "v": "1.4",
+      "date": "2026-12-03",
+      "commit": "65ac638",
+      "user": [
+        "New Add screen with a teal top",
+        "Labelled weekly bar, showing the amount over when overspent",
+        "Same light colours on phones in dark mode"
+      ]
+    },
+    {
+      "v": "1.3",
+      "date": "2026-12-02",
+      "commit": "10021c9",
+      "user": [
+        "Privacy policy",
+        "First-run setup, which you can run again",
+        "Download your data",
+        "Currency search",
+        "Close button on Add"
+      ]
+    },
+    {
+      "v": "1.2",
+      "date": "2026-12-02",
+      "commit": "bf5caa2",
+      "user": [
+        "Ask before adding guest data to an account",
+        "Category colours",
+        "Week days on the overview, tap a day to see it",
+        "Money in view",
+        "SeaSlate-style dropdowns and spacing"
+      ]
+    },
+    {
+      "v": "1.1",
+      "date": "2026-12-02",
+      "commit": "7affff4",
+      "user": [
+        "Savings goals",
+        "Profile page",
+        "Loading screen",
+        "Removing categories fixed"
+      ]
+    },
+    {
+      "v": "1.0",
+      "date": "2026-12-02",
+      "commit": "bf1b628",
+      "user": [
+        "First release: log spending and money in, weekly overview with charts, history, your own categories, accounts and guest mode"
+      ]
+    }
+  ]
+}
