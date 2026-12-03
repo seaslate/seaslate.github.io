@@ -2,6 +2,17 @@
   "repo": "seaslate/seaslate.github.io",
   "versions": [
     {
+      "v": "1.11",
+      "date": "2026-12-03",
+      "commit": null,
+      "match": "1.11 ",
+      "user": [
+        "Pick repeat days with squares: several weekdays, or several days of the month",
+        "Change the repeat days later in Profile → Recurring"
+      ],
+      "admin": "Security rules: recurring entries can store several days"
+    },
+    {
       "v": "1.10",
       "date": "2026-12-03",
       "commit": null,

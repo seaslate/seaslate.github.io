@@ -61,7 +61,8 @@ service cloud.firestore {
 
     function validRecurring() {
       let d = request.resource.data;
-      return d.keys().hasOnly(['type', 'amount', 'cat', 'note', 'every', 'day', 'start', 'last', 'paused', 'created'])
+      return d.keys().hasOnly(['type', 'amount', 'cat', 'note', 'every', 'day', 'days', 'start', 'last', 'paused', 'created'])
+        && (!('days' in d) || (d.days is list && d.days.size() > 0 && d.days.size() <= 31))
         && d.type in ['in', 'out']
         && d.amount is number && d.amount > 0 && d.amount < 1000000000
         && d.cat is string && d.cat.size() <= 40

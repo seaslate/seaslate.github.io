@@ -347,6 +347,10 @@ body{-webkit-tap-highlight-color:transparent}
 .hfd{min-height:40px;border-radius:11px;font-size:15px;color:var(--ink)}.hfd:disabled{opacity:.3}.hfd.today{font-weight:700;color:var(--teal)}
 .hfd.sel{background:var(--tealsoft);color:var(--teal);font-weight:600}.hfd.edge{background:var(--teal);color:var(--on)}
 .hflbl{margin:6px 0 -4px;font-size:14px;color:var(--mute)}
+.rgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
+.rgrid button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;font-weight:500;padding:0}
+.rgrid.rmonth{gap:5px}.rgrid.rmonth button{min-height:38px;border-radius:10px;font-size:14px}
+.rgrid button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--on);font-weight:700}
 .addhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px}.addhead h2{margin:0}
 /* currency picker */
 .cpk{display:block;width:100%}#sCurPick,#onbCur{scroll-margin:16px 0 100px}
@@ -487,7 +491,7 @@ body{-webkit-tap-highlight-color:transparent}
       </div>
       <div class="field addbox" id="catField"><span>Category</span><div class="chips" id="fCats"></div></div>
       <label class="field addbox"><span id="noteLbl">What was it for?</span><input class="txt" id="fNote" maxlength="80" placeholder="e.g. Lunch with friends"></label>
-      <div class="field addbox" id="repField"><span id="repLbl">Repeat</span><div class="seg repseg" role="group" aria-labelledby="repLbl"><button type="button" data-act="arep" data-v="once">Just once</button><button type="button" data-act="arep" data-v="week">Every week</button><button type="button" data-act="arep" data-v="month">Every month</button></div><p class="note" id="repNote" style="margin:10px 0 0"></p></div>
+      <div class="field addbox" id="repField"><span id="repLbl">Repeat</span><div class="seg repseg" role="group" aria-labelledby="repLbl"><button type="button" data-act="arep" data-v="once">Just once</button><button type="button" data-act="arep" data-v="week">Every week</button><button type="button" data-act="arep" data-v="month">Every month</button></div><div id="repPick"></div><p class="note" id="repNote" style="margin:10px 0 0"></p></div>
       <div class="field addbox"><span>Date</span><div class="chips" id="fDays"></div><div class="cal" id="fCal" hidden></div><p class="note" id="whenNote" style="margin:10px 0 0"></p></div>
       <button class="primary" id="saveBtn" type="submit">Save</button>
       <div class="btnrow" id="editBtns" hidden><button type="button" class="ghostbtn" data-act="cancel">Cancel</button><button type="button" class="ghostbtn danger" data-act="del" id="delBtn">Delete</button></div>
@@ -633,7 +637,7 @@ let S={settings:JSON.parse(JSON.stringify(DEF)),entries:[],goals:[]};
 let selDay=null;
 let catEdit=false,catColor=null,flow='out';
 let gOpen=null,gMode=null,gEdit=null,gColor='#0f766e',gArm=null,gDelArm=false;
-let recs=[],gotRec=false,recSynced=null,aRep='once',recOpen=null,recStopArm=false,fbType='idea',profWrote={};
+let aRepDays=[],aRepTouched=false,recs=[],gotRec=false,recSynced=null,aRep='once',recOpen=null,recStopArm=false,fbType='idea',profWrote={};
 let F=null,user=null,loaded=false,authMode='login',formKind='signin',mergeFrom=null,logoutArm=false,unsubs=[],view='overview',period='week',weekOff=0,ctype='donut',hType='all',hCat='all',editing=null,aType='out',aCat=null,newColor=PAL[1],delArm=false,catArm=null,chart=null,aDay=0,aPick=false,calM=0;
 
 /* ---------- storage (Firebase Firestore) ---------- */
@@ -768,13 +772,15 @@ fig.addEventListener('pointerleave',()=>{if(chart)setReadout(chart.L.length-1);c
 const ro=new ResizeObserver(drawChart);ro.observe($('#fig'));
 
 /* ---------- add / edit ---------- */
-function openAdd(entry){editing=entry||null;aRep='once';delArm=false;aDay=sod(entry?entry.ts:Date.now());aPick=false;calM=som(aDay);aType=entry?entry.type:'out';aCat=entry?entry.cat:null;
+function openAdd(entry){editing=entry||null;aRep='once';aRepDays=[];aRepTouched=false;delArm=false;aDay=sod(entry?entry.ts:Date.now());aPick=false;calM=som(aDay);aType=entry?entry.type:'out';aCat=entry?entry.cat:null;
   $('#fAmt').value=entry?String(entry.amount):'';$('#fNote').value=entry?entry.note:'';go('add');setTimeout(()=>{try{$('#fAmt').focus()}catch(e){}},50)}
 function renderAdd(){$('#addTitle').textContent=editing?'Edit entry':aType==='out'?'Add a spend':'Add money in';
   document.querySelectorAll('[data-act=atype]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===aType));
   $('#curSym').textContent=S.settings.cur;$('#catField').hidden=aType!=='out';$('#amtLbl').textContent=aType==='out'?'Price':'Amount';
   $('#repField').hidden=!!editing;document.querySelectorAll('[data-act=arep]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===aRep));
-  $('#repNote').innerHTML=aRep==='once'?'Logged one time only.':'Adds itself every '+(aRep==='week'?'<b>'+DAYS[new Date(aDay).getDay()]+'</b>':'month on the <b>'+ordinal(new Date(aDay).getDate())+'</b>')+'. Change or stop it any time in Profile → Recurring.';
+  if(aRep!=='once'&&!aRepTouched)aRepDays=[aRep==='week'?new Date(aDay).getDay():new Date(aDay).getDate()];
+  $('#repPick').innerHTML=aRep==='once'?'':repGrid(aRep,aRepDays,'arepday');
+  $('#repNote').textContent=aRep==='once'?'Logged one time only.':'Next one: '+fd(nextOcc({every:aRep,days:aRepDays,day:aRepDays[0]},aDay),{weekday:'short',day:'numeric',month:'short'});
   $('#noteLbl').textContent=aType==='out'?'What was it for?':'Where is it from?';$('#fNote').placeholder=aType==='out'?'e.g. Lunch with friends':'e.g. Weekly pay';
   const cats=S.settings.cats.filter(c=>!c.hidden||c.id===aCat);
   $('#fCats').innerHTML=cats.map(c=>`<button type="button" class="chip" data-act="acat" data-v="${esc(c.id)}" aria-pressed="${c.id===aCat}"><span class="dot" style="background:${c.color}"></span>${esc(c.name)}</button>`).join('')+`<button type="button" class="chip ghost" data-act="nav" data-v="cats">+ New category</button>`;
@@ -795,7 +801,7 @@ function entryTs(){if(editing&&sod(editing.ts)===aDay)return editing.ts;if(!edit
 $('#addForm').addEventListener('submit',e=>{e.preventDefault();const a=Math.round(parseFloat($('#fAmt').value.replace(',','.'))*100)/100;if(!(a>0)||!loaded)return;if(aType==='out'&&!aCat){askOther(a);return}
   const ent={id:editing?editing.id:uid(),type:aType,amount:a,cat:aType==='out'?aCat:'',note:$('#fNote').value.trim().slice(0,80),ts:entryTs()};
   if(editing&&editing.rec)ent.rec=editing.rec;
-  let repTxt='';if(!editing&&aRep!=='once'){const d=new Date(aDay),r={id:uid(),type:aType,amount:a,cat:ent.cat,note:ent.note,every:aRep,day:aRep==='week'?d.getDay():d.getDate(),start:aDay,last:aDay,paused:false,created:Date.now()};ent.rec=r.id;putRec(r);repTxt=aRep==='week'?' · repeats every week':' · repeats every month'}
+  let repTxt='';if(!editing&&aRep!=='once'){const ds=aRepDays.slice().sort((x,y)=>x-y),r={id:uid(),type:aType,amount:a,cat:ent.cat,note:ent.note,every:aRep,day:ds[0],days:ds,start:aDay,last:aDay,paused:false,created:Date.now()};ent.rec=r.id;putRec(r);repTxt=aRep==='week'?' · repeats every week':' · repeats every month'}
   const was=editing;putEntry(ent);toast(was?'Changes saved':'Logged '+money(a)+(aType==='out'?' spent':' money in')+(aDay===sod(Date.now())?'':' to '+fd(aDay,{weekday:'short',day:'numeric',month:'short'}))+repTxt);editing=null;go(was?'history':'overview')});
 
 /* ---------- history ---------- */
@@ -974,7 +980,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='sort-pick'){sortPick(b.dataset.id,b.dataset.c)}
   else if(a==='sort-done'){sortDone()}
   else if(a==='news-ok'){newsOk()}
-  else if(a==='arep'){aRep=v;renderAdd()}
+  else if(a==='arep'){if(v!==aRep){aRepTouched=false}aRep=v;renderAdd()}
+  else if(a==='arepday'){aRepTouched=true;aRepDays=toggleDay(aRepDays,+v);renderAdd()}
+  else if(a==='recday'){recEditDays=toggleDay(recEditDays,+v);const r=recs.find(x=>x.id===recOpen);if(r)$('#recDays').innerHTML=repGrid(r.every,recEditDays,'recday')}
   else if(a==='rec-ok'){$('#recAdded').hidden=true}
   else if(a==='rec-open'){openRec(v)}
   else if(a==='rec-act'){recAct(v)}
@@ -1322,18 +1330,23 @@ const ordinal=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th')
 const sessionStart=Date.now();let recBusy=false;
 function cleanRec(v,id){if(!v)return null;const a=Number(v.amount);if(!(a>0))return null;
   return{id:String(id),type:v.type==='in'?'in':'out',amount:a,cat:String(v.cat||''),note:String(v.note||'').slice(0,80),every:v.every==='month'?'month':'week',
-    day:Math.max(0,Math.min(31,Math.round(Number(v.day)||0))),start:Number(v.start)||0,last:Number(v.last)||0,paused:!!v.paused,created:Number(v.created)||0}}
-const recRow=r=>({type:r.type,amount:r.amount,cat:r.cat,note:r.note,every:r.every,day:r.day,start:r.start,last:r.last,paused:r.paused,created:r.created});
+    day:Math.max(0,Math.min(31,Math.round(Number(v.day)||0))),days:recDaysOf(v),start:Number(v.start)||0,last:Number(v.last)||0,paused:!!v.paused,created:Number(v.created)||0}}
+const recRow=r=>({type:r.type,amount:r.amount,cat:r.cat,note:r.note,every:r.every,day:r.days[0],days:r.days.slice(),start:r.start,last:r.last,paused:r.paused,created:r.created});
 const recRef=id=>F.doc(F.db,'users',user.uid,'recurring',id);
 function putRec(r){if(!user)return;const i=recs.findIndex(x=>x.id===r.id);if(i>=0)recs[i]=r;else recs.push(r);F.setDoc(recRef(r.id),recRow(r)).catch(saveFail)}
 function dropRec(id){if(!user)return;recs=recs.filter(x=>x.id!==id);render();F.deleteDoc(recRef(id)).catch(saveFail)}
 // Next date (start of day) strictly after `after` on which this repeats.
-function nextOcc(r,after){const d=new Date(after);
-  if(r.every==='week'){const n=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);while(n.getDay()!==r.day%7)n.setDate(n.getDate()+1);return n.getTime()}
-  let y=d.getFullYear(),m=d.getMonth();for(let k=0;k<3;k++){const dim=new Date(y,m+1,0).getDate(),c=new Date(y,m,Math.min(r.day||1,dim)).getTime();if(c>after)return c;m++;if(m>11){m=0;y++}}
+function recDaysOf(v){const max=v.every==='month'?31:6,min=v.every==='month'?1:0;let d=Array.isArray(v.days)?v.days:[v.day];
+  d=[...new Set(d.map(x=>Math.round(Number(x))).filter(x=>x>=min&&x<=max))].sort((a,b)=>a-b);if(!d.length)d=[v.every==='month'?(Math.round(Number(v.day))||1):((Math.round(Number(v.day))||0)%7)];return d}
+function nextOcc(r,after){const d=new Date(after),days=r.days&&r.days.length?r.days:[r.day];
+  if(r.every==='week'){const n=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);for(let i=0;i<8&&!days.includes(n.getDay());i++)n.setDate(n.getDate()+1);return n.getTime()}
+  let y=d.getFullYear(),m=d.getMonth();for(let k=0;k<3;k++){const dim=new Date(y,m+1,0).getDate(),cs=[...new Set(days.map(x=>Math.min(x||1,dim)))].sort((a,b)=>a-b);
+    for(const c of cs){const t=new Date(y,m,c).getTime();if(t>after)return t}m++;if(m>11){m=0;y++}}
   return after+31*864e5}
 const recName=r=>r.note||(r.type==='in'?'Money in':catOf(r.cat).name);
-const recWhen=r=>r.every==='week'?'Every week · '+DAYS[r.day%7]:'Every month · '+ordinal(r.day||1);
+const SHORTD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const recDaysTxt=r=>{const d=r.days&&r.days.length?r.days:[r.day];if(r.every==='week'){const o=d.slice().sort((a,b)=>((a+6)%7)-((b+6)%7));return o.length===1?DAYS[o[0]]:o.length===7?'every day':o.map(x=>SHORTD[x]).join(', ')}return d.map(x=>ordinal(x)).join(', ')};
+const recWhen=r=>(r.every==='week'?'Every week · ':'Every month · ')+recDaysTxt(r);
 async function syncRecurring(){if(!user||!loaded||!gotRec||recBusy)return;recBusy=true;const me=user.uid;
   try{const today=sod(Date.now()),added=[];let quiet=0;
     for(const r of recs.slice()){if(r.paused)continue;let t=r.last,n=0,changed=false;
@@ -1352,18 +1365,19 @@ function showRecAdded(list){const el=$('#recAddedList'),prev=el.dataset.n?JSON.p
   const show=()=>{if(!$('#onbModal').hidden||!$('#newsModal').hidden){setTimeout(show,800);return}$('#recAdded').hidden=false};show()}
 function renderRecList(){const c=$('#recCard');if(!c)return;c.hidden=!recs.length;
   $('#recList').innerHTML=recs.map(r=>`<button type="button" class="recrow${r.paused?' paused':''}" data-act="rec-open" data-v="${esc(r.id)}"><span class="ri">${REC_BIG}</span><span class="rt"><b>${esc(recName(r))}</b><span>${esc(recWhen(r))}${r.type==='out'?' · '+esc(catOf(r.cat).name):''}${r.paused?' · Paused':''}</span></span><span class="ra num${r.type==='in'?' in':''}">${esc(money(r.type==='in'?r.amount:-r.amount))}</span></button>`).join('')}
-function openRec(id){const r=recs.find(x=>x.id===id);if(!r)return;recOpen=id;recStopArm=false;renderRecSheet();$('#recModal').hidden=false}
+function openRec(id){const r=recs.find(x=>x.id===id);if(!r)return;recOpen=id;recStopArm=false;recEditDays=r.days.slice();renderRecSheet();$('#recModal').hidden=false}
 function renderRecSheet(){const r=recs.find(x=>x.id===recOpen);if(!r){$('#recModal').hidden=true;return}
   $('#recSheet').innerHTML=`<div class="onbtop"><h2 id="recT">${esc(recName(r))}</h2><button type="button" class="xbtn" data-act="rec-act" data-v="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <p style="color:var(--mute);margin-top:-6px">${esc(recWhen(r))}${r.type==='out'?' · '+esc(catOf(r.cat).name):' · Money in'}${r.paused?' · Paused':''}</p>
   <div class="recedit"><label class="field" style="margin:0"><span>Amount</span><div class="amtrow"><em>${esc(S.settings.cur)}</em><input id="recAmt" inputmode="decimal" value="${r.amount}" aria-label="Amount"></div></label>
   <label class="field" style="margin:0"><span>${r.type==='in'?'Where is it from?':'What is it for?'}</span><input class="txt" id="recNote" maxlength="80" value="${esc(r.note)}"></label>
+  <div class="field" style="margin:0"><span>${r.every==='week'?'Repeat on':'Repeat on day'}</span><div id="recDays">${repGrid(r.every,recEditDays,'recday')}</div></div>
   <p class="note" style="margin:0">Changes apply to future entries. Ones already logged stay as they are.</p>
   <button type="button" class="primary" data-act="rec-act" data-v="save">Save changes</button>
   <div class="recbtns"><button type="button" class="secbtn" data-act="rec-act" data-v="pause">${r.paused?'Resume':'Pause'}</button><button type="button" class="secbtn danger" data-act="rec-act" data-v="stop">${recStopArm?'Tap again to stop':'Stop repeating'}</button></div></div>`}
 function recAct(v){const r=recs.find(x=>x.id===recOpen);if(v==='close'||!r){$('#recModal').hidden=true;recOpen=null;return}
   if(v==='save'){const a=Math.round(parseFloat($('#recAmt').value.replace(',','.'))*100)/100;if(!(a>0)){$('#recAmt').focus();return}
-    putRec({...r,amount:a,note:$('#recNote').value.trim().slice(0,80)});$('#recModal').hidden=true;render();toast('Recurring entry updated')}
+    const ds=recEditDays.slice().sort((x,y)=>x-y);putRec({...r,amount:a,note:$('#recNote').value.trim().slice(0,80),days:ds,day:ds[0]});$('#recModal').hidden=true;render();toast('Recurring entry updated')}
   else if(v==='pause'){const nr={...r,paused:!r.paused};if(r.paused)nr.last=Math.max(r.last,sod(Date.now()));putRec(nr);render();renderRecSheet();toast(r.paused?'Resumed':'Paused. Nothing new will be added until you resume it.')}
   else if(v==='stop'){if(!recStopArm){recStopArm=true;renderRecSheet();return}dropRec(r.id);$('#recModal').hidden=true;toast('Stopped repeating. Past entries stay in your history.')}}
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#newsModal').hidden)newsOk();['recModal','recAdded','fbModal','otherModal','sortModal','entModal','hfModal'].forEach(id=>{const m=$('#'+id);if(m&&!m.hidden)m.hidden=true})});
@@ -1540,7 +1554,7 @@ function showEnt(id){entOpen=id;entDelArm=false;renderEntSheet();$('#entModal').
 function renderEntSheet(){const e=S.entries.find(x=>x.id===entOpen);if(!e){$('#entModal').hidden=true;return}
   const goal=e.type==='save'||e.type==='take',sub=goal?'Goal · '+goalOf(e.goal).name:e.type==='in'?'Money in':catOf(e.cat).name;
   const r=e.rec?recs.find(x=>x.id===e.rec):null,rows=[['When',fullDate(sod(e.ts))+' · '+tmOf(e)]];
-  if(e.rec)rows.push(['Repeats',r?(r.every==='week'?'Every week on '+DAYS[r.day%7]:'Every month on the '+ordinal(r.day||1))+(r.paused?' (paused)':''):'No longer repeating']);
+  if(e.rec)rows.push(['Repeats',r?(r.every==='week'?'Every week on '+recDaysTxt(r):'Every month on the '+recDaysTxt(r))+(r.paused?' (paused)':''):'No longer repeating']);
   if(e.note&&!goal)rows.push(['Note',e.note]);if(goal&&e.note)rows.push(['Note',e.note]);
   $('#entSheet').innerHTML=`<div class="enthead">${entIc(e)}<span class="t"><b id="entT">${esc(entTitle(e))}</b><span>${esc(sub)}</span></span><b class="num entamt${e.type==='in'||e.type==='take'?' in':''}">${esc((e.type==='in'?'+':'')+money(e.type==='in'||e.type==='take'?e.amount:-e.amount))}</b></div>
   <div class="kvs">${rows.map(([a,b])=>`<div class="kv"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>
@@ -1583,6 +1597,13 @@ function hfAct(v,b){const S0=hf;if(!S0)return;
   else if(v==='reset'){S0.a=S0.b=null;S0.short='';S0.type='all';S0.cat='all'}
   else if(v==='apply'){hFrom=S0.a;hTo=S0.a==null?null:(S0.b==null?S0.a:S0.b);hShort=S0.short;hType=S0.type;hCat=S0.cat;$('#hfModal').hidden=true;hDay=null;renderHistory();return}
   renderHf()}
+
+
+/* ---------- repeat day squares ---------- */
+let recEditDays=[];
+function toggleDay(list,d){const has=list.includes(d);if(has&&list.length===1)return list;return has?list.filter(x=>x!==d):list.concat([d])}
+function repGrid(every,days,act){if(every==='week'){const order=[1,2,3,4,5,6,0];return`<div class="rgrid rweek" role="group" aria-label="Days of the week">${order.map(i=>`<button type="button" data-act="${act}" data-v="${i}" aria-pressed="${days.includes(i)}" aria-label="${DAYS[i]}">${DAYS[i][0]}</button>`).join('')}</div>`}
+  return`<div class="rgrid rmonth" role="group" aria-label="Days of the month">${Array.from({length:31},(_,i)=>i+1).map(d=>`<button type="button" data-act="${act}" data-v="${d}" aria-pressed="${days.includes(d)}">${d}</button>`).join('')}</div>${days.some(d=>d>28)?'<p class="note" style="margin:8px 0 0">In shorter months, 29–31 move to the last day.</p>':''}`}
 
 /* ---------- start ---------- */
 render();
