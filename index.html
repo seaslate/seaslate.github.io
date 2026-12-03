@@ -317,6 +317,13 @@ body{-webkit-tap-highlight-color:transparent}
 .cattitle{margin:14px 0 10px;font-size:15px;color:var(--mute);font-weight:600}
 .crow.tap{cursor:pointer;border-radius:10px}.crow.tap:hover{background:var(--bg)}
 @media (prefers-reduced-motion:reduce){.inscard,.insbody,.insinner,.insmini,.inschev{transition:none}}
+.hday{background:var(--soft);border-radius:20px;padding:14px 16px 4px;margin-bottom:12px;box-shadow:0 1px 2px rgb(15 60 55 / .06)}
+.hday .dayh{border:0;padding:0 0 4px;color:var(--mute);align-items:baseline;gap:10px}.hday .dayh>b{color:var(--ink);font-weight:700;font-size:15px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hday .dayh>span{flex:none;white-space:nowrap;font-size:13px}
+.hday .dsub{font-weight:400;color:var(--mute);font-size:13px}.hday .din{color:var(--teal);font-weight:600}
+.hday .ent{border-bottom:0;padding:10px 0;gap:12px;min-height:60px}.hday .swipe+.swipe .ent{border-top:1px solid var(--line)}
+.hday .swipe>.ent{background:var(--soft)}.hday .ent .t b{font-weight:600}
+.eic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none;font-weight:700;font-size:16px}
+.eic svg circle{fill:currentColor;stroke:none}.eic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .addhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px}.addhead h2{margin:0}
 /* currency picker */
 .cpk{display:block;width:100%}#sCurPick,#onbCur{scroll-margin:16px 0 100px}
@@ -782,12 +789,13 @@ function renderHistory(){renderSortCard();const s=$('#hSearch').value.trim().toL
   if(!list.length){$('#hList').innerHTML=`<div class="empty">${S.entries.length?'Nothing matches these filters.':'Your history will show up here once you add something.'}</div>`;return}
   const groups=new Map();for(const e of list){const k=sod(e.ts);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e)}
   const today=sod(Date.now());let h='';
-  for(const [k,es] of groups){const name=k===today?'Today':k===addD(today,-1)?'Yesterday':fd(k,{weekday:'short',day:'numeric',month:'short',year:new Date(k).getFullYear()!==new Date().getFullYear()?'numeric':undefined});
-    const dt=es.reduce((t,e)=>e.type==='out'?t+e.amount:t,0);
-    h+=`<div class="day"><div class="dayh"><span>${esc(name)}</span><span class="num">${dt?esc(money(dt))+' spent':''}</span></div>`+es.map(e=>{
-      if(e.type==='save'||e.type==='take'){const g=goalOf(e.goal);return SW_OPEN(e.id)+`<button class="ent" data-act="goal-show" data-v="${esc(e.goal)}"><span class="dot" style="background:${g.color}"></span><span class="t"><b>${esc((e.type==='save'?'Saved to ':'Taken from ')+g.name)}</b><span>${esc(e.note?e.note+' · ':'')}Goal · ${new Date(e.ts).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}</span></span><span class="a num${e.type==='take'?' in':''}">${esc(money(e.type==='save'?-e.amount:e.amount))}</span></button></div>`}
+  for(const [k,es] of groups){const rel=k===today?'Today':k===addD(today,-1)?'Yesterday':'';const full=fd(k,{weekday:'short',day:'numeric',month:'short',year:new Date(k).getFullYear()!==new Date().getFullYear()?'numeric':undefined});
+    const dt=es.reduce((t,e)=>e.type==='out'?t+e.amount:t,0),di=es.reduce((t,e)=>e.type==='in'?t+e.amount:t,0);
+    const tm=e=>new Date(e.ts).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+    h+=`<div class="day hday"><div class="dayh"><b>${esc(rel||full)}${rel?` <span class="dsub">${esc(full)}</span>`:''}</b><span class="num">${di?`<b class="din">+${esc(money(di))}</b>${dt?' · ':''}`:''}${dt?esc(money(dt))+' spent':''}</span></div>`+es.map(e=>{
+      if(e.type==='save'||e.type==='take'){const g=goalOf(e.goal);return SW_OPEN(e.id)+`<button class="ent" data-act="goal-show" data-v="${esc(e.goal)}">${entIcon(e.type==='save'?'goal':'goaltake',g.color)}<span class="t"><b>${esc((e.type==='save'?'Saved to ':'Taken from ')+g.name)}</b><span>${esc(e.note?e.note+' · ':'')}Goal · ${tm(e)}</span></span><span class="a num${e.type==='take'?' in':''}">${esc(money(e.type==='save'?-e.amount:e.amount))}</span></button></div>`}
       const c=e.type==='in'?{name:'Money in',color:'var(--teal)'}:catOf(e.cat);
-      return SW_OPEN(e.id)+`<button class="ent" data-act="edit" data-v="${esc(e.id)}"><span class="dot" style="background:${c.color}"></span><span class="t"><b>${esc(e.note||c.name)}</b><span>${e.rec?REC_IC:''}${esc(c.name)} · ${new Date(e.ts).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}</span></span><span class="a num${e.type==='in'?' in':''}">${esc(money(e.type==='in'?e.amount:-e.amount))}</span></button></div>`}).join('')+`</div>`}
+      return SW_OPEN(e.id)+`<button class="ent" data-act="edit" data-v="${esc(e.id)}">${entIcon(e.type==='in'?'in':c.name,c.color)}<span class="t"><b>${esc(e.note||c.name)}</b><span>${e.rec?REC_IC:''}${esc(c.name)} · ${tm(e)}</span></span><span class="a num${e.type==='in'?' in':''}">${esc((e.type==='in'?'+':'')+money(e.type==='in'?e.amount:-e.amount))}</span></button></div>`}).join('')+`</div>`}
   $('#hList').innerHTML=h}
 $('#hSearch').addEventListener('input',renderHistory);
 $('#hCat').addEventListener('change',e=>{hCat=e.target.value;renderHistory()});
@@ -1451,6 +1459,38 @@ function renderInsSummary(){const a=sow(Date.now()),b=addD(a,7),by={};let tot=0;
   applyIns(false)}
 function openCatHistory(id){if(flow==='in')return;hType='out';hCat=id;$('#hSearch').value='';go('history')}
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.crow.tap')){e.preventDefault();e.target.click()}});
+
+
+/* ---------- History icons: matched to the category name, first letter otherwise ---------- */
+const EIC={
+  food:'<path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8M7 7h4M17 3c-2 2-2 6 0 8v10"/>',
+  drink:'<path d="M6 8h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM17 9h1.5a2.5 2.5 0 0 1 0 5H17M9 3v2M13 3v2"/>',
+  groceries:'<path d="M4 9h16l-2 11H6zM8 9l3-5M16 9l-3-5"/>',
+  transport:'<rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M8 19l-1 2M16 19l1 2M8.5 13h.01M15.5 13h.01"/>',
+  car:'<path d="M5 16V11l2-5h10l2 5v5M3 16h18M7 19v-3M17 19v-3M7.5 13h.01M16.5 13h.01"/>',
+  shopping:'<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/>',
+  fun:'<path d="M5 4h14v6a7 7 0 0 1-14 0zM9 21h6M12 17v4"/>',
+  bills:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',
+  home:'<path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/>',
+  health:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  gift:'<path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/>',
+  study:'<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>',
+  travel:'<path d="M3 13l18-6-6 14-3-6zM12 15l3-3"/>',
+  phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/>',
+  other:'<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>',
+  in:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+  goal:'<path d="M6 21V4M6 4h11l-2.5 4L17 12H6"/>',
+  goaltake:'<path d="M6 21V4M6 4h11l-2.5 4L17 12H6M14 18l3 3 3-3"/>'};
+const EIC_WORDS=[['food','food eat meal lunch dinner breakfast restaurant snack 吃 餐 飯'],['drink','coffee tea drink cafe boba bubble 飲 茶 咖啡'],['groceries','grocery groceries supermarket market 超市'],
+  ['transport','transport mrt bus train metro taxi uber ride commute 捷運 公車 交通'],['car','car gas fuel parking 油 停車'],['shopping','shopping shop clothes clothing fashion 買 購物'],
+  ['fun','fun entertainment game games movie movies cinema hobby 娛樂 電影'],['bills','bill bills utilities utility subscription subscriptions 帳單'],['home','rent home house housing 房租'],
+  ['health','health gym doctor medicine pharmacy sport sports fitness 醫 健身'],['gift','gift gifts present presents 禮'],['study','school study books book education tuition class 學 書'],
+  ['travel','travel trip holiday flight flights hotel 旅'],['phone','phone mobile internet data 手機 電話'],['other','other misc 其他']];
+function entIcon(name,color){const k=String(name||'').toLowerCase();let key=EIC[k]?k:null;
+  if(!key)for(const [ic,words] of EIC_WORDS){if(words.split(' ').some(w=>w&&(k===w||k.split(/[\s/&,-]+/).includes(w)||(/[^\x00-\x7f]/.test(w)&&k.includes(w))))){key=ic;break}}
+  const bg=`background:color-mix(in srgb,${color} 16%,var(--soft));color:${color}`;
+  return key?`<span class="eic" style="${bg}" aria-hidden="true"><svg viewBox="0 0 24 24">${EIC[key]}</svg></span>`
+    :`<span class="eic" style="${bg}" aria-hidden="true">${esc((String(name||'?').trim()[0]||'?').toUpperCase())}</span>`}
 
 /* ---------- start ---------- */
 render();

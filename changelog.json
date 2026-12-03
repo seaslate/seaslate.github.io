@@ -2,6 +2,15 @@
   "repo": "seaslate/seaslate.github.io",
   "versions": [
     {
+      "v": "1.9",
+      "date": "2026-12-03",
+      "commit": null,
+      "match": "1.9 ",
+      "user": [
+        "History redesigned: each day in its own card, with category icons"
+      ]
+    },
+    {
       "v": "1.8",
       "date": "2026-12-03",
       "commit": null,
