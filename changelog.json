@@ -1,173 +1,185 @@
 {
-  "repo": "seaslate/seaslate.github.io",
-  "versions": [
-    {
-      "v": "1.14",
-      "date": "2026-12-04",
-      "commit": null,
-      "match": "1.14 ",
-      "user": [
-        "New category button opens a sheet with name, colour and a live preview",
-        "Adding a category from the Add screen selects it straight away"
-      ]
-    },
-    {
-      "v": "1.13",
-      "date": "2026-12-04",
-      "commit": null,
-      "match": "1.13 ",
-      "user": [
-        "Limits can count only the days you choose",
-        "Simpler limit hints: just what's left or over",
-        "A small sign in History on entries that don't count toward a limit"
-      ],
-      "admin": "Security rules: limits can store their days"
-    },
-    {
-      "v": "1.12",
-      "date": "2026-12-03",
-      "commit": null,
-      "match": "1.12 ",
-      "shown": true,
-      "user": [
-        "Goals tab renamed to Plans",
-        "Spending limits per category, weekly or monthly, with suggestions from your usual spending",
-        "On-track tick on each limit bar",
-        "What's left shown on the Add screen",
-        "End-of-week offer to move unspent money to a goal"
-      ],
-      "admin": "Security rules: new limits collection (accounts only); privacy policy mentions limits"
-    },
-    {
-      "v": "1.11",
-      "date": "2026-12-03",
-      "commit": null,
-      "match": "1.11 ",
-      "user": [
-        "Pick repeat days with squares: several weekdays, or several days of the month",
-        "Change the repeat days later in Profile → Recurring"
-      ],
-      "admin": "Security rules: recurring entries can store several days"
-    },
-    {
-      "v": "1.10",
-      "date": "2026-12-03",
-      "commit": null,
-      "match": "1.10 ",
-      "shown": true,
-      "user": [
-        "Simpler History: just name and amount per entry",
-        "Tap an entry for its details, tap a day to open it",
-        "Date and period picker, with type and category filters"
-      ]
-    },
-    {
-      "v": "1.9",
-      "date": "2026-12-03",
-      "commit": null,
-      "user": [
-        "History redesigned: each day in its own card, with category icons"
-      ],
-      "match": "1.9 "
-    },
-    {
-      "v": "1.8",
-      "date": "2026-12-03",
-      "commit": null,
-      "shown": true,
-      "user": [
-        "Calmer overview: charts fold away into a Charts card",
-        "New donut chart, shown first",
-        "Tap a slice or category to see its entries"
-      ],
-      "admin": "Feedback text now says \"our developer\" instead of a name",
-      "match": "1.8 "
-    },
-    {
-      "v": "1.7",
-      "date": "2026-12-03",
-      "commit": "83fa339",
-      "shown": true,
-      "user": [
-        "Entries without a category go to Other",
-        "Sort this week's Other entries from History",
-        "What's new popup after updates"
-      ],
-      "admin": "Update log with version downloads on the admin page"
-    },
-    {
-      "v": "1.6",
-      "date": "2026-12-03",
-      "commit": "33509c3",
-      "shown": true,
-      "user": [
-        "Recurring entries, weekly or monthly",
-        "Send feedback in the app"
-      ],
-      "admin": "Admin page, activity summaries, new security rules, privacy policy update"
-    },
-    {
-      "v": "1.5",
-      "date": "2026-12-03",
-      "commit": "dbd3da5",
-      "user": [
-        "Install as an app",
-        "Dark mode setting",
-        "Swipe to delete in History"
-      ]
-    },
-    {
-      "v": "1.4",
-      "date": "2026-12-03",
-      "commit": "65ac638",
-      "user": [
-        "New Add screen with a teal top",
-        "Labelled weekly bar, showing the amount over when overspent",
-        "Same light colours on phones in dark mode"
-      ]
-    },
-    {
-      "v": "1.3",
-      "date": "2026-12-02",
-      "commit": "10021c9",
-      "user": [
-        "Privacy policy",
-        "First-run setup, which you can run again",
-        "Download your data",
-        "Currency search",
-        "Close button on Add"
-      ]
-    },
-    {
-      "v": "1.2",
-      "date": "2026-12-02",
-      "commit": "bf5caa2",
-      "user": [
-        "Ask before adding guest data to an account",
-        "Category colours",
-        "Week days on the overview, tap a day to see it",
-        "Money in view",
-        "SeaSlate-style dropdowns and spacing"
-      ]
-    },
-    {
-      "v": "1.1",
-      "date": "2026-12-02",
-      "commit": "7affff4",
-      "user": [
-        "Savings goals",
-        "Profile page",
-        "Loading screen",
-        "Removing categories fixed"
-      ]
-    },
-    {
-      "v": "1.0",
-      "date": "2026-12-02",
-      "commit": "bf1b628",
-      "user": [
-        "First release: log spending and money in, weekly overview with charts, history, your own categories, accounts and guest mode"
-      ]
-    }
-  ]
+ "repo": "seaslate/seaslate.github.io",
+ "versions": [
+  {
+   "v": "1.15",
+   "date": "2026-12-04",
+   "commit": null,
+   "match": "1.15 ",
+   "user": [
+    "Tap a category to open its own page: total, share of spending, 6-week bars, usual week, most often, biggest, busiest day, and every entry",
+    "Pick any day or period on a category page",
+    "Category icons fill with water up to their share of the month",
+    "Tapping a category on the Overview opens its page"
+   ]
+  },
+  {
+   "v": "1.14",
+   "date": "2026-12-04",
+   "commit": null,
+   "match": "1.14 ",
+   "user": [
+    "New category button opens a sheet with name, colour and a live preview",
+    "Adding a category from the Add screen selects it straight away"
+   ]
+  },
+  {
+   "v": "1.13",
+   "date": "2026-12-04",
+   "commit": null,
+   "match": "1.13 ",
+   "user": [
+    "Limits can count only the days you choose",
+    "Simpler limit hints: just what's left or over",
+    "A small sign in History on entries that don't count toward a limit"
+   ],
+   "admin": "Security rules: limits can store their days"
+  },
+  {
+   "v": "1.12",
+   "date": "2026-12-03",
+   "commit": null,
+   "match": "1.12 ",
+   "shown": true,
+   "user": [
+    "Goals tab renamed to Plans",
+    "Spending limits per category, weekly or monthly, with suggestions from your usual spending",
+    "On-track tick on each limit bar",
+    "What's left shown on the Add screen",
+    "End-of-week offer to move unspent money to a goal"
+   ],
+   "admin": "Security rules: new limits collection (accounts only); privacy policy mentions limits"
+  },
+  {
+   "v": "1.11",
+   "date": "2026-12-03",
+   "commit": null,
+   "match": "1.11 ",
+   "user": [
+    "Pick repeat days with squares: several weekdays, or several days of the month",
+    "Change the repeat days later in Profile → Recurring"
+   ],
+   "admin": "Security rules: recurring entries can store several days"
+  },
+  {
+   "v": "1.10",
+   "date": "2026-12-03",
+   "commit": null,
+   "match": "1.10 ",
+   "shown": true,
+   "user": [
+    "Simpler History: just name and amount per entry",
+    "Tap an entry for its details, tap a day to open it",
+    "Date and period picker, with type and category filters"
+   ]
+  },
+  {
+   "v": "1.9",
+   "date": "2026-12-03",
+   "commit": null,
+   "user": [
+    "History redesigned: each day in its own card, with category icons"
+   ],
+   "match": "1.9 "
+  },
+  {
+   "v": "1.8",
+   "date": "2026-12-03",
+   "commit": null,
+   "shown": true,
+   "user": [
+    "Calmer overview: charts fold away into a Charts card",
+    "New donut chart, shown first",
+    "Tap a slice or category to see its entries"
+   ],
+   "admin": "Feedback text now says \"our developer\" instead of a name",
+   "match": "1.8 "
+  },
+  {
+   "v": "1.7",
+   "date": "2026-12-03",
+   "commit": "83fa339",
+   "shown": true,
+   "user": [
+    "Entries without a category go to Other",
+    "Sort this week's Other entries from History",
+    "What's new popup after updates"
+   ],
+   "admin": "Update log with version downloads on the admin page"
+  },
+  {
+   "v": "1.6",
+   "date": "2026-12-03",
+   "commit": "33509c3",
+   "shown": true,
+   "user": [
+    "Recurring entries, weekly or monthly",
+    "Send feedback in the app"
+   ],
+   "admin": "Admin page, activity summaries, new security rules, privacy policy update"
+  },
+  {
+   "v": "1.5",
+   "date": "2026-12-03",
+   "commit": "dbd3da5",
+   "user": [
+    "Install as an app",
+    "Dark mode setting",
+    "Swipe to delete in History"
+   ]
+  },
+  {
+   "v": "1.4",
+   "date": "2026-12-03",
+   "commit": "65ac638",
+   "user": [
+    "New Add screen with a teal top",
+    "Labelled weekly bar, showing the amount over when overspent",
+    "Same light colours on phones in dark mode"
+   ]
+  },
+  {
+   "v": "1.3",
+   "date": "2026-12-02",
+   "commit": "10021c9",
+   "user": [
+    "Privacy policy",
+    "First-run setup, which you can run again",
+    "Download your data",
+    "Currency search",
+    "Close button on Add"
+   ]
+  },
+  {
+   "v": "1.2",
+   "date": "2026-12-02",
+   "commit": "bf5caa2",
+   "user": [
+    "Ask before adding guest data to an account",
+    "Category colours",
+    "Week days on the overview, tap a day to see it",
+    "Money in view",
+    "SeaSlate-style dropdowns and spacing"
+   ]
+  },
+  {
+   "v": "1.1",
+   "date": "2026-12-02",
+   "commit": "7affff4",
+   "user": [
+    "Savings goals",
+    "Profile page",
+    "Loading screen",
+    "Removing categories fixed"
+   ]
+  },
+  {
+   "v": "1.0",
+   "date": "2026-12-02",
+   "commit": "bf1b628",
+   "user": [
+    "First release: log spending and money in, weekly overview with charts, history, your own categories, accounts and guest mode"
+   ]
+  }
+ ]
 }

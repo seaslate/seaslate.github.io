@@ -322,6 +322,21 @@ body{-webkit-tap-highlight-color:transparent}
 .hday .dsub{font-weight:400;color:var(--mute);font-size:13px}.hday .din{color:var(--teal);font-weight:600}
 .hday .ent{border-bottom:0;padding:10px 0;gap:12px;min-height:60px}.hday .swipe+.swipe .ent{border-top:1px solid var(--line)}
 .hday .swipe>.ent{background:var(--soft)}.hday .ent .t b{font-weight:600}
+.crowc{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.crowc .ct{flex:1;min-width:0}.crowc .ct b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.crowc .ct span{font-size:13px;color:var(--mute)}
+.crowc .chev{color:var(--teal);font-weight:600;font-size:20px;margin-left:2px}
+.eic.fill{position:relative;overflow:hidden;isolation:isolate}
+.eic .wfill{position:absolute;left:0;bottom:0;width:80px;height:100%;stroke:none!important;fill:currentColor;opacity:.26;z-index:-1;transition:transform .6s}
+.cphero{position:relative;overflow:hidden;isolation:isolate;color:#fff;border-radius:24px;padding:18px 18px 16px}
+.cphero .waves path{fill:#fff}
+.cptop{display:flex;justify-content:space-between;align-items:center;gap:10px}.cptop>span{opacity:.88;font-size:14px}
+.cppill{display:inline-flex;align-items:center;gap:6px;background:rgb(255 255 255/.18);border:0;color:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.cppill svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.cpamt{font-size:40px;font-weight:700;margin:6px 0 2px;line-height:1.1}.cpsub{opacity:.88;font-size:14px}
+.cpbars{display:flex;align-items:flex-end;gap:6px;height:56px;margin-top:14px}.cpbars i{flex:1;background:rgb(255 255 255/.35);border-radius:5px 5px 2px 2px;min-height:3px}.cpbars i.now{background:rgb(255 255 255/.92)}
+.cpbl{display:flex;justify-content:space-between;font-size:11px;opacity:.8;margin-top:4px}
+.cpstats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cpstats .card{padding:12px 14px;margin:0}.cpstats span{font-size:12px;color:var(--mute)}.cpstats b{display:block;font-weight:600;font-size:15px;margin-top:2px;overflow-wrap:anywhere}
+#catPage{display:flex;flex-direction:column;gap:12px}#catPage[hidden]{display:none}#catPage .hday{margin:0}
 .eic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none;font-weight:700;font-size:16px}
 .eic svg circle{fill:currentColor;stroke:none}.eic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .htop{display:flex;gap:8px;margin:0 0 12px}.htop .txt{flex:1;min-width:0}
@@ -546,6 +561,7 @@ body{-webkit-tap-highlight-color:transparent}
     <div class="card" id="catsCard"><div class="sechead"><h2>Your categories</h2><button class="linkbtn" data-act="cat-edit" id="catEditBtn">Edit</button></div><div id="catList"></div>
       <button type="button" class="secbtn newcatbtn" data-act="cat-new">+ New category</button>
     </div>
+    <div id="catPage" hidden></div>
   </section>
 
   <!-- GOALS -->
@@ -673,7 +689,7 @@ const DEF={cats:[{id:'food',name:'Food',color:'#0f766e'},{id:'transport',name:'T
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 let S={settings:JSON.parse(JSON.stringify(DEF)),entries:[],goals:[],limits:[]};
 let selDay=null;
-let catEdit=false,catColor=null,flow='out';
+let catEdit=false,catColor=null,flow='out',catPage=null,cpA=null,cpB=null,cpShort='This month';
 let gOpen=null,gMode=null,gEdit=null,gColor='#0f766e',gArm=null,gDelArm=false;
 let gotLim=false,aRepDays=[],aRepTouched=false,recs=[],gotRec=false,recSynced=null,aRep='once',recOpen=null,recStopArm=false,fbType='idea',profWrote={};
 let F=null,user=null,loaded=false,authMode='login',formKind='signin',mergeFrom=null,logoutArm=false,unsubs=[],view='overview',period='week',weekOff=0,ctype='donut',hType='all',hCat='all',editing=null,aType='out',aCat=null,newColor=PAL[1],delArm=false,catArm=null,chart=null,aDay=0,aPick=false,calM=0;
@@ -848,14 +864,14 @@ $('#addForm').addEventListener('submit',e=>{e.preventDefault();const a=Math.roun
 $('#hSearch').addEventListener('input',renderHistory);
 
 /* ---------- categories & settings ---------- */
-function renderCats(){const ms=som(Date.now());$('#catEditBtn').textContent=catEdit?'Done':'Edit';
+function renderCats(){const ms=som(Date.now());$('#catEditBtn').textContent=catEdit?'Done':'Edit';const mTot=S.entries.reduce((t,e)=>e.type==='out'&&e.ts>=ms?t+e.amount:t,0);
   const vis=S.settings.cats.filter(c=>!c.hidden);
   $('#catList').innerHTML=vis.length?vis.map(c=>{const m=S.entries.reduce((t,e)=>e.type==='out'&&e.cat===c.id&&e.ts>=ms?t+e.amount:t,0);
-    if(!catEdit)return`<div class="cat"><span class="dot big" style="background:${c.color}"></span><span class="cname">${esc(c.name)}</span><small class="num">${esc(money(m))} this month</small></div>`;
+    if(!catEdit){const p=mTot?Math.round(m/mTot*100):0;return`<button type="button" class="crowc" data-act="cat-page" data-v="${esc(c.id)}" aria-label="Open ${esc(c.name)}">${fillIcon(c,p)}<span class="ct"><b>${esc(c.name)}</b><span>${p}% of this month</span></span><b class="num">${esc(money(m))}</b><span class="chev" aria-hidden="true">›</span></button>`}
     return`<div class="cat"><button class="dotbtn" data-act="cat-color" data-v="${esc(c.id)}" style="background:${c.color}" aria-label="Change colour of ${esc(c.name)}" aria-expanded="${catColor===c.id}"></button><input value="${esc(c.name)}" data-cat="${esc(c.id)}" maxlength="24" aria-label="Category name"><button class="ghostbtn danger" data-act="catdel" data-v="${esc(c.id)}">${catArm===c.id?'Remove?':'Remove'}</button></div>`+
       (catColor===c.id?`<div class="catsw">${PAL.map(p=>`<button type="button" data-act="cat-setcolor" data-v="${esc(c.id)}" data-c="${p}" style="background:${p}" aria-label="Colour ${p}" aria-pressed="${p===c.color}"></button>`).join('')}</div>`:'')}).join(''):'<div class="empty">No categories yet. Add one below.</div>';
   $('#cSw').innerHTML=PAL.map(p=>`<button type="button" data-act="sw" data-v="${p}" style="background:${p}" aria-label="Colour ${p}" aria-pressed="${p===newColor}"></button>`).join('');
-  renderAccount()}
+  renderAccount();renderCatPage()}
 function initial(){const n=(user&&(user.displayName||user.email))||'';return isGuest()||!n?'G':n.trim()[0].toUpperCase()}
 function renderProfile(){if(!user)return;const g=isGuest();renderRecList();$('#fbRow').hidden=g;
   $('#pAv').textContent=initial();
@@ -984,7 +1000,7 @@ document.addEventListener('click',ev=>{if(!ev.target.closest('.dd'))document.que
 ['#sWs','#gfMonth','#gfYear'].forEach(s=>enhanceSelect($(s)));
 
 /* ---------- shell ---------- */
-function go(v){if(v==='add'&&view!=='add')addBack=view;view=v;logoutArm=false;if(v!=='cats'){catArm=null;catEdit=false;catColor=null}if(v!=='profile')delReset();if(v!=='goals'){gArm=null;gDelArm=false}for(const k of['overview','add','history','cats','profile','goals'])$('#v-'+k).hidden=k!==v;
+function go(v){if(v==='add'&&view!=='add')addBack=view;view=v;catPage=null;logoutArm=false;if(v!=='cats'){catArm=null;catEdit=false;catColor=null}if(v!=='profile')delReset();if(v!=='goals'){gArm=null;gDelArm=false}for(const k of['overview','add','history','cats','profile','goals'])$('#v-'+k).hidden=k!==v;
   $('#avBtn').setAttribute('aria-current',v==='profile');
   document.querySelectorAll('nav [data-act=nav]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));window.scrollTo(0,0);render()}
 function render(){if(view==='overview')renderOverview();else if(view==='add')renderAdd();else if(view==='history')renderHistory();else if(view==='profile')renderProfile();else if(view==='goals')renderGoals();else renderCats()}
@@ -1001,6 +1017,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='period'){period=v;renderOverview()}
   else if(a==='ins-toggle'){toggleIns()}
   else if(a==='cat-hist'){openCatHistory(v)}
+  else if(a==='cat-page'){openCatPage(v)}
+  else if(a==='cat-back'){catPage=null;renderCats();window.scrollTo(0,0)}
+  else if(a==='cat-range'){openHf('cat')}
   else if(a==='ctype'){ctype=v;try{localStorage.setItem('seaslate-ctype',v)}catch(_){}renderOverview()}
   else if(a==='atype'){aType=v;renderAdd()}
   else if(a==='acat'){aCat=v;renderAdd()}
@@ -1529,7 +1548,35 @@ function renderInsSummary(){const a=sow(Date.now()),b=addD(a,7),by={};let tot=0;
   $('#insMini').innerHTML=miniDonut(rows,tot);
   $('#insSum').textContent=rows.length?rows[0].name+' was '+Math.round(rows[0].v/tot*100)+'% of this week':'Nothing spent this week yet';
   applyIns(false)}
-function openCatHistory(id){if(flow==='in')return;hType='out';hCat=id;hDay=null;$('#hSearch').value='';go('history')}
+function openCatHistory(id){if(flow==='in')return;openCatPage(id)}
+function openCatPage(id){go('cats');catPage=id;cpA=som(Date.now());cpB=sod(Date.now());cpShort='This month';renderCats();window.scrollTo(0,0)}
+function fillIcon(c,p){const h=p>0?Math.round(10+p*.8):0,y=40-h*.4;const base=entIcon(c.name,c.color);
+  const w=h?`<svg class="wfill" viewBox="0 0 80 40" preserveAspectRatio="none" aria-hidden="true"><path class="slide t1" d="M0 ${y} Q5 ${y-2.5} 10 ${y} T20 ${y} T30 ${y} T40 ${y} T50 ${y} T60 ${y} T70 ${y} T80 ${y} V40 H0Z"/></svg>`:'';
+  return base.replace('<span class="eic"','<span class="eic fill"').replace(/<\/span>$/,w+'</span>')}
+const DAYS_PL=['Sundays','Mondays','Tuesdays','Wednesdays','Thursdays','Fridays','Saturdays'];
+function cpLabel(){if(cpA==null)return'All time';if(cpShort)return cpShort;const o={day:'numeric',month:'short'};return cpA===cpB?fd(cpA,o):fd(cpA,o)+' – '+fd(cpB,o)}
+function renderCatPage(){const box=$('#catPage');if(!box)return;if(catPage==null||view!=='cats'){box.hidden=true;box.innerHTML='';return}
+  $('#guestCats').hidden=true;$('#catsCard').hidden=true;box.hidden=false;
+  const c=catOf(catPage),col=c.color||'#0f766e',a=cpA==null?-Infinity:cpA,b=cpB==null?Infinity:addD(cpB,1);
+  const all=S.entries.filter(e=>e.type==='out'&&e.cat===catPage),list=all.filter(e=>e.ts>=a&&e.ts<b).sort((x,y)=>y.ts-x.ts);
+  const tot=list.reduce((t,e)=>t+e.amount,0),allOut=S.entries.reduce((t,e)=>e.type==='out'&&e.ts>=a&&e.ts<b?t+e.amount:t,0),share=allOut?Math.round(tot/allOut*100):0;
+  const w0=sow(Date.now()),wk=[];for(let i=5;i>=0;i--){const s0=addD(w0,-7*i);wk.push(spentIn(catPage,s0,addD(s0,7)))}const wmax=Math.max(...wk);
+  const bars=wmax>0?`<div class="cpbars" aria-label="Spending in ${esc(c.name)} for the last 6 weeks">${wk.map((v,i)=>`<i class="${i===5?'now':''}" style="height:${Math.max(4,v/wmax*100)}%" title="${esc(money(v))}"></i>`).join('')}</div><div class="cpbl"><span>6 weeks ago</span><span>This week</span></div>`:'';
+  const stats=[];
+  if(all.length){const first=Math.min(...all.map(e=>e.ts)),start=Math.max(sow(first),addD(w0,-56)),weeks=Math.round((w0-start)/864e5/7);
+    if(weeks>=2){const sum=all.reduce((t,e)=>e.ts>=start&&e.ts<w0?t+e.amount:t,0);stats.push(['Usually',money(Math.round(sum/weeks))+' a week'])}}
+  {const m=new Map();for(const e of list){const k=(e.note||'').trim().toLowerCase();if(!k)continue;const x=m.get(k)||{n:0,t:e.note.trim()};x.n++;m.set(k,x)}
+    const top=[...m.values()].sort((x,y)=>y.n-x.n)[0];if(top&&top.n>=2)stats.push(['Most often',top.t+' ×'+top.n])}
+  if(list.length){const big=list.reduce((x,y)=>y.amount>x.amount?y:x);stats.push(['Biggest',(big.note||c.name)+' · '+money(big.amount)])}
+  if(list.length>=4){const d=[0,0,0,0,0,0,0];for(const e of list)d[new Date(e.ts).getDay()]+=e.amount;const i=d.indexOf(Math.max(...d));stats.push(['Busiest day',DAYS_PL[i]])}
+  const groups=new Map();for(const e of list){const k=sod(e.ts);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e)}
+  let days='';for(const [k,es] of groups)days+=`<div class="day hday"><div class="dayh"><b>${esc(dayName(k))}</b></div>${es.map(e=>entRow(e,false)).join('')}</div>`;
+  box.innerHTML=`<div class="addhead"><h2 style="font-size:20px">${esc(c.name)}</h2><button type="button" class="xbtn" data-act="cat-back" aria-label="Back to categories"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+  <div class="cphero" style="background:color-mix(in srgb,${col} 86%,#06201d)"><svg class="waves" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><g class="bob b1"><path class="slide s1" d="M0 68 Q50.0 54 100.0 68 T200 68 T300 68 T400 68 T500 68 T600 68 T700 68 T800 68 V140 H0Z" opacity=".10"/></g><g class="bob b2"><path class="slide s2" d="M0 90 Q40.0 80 80.0 90 T160 90 T240 90 T320 90 T400 90 T480 90 T560 90 T640 90 T720 90 T800 90 V140 H0Z" opacity=".12"/></g></svg>
+  <div class="cptop"><span>${cpA==null?'All time':'Spent'}</span><button type="button" class="cppill" data-act="cat-range"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>${esc(cpLabel())}</button></div>
+  <div class="cpamt num">${esc(money(tot))}</div><div class="cpsub">${list.length} ${list.length===1?'purchase':'purchases'}${allOut?' · '+share+'% of your spending':''}</div>${bars}</div>
+  ${stats.length?`<div class="cpstats">${stats.map(([x,y])=>`<div class="card"><span>${esc(x)}</span><b>${esc(y)}</b></div>`).join('')}</div>`:''}
+  ${days||'<div class="empty">Nothing in '+esc(c.name)+' for these dates.</div>'}`}
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.crow.tap')){e.preventDefault();e.target.click()}});
 
 
@@ -1619,7 +1666,7 @@ function entAct(a){const e=S.entries.find(x=>x.id===entOpen);if(!e){$('#entModal
   else if(a==='ent-del'){if(!entDelArm){entDelArm=true;renderEntSheet();return}$('#entModal').hidden=true;dropEntry(e.id);toast('Deleted “'+entTitle(e)+'”',()=>putEntry(e))}}
 
 /* date + filter sheet */
-function openHf(){const t=sod(Date.now());hf={mode:hFrom!=null&&hFrom!==hTo?'range':'day',a:hFrom,b:hTo,short:hShort,month:som(hFrom!=null?hFrom:t),type:hType,cat:hCat};renderHf();$('#hfModal').hidden=false}
+function openHf(ctx){const t=sod(Date.now());if(ctx==='cat'){hf={ctx:'cat',mode:cpA!=null&&cpA!==cpB?'range':'day',a:cpA,b:cpB,short:cpShort,month:som(cpB!=null?cpB:t),type:'out',cat:'all'}}else hf={mode:hFrom!=null&&hFrom!==hTo?'range':'day',a:hFrom,b:hTo,short:hShort,month:som(hFrom!=null?hFrom:t),type:hType,cat:hCat};renderHf();$('#hfModal').hidden=false}
 function hfShortcuts(){const t=sod(Date.now()),w=sow(Date.now());const m=som(t);
   return[['Today',t,t],['This week',w,addD(w,6)],['Last week',addD(w,-7),addD(w,-1)],['This month',m,addD(som(addD(m,32)),-1)],['Last 30 days',addD(t,-29),t]]}
 function renderHf(){const S0=hf,m=new Date(S0.month),y=m.getFullYear(),mo=m.getMonth(),dim=new Date(y,mo+1,0).getDate(),ws=S.settings.ws,lead=(new Date(y,mo,1).getDay()-ws+7)%7,t=sod(Date.now());
@@ -1634,8 +1681,8 @@ function renderHf(){const S0=hf,m=new Date(S0.month),y=m.getFullYear(),mo=m.getM
   <div class="hfmon"><button type="button" data-act="hf" data-v="mon" data-d="-1" aria-label="Previous month">‹</button><b>${esc(fd(S0.month,{month:'long',year:'numeric'}))}</b><button type="button" data-act="hf" data-v="mon" data-d="1" aria-label="Next month"${som(t)<=S0.month?' disabled':''}>›</button></div>
   <div class="hfgrid">${cells}</div>
   <p class="note" style="margin:0">${S0.mode==='range'?'Tap a start day, then an end day.':'Tap a day.'}</p>
-  <p class="hflbl">Type</p><div class="seg hfseg"><button type="button" data-act="hf" data-v="type" data-t="all" aria-pressed="${S0.type==='all'}">All</button><button type="button" data-act="hf" data-v="type" data-t="out" aria-pressed="${S0.type==='out'}">Spent</button><button type="button" data-act="hf" data-v="type" data-t="in" aria-pressed="${S0.type==='in'}">Money in</button></div>
-  ${S0.type==='in'?'':`<p class="hflbl">Category</p><div class="hfchips"><button type="button" data-act="hf" data-v="cat" data-c="all" aria-pressed="${S0.cat==='all'}">All</button>${cats.map(c=>`<button type="button" data-act="hf" data-v="cat" data-c="${esc(c.id)}" aria-pressed="${S0.cat===c.id}"><i style="background:${esc(c.color)}"></i>${esc(c.name)}</button>`).join('')}</div>`}
+  ${S0.ctx==='cat'?'':`<p class="hflbl">Type</p><div class="seg hfseg"><button type="button" data-act="hf" data-v="type" data-t="all" aria-pressed="${S0.type==='all'}">All</button><button type="button" data-act="hf" data-v="type" data-t="out" aria-pressed="${S0.type==='out'}">Spent</button><button type="button" data-act="hf" data-v="type" data-t="in" aria-pressed="${S0.type==='in'}">Money in</button></div>
+  ${S0.type==='in'?'':`<p class="hflbl">Category</p><div class="hfchips"><button type="button" data-act="hf" data-v="cat" data-c="all" aria-pressed="${S0.cat==='all'}">All</button>${cats.map(c=>`<button type="button" data-act="hf" data-v="cat" data-c="${esc(c.id)}" aria-pressed="${S0.cat===c.id}"><i style="background:${esc(c.color)}"></i>${esc(c.name)}</button>`).join('')}</div>`}`}
   <div class="recbtns"><button type="button" class="secbtn" data-act="hf" data-v="reset">Reset</button><button type="button" class="primary" data-act="hf" data-v="apply" style="margin:0">${esc(lbl)}</button></div>`}
 function hfAct(v,b){const S0=hf;if(!S0)return;
   if(v==='close'){$('#hfModal').hidden=true;return}
@@ -1647,6 +1694,7 @@ function hfAct(v,b){const S0=hf;if(!S0)return;
   else if(v==='type'){S0.type=b.dataset.t;if(S0.type==='in')S0.cat='all'}
   else if(v==='cat'){S0.cat=b.dataset.c}
   else if(v==='reset'){S0.a=S0.b=null;S0.short='';S0.type='all';S0.cat='all'}
+  else if(v==='apply'&&S0.ctx==='cat'){cpA=S0.a;cpB=S0.a==null?null:(S0.b==null?S0.a:S0.b);cpShort=S0.short;$('#hfModal').hidden=true;renderCats();return}
   else if(v==='apply'){hFrom=S0.a;hTo=S0.a==null?null:(S0.b==null?S0.a:S0.b);hShort=S0.short;hType=S0.type;hCat=S0.cat;$('#hfModal').hidden=true;hDay=null;renderHistory();return}
   renderHf()}
 
