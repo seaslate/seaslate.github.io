@@ -2,6 +2,21 @@
  "repo": "seaslate/seaslate.github.io",
  "versions": [
   {
+   "v": "1.23",
+   "date": "2026-12-04",
+   "commit": null,
+   "match": "1.23 ",
+   "user": [
+    "Plans: limits and goals are now big water shapes that fill as you spend or save",
+    "Going over a limit turns its shape soft sand",
+    "Tap a goal for Add money, Take out and More",
+    "A reached goal fills up and says You made it, with Mark as done or Keep saving",
+    "Finished goals sit in a small Done list",
+    "The Overview goal is in its own colour and fills with water",
+    "Reaching a goal brings a bigger wave in its colour"
+   ]
+  },
+  {
    "v": "1.22",
    "date": "2026-12-04",
    "commit": null,
