@@ -378,6 +378,8 @@ body{-webkit-tap-highlight-color:transparent}
 .limnote .ldot{width:10px;height:10px;border-radius:50%;flex:none}.limnote .lnt{flex:1;font-size:15px}.limnote .lgo{color:var(--teal);font-weight:600;font-size:20px}
 .revsheet{gap:12px;text-align:center}.revic{justify-self:center;width:56px;height:56px;border-radius:18px;background:var(--tealsoft);display:grid;place-items:center}
 .revic svg{width:28px;height:28px;fill:none;stroke:var(--teal);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.newcatbtn{width:100%;margin-top:14px}
+.catsheet{gap:14px}.catprev{display:flex;align-items:center;gap:12px;justify-content:center;padding:14px;background:var(--bg);border-radius:16px}
 .addhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px}.addhead h2{margin:0}
 /* currency picker */
 .cpk{display:block;width:100%}#sCurPick,#onbCur{scroll-margin:16px 0 100px}
@@ -542,11 +544,7 @@ body{-webkit-tap-highlight-color:transparent}
       <p style="margin:0 0 16px">Create a free account to add, rename and colour your own categories. Creating an account keeps everything you've logged as a guest.</p>
       <div class="ctarow"><button class="primary" data-act="upgrade">Create an account</button><button class="secbtn" data-act="upgrade-login">Log in</button></div></div>
     <div class="card" id="catsCard"><div class="sechead"><h2>Your categories</h2><button class="linkbtn" data-act="cat-edit" id="catEditBtn">Edit</button></div><div id="catList"></div>
-      <form id="catForm" style="margin-top:16px" autocomplete="off">
-        <input class="txt" id="cName" maxlength="24" placeholder="New category name" aria-label="New category name">
-        <div class="sw" id="cSw"></div>
-        <button class="primary" type="submit">Add category</button>
-      </form>
+      <button type="button" class="secbtn newcatbtn" data-act="cat-new">+ New category</button>
     </div>
   </section>
 
@@ -654,6 +652,13 @@ body{-webkit-tap-highlight-color:transparent}
 <div class="modal" id="hfModal" role="dialog" aria-modal="true" aria-labelledby="hfT" hidden><div class="sheet hfsheet" id="hfSheet"></div></div>
 <div class="modal" id="limModal" role="dialog" aria-modal="true" aria-labelledby="limT" hidden><div class="sheet limsheet" id="limSheet"></div></div>
 <div class="modal" id="revModal" role="dialog" aria-modal="true" aria-labelledby="revT" hidden><div class="sheet revsheet"><div class="revic"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div><h2 id="revT"></h2><p id="revTxt" style="color:var(--mute)"></p><div id="revGoals"></div><button type="button" class="primary" id="revGo" data-act="rev" data-v="move" style="margin:0"></button><button type="button" class="ghostbtn" data-act="rev" data-v="keep" style="justify-self:center">Keep it</button></div></div>
+<div class="modal" id="catModal" role="dialog" aria-modal="true" aria-labelledby="catT" hidden><form class="sheet catsheet" id="catForm" autocomplete="off">
+  <div class="onbtop"><h2 id="catT">New category</h2><button type="button" class="xbtn" data-act="cat-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="catprev" id="catPrev"></div>
+  <label class="field" style="margin:0"><span>Name</span><input class="txt" id="cName" maxlength="24" placeholder="e.g. Coffee" aria-label="Category name"></label>
+  <div class="field" style="margin:0"><span>Colour</span><div class="sw" id="cSw" style="margin:6px 0 0"></div></div>
+  <p class="err" id="cErr"></p>
+  <button class="primary" type="submit" style="margin:0">Add category</button></form></div>
 <div class="modal" id="onbModal" role="dialog" aria-modal="true" aria-labelledby="onbTitle" hidden><div class="sheet onb" id="onbSheet"></div></div>
 <div class="toast" id="toast" role="status"><span id="toastT"></span><button id="toastB" hidden>Undo</button></div>
 
@@ -817,7 +822,7 @@ function renderAdd(){setTimeout(renderAddLimit,0);$('#addTitle').textContent=edi
   $('#repNote').textContent=aRep==='once'?'Logged one time only.':'Next one: '+fd(nextOcc({every:aRep,days:aRepDays,day:aRepDays[0]},aDay),{weekday:'short',day:'numeric',month:'short'});
   $('#noteLbl').textContent=aType==='out'?'What was it for?':'Where is it from?';$('#fNote').placeholder=aType==='out'?'e.g. Lunch with friends':'e.g. Weekly pay';
   const cats=S.settings.cats.filter(c=>!c.hidden||c.id===aCat);
-  $('#fCats').innerHTML=cats.map(c=>`<button type="button" class="chip" data-act="acat" data-v="${esc(c.id)}" aria-pressed="${c.id===aCat}"><span class="dot" style="background:${c.color}"></span>${esc(c.name)}</button>`).join('')+`<button type="button" class="chip ghost" data-act="nav" data-v="cats">+ New category</button>`;
+  $('#fCats').innerHTML=cats.map(c=>`<button type="button" class="chip" data-act="acat" data-v="${esc(c.id)}" aria-pressed="${c.id===aCat}"><span class="dot" style="background:${c.color}"></span>${esc(c.name)}</button>`).join('')+(isGuest()?`<button type="button" class="chip ghost" data-act="nav" data-v="cats">+ New category</button>`:`<button type="button" class="chip ghost" data-act="cat-new-add">+ New category</button>`);
   const td=sod(Date.now()),yd=addD(td,-1),older=aDay<yd;
   $('#fDays').innerHTML=`<button type="button" class="chip" data-act="aday" data-v="0" aria-pressed="${aDay===td&&!aPick}">Today</button><button type="button" class="chip" data-act="aday" data-v="1" aria-pressed="${aDay===yd&&!aPick}">Yesterday</button><button type="button" class="chip" data-act="aday" data-v="pick" aria-pressed="${older||aPick}">${older?esc(fd(aDay,{weekday:'short',day:'numeric',month:'short'})):'Earlier day'}</button>`;
   const cal=$('#fCal');cal.hidden=!(older||aPick);if(!cal.hidden){
@@ -880,9 +885,11 @@ function renderAccount(){const g=isGuest();
 $('#catList').addEventListener('change',e=>{const id=e.target.dataset.cat;if(!id)return;const c=S.settings.cats.find(x=>x.id===id),v=e.target.value.trim();if(c&&v&&v!==c.name){c.name=v.slice(0,24);putSettings()}else e.target.value=c?c.name:''});
 $('#catForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#cName').value.trim();if(!n)return;
   const ex=S.settings.cats.find(c=>c.name.toLowerCase()===n.toLowerCase());
-  if(ex&&!ex.hidden){toast(n+' already exists');return}
-  if(ex){ex.hidden=false;ex.color=newColor}else S.settings.cats.push({id:'c'+Date.now().toString(36),name:n.slice(0,24),color:newColor});
-  $('#cName').value='';putSettings();toast('Added '+n)});
+  if(ex&&!ex.hidden){$('#cErr').textContent='You already have a category called '+ex.name+'.';return}
+  let id;if(ex){ex.hidden=false;ex.color=newColor;id=ex.id}else{id='c'+Date.now().toString(36);S.settings.cats.push({id,name:n.slice(0,24),color:newColor})}
+  $('#cName').value='';putSettings();$('#catModal').hidden=true;toast('Added '+n);
+  if(catFromAdd){catFromAdd=false;aType='out';aCat=id;renderAdd()}else render()});
+$('#cName').addEventListener('input',()=>{$('#cErr').textContent='';renderCatPrev()});
 $('#sWs').addEventListener('change',e=>{S.settings.ws=+e.target.value;putSettings()});
 
 /* ---------- goals ---------- */
@@ -1050,7 +1057,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='pin-add'){showGoal(v,'add')}
   else if(a==='cancel'){editing=null;go('history')}
   else if(a==='del'&&editing){if(!delArm){delArm=true;renderAdd();return}const old=editing;editing=null;dropEntry(old.id);go('history');toast('Entry deleted',()=>putEntry(old))}
-  else if(a==='sw'){newColor=v;renderCats()}
+  else if(a==='sw'){newColor=v;renderCats();renderCatPrev()}
+  else if(a==='cat-new'){openCatNew(false)}
+  else if(a==='cat-new-add'){openCatNew(true)}
+  else if(a==='cat-close'){$('#catModal').hidden=true;catFromAdd=false}
   else if(a==='cat-edit'){catEdit=!catEdit;catColor=null;catArm=null;renderCats()}
   else if(a==='cat-color'){catColor=catColor===v?null:v;renderCats()}
   else if(a==='cat-setcolor'){const c=S.settings.cats.find(x=>x.id===v);if(c&&c.color!==b.dataset.c){c.color=b.dataset.c;putSettings()}catColor=null;renderCats()}
@@ -1419,7 +1429,7 @@ function recAct(v){const r=recs.find(x=>x.id===recOpen);if(v==='close'||!r){$('#
     const ds=recEditDays.slice().sort((x,y)=>x-y);putRec({...r,amount:a,note:$('#recNote').value.trim().slice(0,80),days:ds,day:ds[0]});$('#recModal').hidden=true;render();toast('Recurring entry updated')}
   else if(v==='pause'){const nr={...r,paused:!r.paused};if(r.paused)nr.last=Math.max(r.last,sod(Date.now()));putRec(nr);render();renderRecSheet();toast(r.paused?'Resumed':'Paused. Nothing new will be added until you resume it.')}
   else if(v==='stop'){if(!recStopArm){recStopArm=true;renderRecSheet();return}dropRec(r.id);$('#recModal').hidden=true;toast('Stopped repeating. Past entries stay in your history.')}}
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#newsModal').hidden)newsOk();['recModal','recAdded','fbModal','otherModal','sortModal','entModal','hfModal','limModal','revModal'].forEach(id=>{const m=$('#'+id);if(m&&!m.hidden)m.hidden=true})});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#newsModal').hidden)newsOk();['recModal','recAdded','fbModal','otherModal','sortModal','entModal','hfModal','limModal','revModal','catModal'].forEach(id=>{const m=$('#'+id);if(m&&!m.hidden)m.hidden=true})});
 
 /* ---------- activity profile (what the admin page shows: no amounts or notes) ---------- */
 function syncProfile(){if(!user||!loaded)return;const u=user,now=Date.now(),logs=S.entries.length,logs7=S.entries.filter(e=>e.ts>=now-7*864e5&&e.ts<=now+864e5).length;
@@ -1755,6 +1765,13 @@ function revAct(v,b){if(v==='goal'){revGoal=b.dataset.g;renderRevGoals();return}
 
 
 const dayTag=ds=>{const o=ds.slice().sort((a,b)=>((a+6)%7)-((b+6)%7));const k=o.join();if(k==='1,2,3,4,5')return'Mon–Fri';if(k==='6,0')return'Sat–Sun';return o.map(x=>SHORTD[x]).join(', ')};
+
+
+/* ---------- new category sheet ---------- */
+let catFromAdd=false;
+function openCatNew(fromAdd){catFromAdd=fromAdd;const used=S.settings.cats.filter(c=>!c.hidden).map(c=>c.color);newColor=PAL.find(c=>!used.includes(c))||PAL[0];
+  $('#cName').value='';$('#cErr').textContent='';renderCats();renderCatPrev();$('#catModal').hidden=false;setTimeout(()=>{try{$('#cName').focus()}catch(_){}},60)}
+function renderCatPrev(){const n=$('#cName').value.trim()||'New category';$('#catPrev').innerHTML=`${entIcon(n,newColor)}<span class="chip" style="pointer-events:none"><span class="dot" style="background:${esc(newColor)}"></span>${esc(n)}</span>`}
 
 /* ---------- start ---------- */
 render();

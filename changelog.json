@@ -2,6 +2,16 @@
   "repo": "seaslate/seaslate.github.io",
   "versions": [
     {
+      "v": "1.14",
+      "date": "2026-12-04",
+      "commit": null,
+      "match": "1.14 ",
+      "user": [
+        "New category button opens a sheet with name, colour and a live preview",
+        "Adding a category from the Add screen selects it straight away"
+      ]
+    },
+    {
       "v": "1.13",
       "date": "2026-12-04",
       "commit": null,
