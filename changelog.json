@@ -2,6 +2,20 @@
  "repo": "seaslate/seaslate.github.io",
  "versions": [
   {
+   "v": "1.16",
+   "date": "2026-12-04",
+   "commit": null,
+   "match": "1.16 ",
+   "shown": true,
+   "user": [
+    "Saving brings in a soft wash of waves, and the Overview card waves churn and settle",
+    "A quiet wave sound when you save, with a switch in Profile → Settings",
+    "A tiny vibration on save on Android",
+    "Opening Profile fills the screen with layered water that drains away",
+    "Buttons sink in and turn a deeper teal when pressed"
+   ]
+  },
+  {
    "v": "1.15",
    "date": "2026-12-04",
    "commit": null,

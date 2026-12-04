@@ -437,6 +437,25 @@ body{-webkit-tap-highlight-color:transparent}
 .calg button.td{box-shadow:inset 0 0 0 1.5px var(--teal);color:var(--teal);font-weight:600}
 .calg button[aria-pressed=true],.calg button[aria-pressed=true]:hover{background:var(--teal);color:var(--on);font-weight:600;box-shadow:none}
 .calg button:disabled{color:var(--line);cursor:default}
+/* 1.16 water: wash on save, profile water, pressed buttons */
+.app{position:relative;z-index:1}nav{z-index:5}
+.wash{position:fixed;left:0;bottom:0;width:100%;height:46vh;pointer-events:none;z-index:0}
+.pwater{position:fixed;inset:0;z-index:90;pointer-events:none}
+.pwater .wl{position:absolute;inset:0;transform:translateY(105%)}
+.pwater .wl i{position:absolute;left:0;right:0;top:36px;bottom:-60px}
+.pwater .wl svg{position:absolute;left:0;top:0;width:200%;height:40px;animation:pwslide 2s linear infinite}
+.pwater .wl:nth-child(2n) svg{animation-direction:reverse}
+@keyframes pwslide{to{transform:translateX(-50%)}}
+.pwater.up .wl{transition:transform .52s cubic-bezier(.45,.05,.35,1);transform:translateY(-8%)}
+.pwater.up .wl:nth-child(2){transition-delay:.07s}.pwater.up .wl:nth-child(3){transition-delay:.14s}.pwater.up .wl:nth-child(4){transition-delay:.21s}
+.pwater.down .wl{transform:translateY(105%);transition-property:transform;transition-timing-function:cubic-bezier(.55,0,.75,.4)}
+.pwater.down .wl:nth-child(4){transition-duration:.34s}
+.pwater.down .wl:nth-child(3){transition-duration:.4s;transition-delay:.05s}
+.pwater.down .wl:nth-child(2){transition-duration:.48s;transition-delay:.12s}
+.pwater.down .wl:nth-child(1){transition-duration:.58s;transition-delay:.22s}
+button:not(.ent):not(:disabled){transition:transform .12s,background-color .12s,color .12s}
+button:not(.ent):not(:disabled):active,button.press:not(.ent){transform:scale(.96)}
+.primary:active,.primary.press,.avbtn:active,.avbtn.press,nav .add:active span.pl,nav .add.press span.pl{background:color-mix(in srgb,var(--teal) 76%,#000)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(max-width:479px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:0;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 6px;padding:12px}}
 </style>
@@ -605,6 +624,7 @@ body{-webkit-tap-highlight-color:transparent}
     <div class="card"><h2>Settings</h2>
       <div class="field" style="margin:0 0 8px"><span id="sCurLbl">Currency</span><div id="sCurPick"></div></div>
       <div class="set"><label for="sWs">Week starts on</label><select class="sel" id="sWs"></select></div>
+      <label class="check" style="margin:4px 0 8px"><input type="checkbox" id="sSound"><span>Wave sound when you save<small>A soft wash, at your phone's media volume.</small></span></label>
       <div class="field" style="margin:6px 0 10px"><span id="thLbl">Appearance</span><div class="seg thseg" role="group" aria-labelledby="thLbl"><button type="button" data-act="theme" data-v="light">Light</button><button type="button" data-act="theme" data-v="dark">Dark</button><button type="button" data-act="theme" data-v="system">Match phone</button></div></div>
       <div class="linkrow" style="margin-top:4px"><span>Setup</span><button class="linkbtn" data-act="onb-redo">Run setup again</button></div>
     </div>
@@ -857,7 +877,7 @@ $('#addForm').addEventListener('submit',e=>{e.preventDefault();const a=Math.roun
   const ent={id:editing?editing.id:uid(),type:aType,amount:a,cat:aType==='out'?aCat:'',note:$('#fNote').value.trim().slice(0,80),ts:entryTs()};
   if(editing&&editing.rec)ent.rec=editing.rec;
   let repTxt='';if(!editing&&aRep!=='once'){const ds=aRepDays.slice().sort((x,y)=>x-y),r={id:uid(),type:aType,amount:a,cat:ent.cat,note:ent.note,every:aRep,day:ds[0],days:ds,start:aDay,last:aDay,paused:false,created:Date.now()};ent.rec=r.id;putRec(r);repTxt=aRep==='week'?' · repeats every week':' · repeats every month'}
-  const was=editing,lim0=ent.type==='out'&&!isGuest()?limFor(ent.cat):null,lb=lim0?limState(lim0):null;putEntry(ent);const la=lim0?limState(lim0):null;if(lim0&&la.st==='over'&&lb.st!=='over'&&ent.ts>=limRange(lim0.per)[0]){toast('Logged '+money(a)+' · '+catOf(ent.cat).name+' is now '+money(la.spent-lim0.amount)+' over its limit');editing=null;go(was?'history':'overview');return}toast(was?'Changes saved':'Logged '+money(a)+(aType==='out'?' spent':' money in')+(aDay===sod(Date.now())?'':' to '+fd(aDay,{weekday:'short',day:'numeric',month:'short'}))+repTxt);editing=null;go(was?'history':'overview')});
+  const was=editing,lim0=ent.type==='out'&&!isGuest()?limFor(ent.cat):null,lb=lim0?limState(lim0):null;putEntry(ent);saveFx();const la=lim0?limState(lim0):null;if(lim0&&la.st==='over'&&lb.st!=='over'&&ent.ts>=limRange(lim0.per)[0]){toast('Logged '+money(a)+' · '+catOf(ent.cat).name+' is now '+money(la.spent-lim0.amount)+' over its limit');editing=null;go(was?'history':'overview');return}toast(was?'Changes saved':'Logged '+money(a)+(aType==='out'?' spent':' money in')+(aDay===sod(Date.now())?'':' to '+fd(aDay,{weekday:'short',day:'numeric',month:'short'}))+repTxt);editing=null;go(was?'history':'overview')});
 
 /* ---------- history ---------- */
 
@@ -1008,7 +1028,7 @@ let tt=null,undoFn=null,addBack='overview';
 function toast(t,undo){$('#toastT').textContent=t;undoFn=undo||null;$('#toastB').hidden=!undo;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),undo?5000:2400)}
 $('#toastB').addEventListener('click',()=>{if(undoFn)undoFn();undoFn=null;$('#toast').classList.remove('on')});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
-  if(a==='nav'){if(v==='add')openAdd();else{editing=null;if(v==='history')hDay=null;go(v)}}
+  if(a==='nav'){if(v==='add')openAdd();else if(v==='profile'&&view!=='profile'){editing=null;toProfileWater()}else{editing=null;if(v==='history')hDay=null;go(v)}}
   else if(a==='wk'){weekOff=Math.max(minWeekOff(),Math.min(0,weekOff+ +b.dataset.d));selDay=null;renderOverview()}
   else if(a==='day'){const d=+v;selDay=selDay===d?null:d;renderOverview();if(selDay!=null)setTimeout(()=>{try{$('#dayCard').scrollIntoView({behavior:'smooth',block:'nearest'})}catch(_){}},30)}
   else if(a==='day-close'){selDay=null;renderOverview()}
@@ -1507,10 +1527,41 @@ function ensureOtherIdFor(e){const ids=otherIds();return ids[0]||ensureOther()}
 function sortDone(){$('#sortModal').hidden=true;const n=Object.keys(sortPicked).length;if(n)toast('Sorted '+n+(n===1?' entry':' entries'));render()}
 
 /* ---------- What's new ---------- */
-const APP_VER='1.12';
-const NEWS=[['Goals are now Plans','Your savings goals live there, next to a new kind of plan: limits.'],
-  ['Spending limits','Set a weekly or monthly limit for a category, or take a suggested one based on your usual spending.'],
-  ['See what\'s left as you log','Pick a category with a limit on the Add screen to see how much is left.']];
+
+/* ---------- 1.16 water touches ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)'),SND_KEY='seaslate-sound';let actx=null;
+function soundOn(){try{return localStorage.getItem(SND_KEY)!=='off'}catch(e){return true}}
+function washSound(){if(!soundOn())return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();
+  const t=actx.currentTime,len=1.3,buf=actx.createBuffer(1,Math.floor(actx.sampleRate*len),actx.sampleRate),d=buf.getChannelData(0);let b=0;
+  for(let i=0;i<d.length;i++){b=.97*b+.03*(Math.random()*2-1);d[i]=b*6}
+  const src=actx.createBufferSource();src.buffer=buf;const f=actx.createBiquadFilter();f.type='lowpass';f.Q.value=.7;
+  f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(1500,t+.35);f.frequency.exponentialRampToValueAtTime(380,t+1.2);
+  const g=actx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.3);g.gain.exponentialRampToValueAtTime(.001,t+1.25);
+  src.connect(f).connect(g).connect(actx.destination);src.start(t);src.stop(t+len)}catch(e){}}
+function wp(y,a,P,bot,ph){const o=((ph%(2*P))+2*P)%(2*P);let x=-2*P+o,d=`M${x} ${y} Q${x+P/2} ${y-a} ${x+P} ${y}`;for(x+=2*P;x<=900;x+=P)d+=` T${x} ${y}`;return d+` V${bot} H${-2*P}Z`}
+function washFx(){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','wash');svg.setAttribute('viewBox','0 0 400 300');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
+  svg.innerHTML='<path fill="#14b8a6" opacity=".14"/><path fill="#0f766e" opacity=".13"/><path fill="#0f766e" opacity=".10"/>';document.body.appendChild(svg);const ps=svg.querySelectorAll('path'),t0=performance.now(),D=1700;
+  (function f(now){const t=Math.min(1,(now-t0)/D),rise=Math.pow(Math.sin(Math.PI*Math.min(1,t*1.05)),.8),churn=Math.exp(-1.5*t);
+    [[0,26,110,1],[18,20,90,-1.3],[36,16,70,.8]].forEach(([off,a,P,sp],i)=>{ps[i].setAttribute('d',wp(300-(40+rise*190)+off*2,a*(.5+churn),P,320,now/8*sp))});
+    if(t<1)requestAnimationFrame(f);else svg.remove()})(t0)}
+function heroWp(y,a,P){let d=`M0 ${y} Q${P/2} ${y-a} ${P} ${y}`;for(let x=2*P;x<=800;x+=P)d+=` T${x} ${y}`;return d+' V140 H0Z'}
+let swT=0;function churnHero(){const card=document.querySelector('#v-overview:not([hidden]) .net .waves');if(!card)return;const p=card.querySelectorAll('path');if(p.length<2)return;const t0=performance.now();swT=t0;
+  (function f(now){if(swT!==t0)return;const t=(now-t0)/1000,env=Math.exp(-2.6*t),osc=Math.cos(2*Math.PI*1.4*t);
+    p[0].setAttribute('d',heroWp(68-(10*env*Math.max(0,osc)+4*env),14+16*env*Math.abs(Math.cos(Math.PI*1.4*t)),100));
+    p[1].setAttribute('d',heroWp(90-(8*env*Math.max(0,-osc)+3*env),10+12*env*Math.abs(Math.sin(Math.PI*1.4*t+.6)),80));
+    if(t<2.2)requestAnimationFrame(f);else{p[0].setAttribute('d',heroWp(68,14,100));p[1].setAttribute('d',heroWp(90,10,80))}})(t0)}
+function saveFx(){washSound();try{if(navigator.vibrate)navigator.vibrate(12)}catch(e){}if(RM.matches)return;washFx();setTimeout(churnHero,60)}
+let pwBusy=false;
+function toProfileWater(){if(RM.matches||pwBusy){go('profile');return}pwBusy=true;
+  const L=(c,dur,amp,y)=>`<div class="wl"><svg viewBox="0 0 800 40" preserveAspectRatio="none" style="animation-duration:${dur}s"><path d="${heroWp(y,amp,100).replace(' V140 H0Z',' V40 H0Z')}" fill="${c}"/></svg><i style="background:${c}"></i></div>`;
+  const w=document.createElement('div');w.className='pwater';w.setAttribute('aria-hidden','true');w.innerHTML=L('#cfeae5',3.2,16,24)+L('#7cc8bd',2.4,14,26)+L('#3fa497',1.9,12,26)+L('#0f766e',1.5,12,28);document.body.appendChild(w);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{w.classList.add('up');setTimeout(()=>{go('profile');w.classList.remove('up');w.classList.add('down');setTimeout(()=>{w.remove();pwBusy=false},820)},760)}))}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||b.classList.contains('ent'))return;b.classList.add('press');const off=()=>{setTimeout(()=>b.classList.remove('press'),90);document.removeEventListener('pointerup',off);document.removeEventListener('pointercancel',off)};document.addEventListener('pointerup',off);document.addEventListener('pointercancel',off)},{passive:true});
+{const c=document.getElementById('sSound');if(c){c.checked=soundOn();c.addEventListener('change',()=>{try{localStorage.setItem(SND_KEY,c.checked?'on':'off')}catch(e){}if(c.checked)washSound()})}}
+
+const APP_VER='1.16';
+const NEWS=[['A little water when you save','Saving now brings in a soft wave with a quiet wave sound. You can turn the sound off in Profile, under Settings.'],
+  ['Tap a category','Open any category to see everything in it, for any dates you pick.']];
 const NEWS_KEY='seaslate-seen-ver';let newsChecked=null;
 function maybeNews(){if(!user||!loaded||!gotSet||newsChecked===user.uid)return;newsChecked=user.uid;
   let seen=null;try{seen=localStorage.getItem(NEWS_KEY)}catch(e){}
