@@ -2,6 +2,17 @@
  "repo": "seaslate/seaslate.github.io",
  "versions": [
   {
+   "v": "1.20",
+   "date": "2026-12-04",
+   "commit": null,
+   "match": "1.20 ",
+   "user": [
+    "Tapping + now shows big Spent / Money in / Saved shapes instead of a form full of text",
+    "New: Saved. Pick a goal and see how far this gets you before you save",
+    "Saved only appears when you have a goal; otherwise there is a small Start a goal link"
+   ]
+  },
+  {
    "v": "1.19",
    "date": "2026-12-04",
    "commit": null,
