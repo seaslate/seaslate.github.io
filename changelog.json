@@ -2,6 +2,15 @@
  "repo": "seaslate/seaslate.github.io",
  "versions": [
   {
+   "v": "1.17",
+   "date": "2026-12-04",
+   "commit": null,
+   "match": "1.17 ",
+   "user": [
+    "The save wash now flows over everything on screen instead of behind it"
+   ]
+  },
+  {
    "v": "1.16",
    "date": "2026-12-04",
    "commit": null,
