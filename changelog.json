@@ -2,6 +2,18 @@
   "repo": "seaslate/seaslate.github.io",
   "versions": [
     {
+      "v": "1.13",
+      "date": "2026-12-04",
+      "commit": null,
+      "match": "1.13 ",
+      "user": [
+        "Limits can count only the days you choose",
+        "Simpler limit hints: just what's left or over",
+        "A small sign in History on entries that don't count toward a limit"
+      ],
+      "admin": "Security rules: limits can store their days"
+    },
+    {
       "v": "1.12",
       "date": "2026-12-03",
       "commit": null,
