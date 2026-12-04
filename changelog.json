@@ -2,6 +2,19 @@
  "repo": "seaslate/seaslate.github.io",
  "versions": [
   {
+   "v": "1.19",
+   "date": "2026-12-04",
+   "commit": null,
+   "match": "1.19 ",
+   "shown": true,
+   "user": [
+    "The balance card is now the main face of the Overview",
+    "Charts moved into a Breakdown sheet, opened from See breakdown on the balance card",
+    "Today / This week / This month / All time is now one small dropdown",
+    "The spending bar is mint instead of coral"
+   ]
+  },
+  {
    "v": "1.18",
    "date": "2026-12-04",
    "commit": null,
