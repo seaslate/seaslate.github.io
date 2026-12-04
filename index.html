@@ -147,6 +147,7 @@ body.authing nav,body.authing .top,body.authing .app>section:not(#v-auth){displa
 .err{color:var(--warm);font-size:14px;margin:0;min-height:20px}
 .code{font-size:26px;letter-spacing:.3em;text-align:center;font-variant-numeric:tabular-nums}
 .linkbtn{color:var(--teal);font-weight:600;min-height:44px;padding:0 4px}
+.guestlink{color:var(--teal);font-weight:600}.aswitch{text-align:center}.aswitch .linkbtn{min-height:0;padding:0 2px;font-size:inherit}
 .chipbtn{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--ink);min-height:34px}
 .chipbtn b{color:var(--teal);font-weight:600}
 .chipbtn{white-space:nowrap}
@@ -476,15 +477,15 @@ button:not(.ent):not(:disabled):active,button.press:not(.ent){transform:scale(.9
       <div class="net hero"><svg class="waves" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><g class="bob b1"><path class="slide s1" d="M0 68 Q50.0 54 100.0 68 T200 68 T300 68 T400 68 T500 68 T600 68 T700 68 T800 68 V140 H0Z" fill="var(--on)" opacity=".08"/></g><g class="bob b2"><path class="slide s2" d="M0 90 Q40.0 80 80.0 90 T160 90 T240 90 T320 90 T400 90 T480 90 T560 90 T640 90 T720 90 T800 90 V140 H0Z" fill="var(--on)" opacity=".09"/></g></svg><div class="word">SeaSlate</div><p>See where your money goes, week by week.</p></div>
       <div class="welcome" id="aWelcome">
         <p class="err" id="aCfg" hidden>SeaSlate isn't connected to Firebase yet. Paste your Firebase config into config.js (see the README).</p>
-        <button class="primary" data-act="auth-email">Continue with email</button>
-        <button class="secbtn" data-act="auth-guest" id="guestBtn">Continue as guest</button>
+        <button class="primary" data-act="auth-signup">Create an account</button>
+        <button class="secbtn" data-act="auth-email">Log in</button>
+        <button class="ghostbtn guestlink" data-act="auth-guest" id="guestBtn">Continue as guest</button>
         <p class="note">Guests can start logging straight away. Your entries are saved, and you can create an account later to keep them on all your devices and make your own categories.</p>
         <p class="note" style="margin:0">See how SeaSlate looks after your data in the <a href="privacy.html" style="color:var(--teal);font-weight:600">privacy policy</a>.</p>
         <p class="err" id="aErr0"></p>
       </div>
       <form id="aForm" autocomplete="on" hidden novalidate>
         <h2 id="aTitle">Welcome back</h2>
-        <div class="seg" id="aKind" style="width:max-content"><button type="button" data-act="akind" data-v="signin" aria-pressed="true">Log in</button><button type="button" data-act="akind" data-v="signup" aria-pressed="false">Sign up</button></div>
         <p class="note" id="aNote"></p>
         <label class="field" style="margin:0"><span>Email</span><input class="txt" id="aEmail" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"></label>
         <label class="field" style="margin:0"><span>Password</span><input class="txt" id="aPass" type="password" autocomplete="current-password" placeholder="At least 6 characters"></label>
@@ -492,6 +493,7 @@ button:not(.ent):not(:disabled):active,button.press:not(.ent){transform:scale(.9
         <button class="primary" type="submit" id="aSubmit">Log in</button>
         <p class="note" id="aPriv" hidden style="margin:0">By creating an account you agree to how SeaSlate handles your data, explained in the <a href="privacy.html" style="color:var(--teal);font-weight:600">privacy policy</a>.</p>
         <p class="err" id="aErr1"></p>
+        <p class="note aswitch" id="aSwitch" style="margin:0"></p>
         <div class="btnrow" style="margin:0"><button type="button" class="ghostbtn" data-act="auth-back">Back</button><button type="button" class="linkbtn" data-act="auth-forgot" id="aForgot">Forgot password?</button></div>
       </form>
       <div class="welcome" id="aVerify" hidden>
@@ -1108,8 +1110,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='del-start'){$('#delStart').hidden=true;$('#delForm').hidden=false;$('#delErr').textContent='';setTimeout(()=>{try{(isGuest()?$('#delSure'):$('#delPass')).focus()}catch(_){}},50)}
   else if(a==='del-cancel')delReset()
   else if(a==='auth-email'){authMode='login';formKind='signin';showAuth('form')}
+  else if(a==='auth-signup'){authMode='login';formKind='signup';showAuth('form')}
   else if(a==='auth-guest')startGuest(b)
-  else if(a==='akind'){formKind=v;renderForm();$('#aErr1').textContent=''}
+  else if(a==='akind'){formKind=v;renderForm();$('#aErr1').textContent='';setTimeout(()=>$((($('#aEmail').value)?'#aPass':'#aEmail')).focus(),0)}
   else if(a==='auth-back'){if(authMode==='upgrade')closeAuth();else showAuth('welcome')}
   else if(a==='auth-forgot')forgot()
   else if(a==='auth-verified')checkVerified(b)
@@ -1139,7 +1142,8 @@ function renderForm(){const up=formKind==='signup';$('#aPriv').hidden=!up;
   $('#aNote').hidden=!$('#aNote').textContent;
   $('#aKeep').checked=keepLoggedIn();
   $('#aSubmit').textContent=up?'Create account':'Log in';$('#aForgot').hidden=up;
-  $('#aPass').setAttribute('autocomplete',up?'new-password':'current-password')}
+  $('#aPass').setAttribute('autocomplete',up?'new-password':'current-password');
+  $('#aSwitch').innerHTML=up?'Already have an account? <button type="button" class="linkbtn" data-act="akind" data-v="signin">Log in</button>':'New to SeaSlate? <button type="button" class="linkbtn" data-act="akind" data-v="signup">Create an account</button>'}
 function closeAuth(){document.body.classList.remove('authing');$('#v-auth').hidden=true;go(view==='add'?'overview':view)}
 function friendly(e,fallback){const c=e&&e.code||'';
   const M={'auth/invalid-email':'Enter a valid email address.','auth/missing-email':'Enter your email.','auth/missing-password':'Enter your password.',
@@ -1171,7 +1175,10 @@ async function submitForm(){const email=$('#aEmail').value.trim(),pass=$('#aPass
       try{await F.signInWithEmailAndPassword(F.auth,email,pass)}catch(e){mergeFrom=null;throw e}
     }
     $('#aPass').value=''}
-  catch(e){err.textContent=friendly(e)}
+  catch(e){const c=e&&e.code||'';
+    if(formKind==='signup'&&(c==='auth/email-already-in-use'||c==='auth/credential-already-in-use')){formKind='signin';renderForm();$('#aErr1').textContent="That email already has a SeaSlate account, so we've switched to Log in. Enter its password.";$('#aPass').value='';$('#aPass').focus()}
+    else if(formKind==='signin'&&/invalid-credential|wrong-password|user-not-found|invalid-login-credentials/.test(c)){err.innerHTML="That email or password isn't right. New to SeaSlate? <button type=\"button\" class=\"linkbtn\" data-act=\"akind\" data-v=\"signup\" style=\"min-height:0;padding:0;font-size:inherit\">Create an account</button>"}
+    else err.textContent=friendly(e)}
   finally{busy($('#aForm'),false)}}
 async function forgot(){const email=$('#aEmail').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$('#aErr1').textContent='Enter your email above first, then tap Forgot password.';return}
   try{const m=await mailer({type:'reset',email:email.toLowerCase()});if(!(m&&m.ok))await F.sendPasswordResetEmail(F.auth,email);$('#aErr1').textContent='';toast('If that email has an account, a reset link is on its way.')}catch(e){$('#aErr1').textContent=friendly(e)}}

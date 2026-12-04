@@ -92,7 +92,7 @@ That's your SeaSlate.
 This applies to all the emails. Now when someone taps "confirm" or "reset password", they get SeaSlate's own page instead of Firebase's grey one.
 
 ### 10. Test it
-1. Open your SeaSlate link and choose **Continue with email → Sign up** with your real email.
+1. Open your SeaSlate link and choose **Create an account** with your real email.
 2. Check your inbox (and spam) for the email from **SeaSlate** and tap the link. You should see the teal **You're all set** page.
 3. Go back to SeaSlate. It notices you've confirmed within a few seconds, or you can tap **I've confirmed it**.
 
@@ -110,8 +110,8 @@ When you get a new version of a file (for example `index.html`), go to your repo
 
 ## How signing in works
 
-- **Continue with email → Sign up:** enter your email and a password. Firebase sends an email with a link to confirm you're signing up to SeaSlate. Tap it, go back to SeaSlate, and tap **I've confirmed it**.
-- **Continue with email → Log in:** email and password. There's a **Forgot password?** link if you need it.
+- **Create an account:** enter your email and a password. Firebase sends an email with a link to confirm you're signing up to SeaSlate. Tap it, go back to SeaSlate, and tap **I've confirmed it**.
+- **Log in:** email and password. There's a **Forgot password?** link if you need it.
 - **Continue as guest:** start straight away. Your entries are saved in Firebase under a private guest ID on that device.
 - **Guest → account:** tap **Guest · Save my data** (top right) or **Create an account** in Categories. Your guest entries move into the new account. If you use an email that already has an account, SeaSlate asks for its password and adds your guest entries to it.
 - **You stay logged in** until you tap **Log out**.

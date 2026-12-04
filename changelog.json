@@ -2,6 +2,17 @@
  "repo": "seaslate/seaslate.github.io",
  "versions": [
   {
+   "v": "1.18",
+   "date": "2026-12-04",
+   "commit": null,
+   "match": "1.18 ",
+   "user": [
+    "Welcome screen now asks clearly: Create an account or Log in, with guest below",
+    "Signing up with an email that already has an account switches you to Log in",
+    "A wrong password offers Create an account in case you are new"
+   ]
+  },
+  {
    "v": "1.17",
    "date": "2026-12-04",
    "commit": null,
