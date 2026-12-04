@@ -1143,7 +1143,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='inst-go'){doInstall()}
   else if(a==='inst-no'){dismissInstall()}
   else if(a==='swdel'){swipeDelete(v)}
-  else if(a==='add-close'){const back=editing?'history':addBack||'overview';editing=null;go(back==='add'?'overview':back)}
+  else if(a==='add-close'){if(!editing&&aStep==='form'){aStep='pick';renderAdd();window.scrollTo(0,0);return}const back=editing?'history':addBack||'overview';editing=null;go(back==='add'?'overview':back)}
   else if(a==='onb-redo'){openOnb(true)}
   else if(a==='onb'){onbAct(v,b)}
   else if(a==='goal-show'){showGoal(v,'hist')}

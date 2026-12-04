@@ -2,6 +2,15 @@
  "repo": "seaslate/seaslate.github.io",
  "versions": [
   {
+   "v": "1.21",
+   "date": "2026-12-04",
+   "commit": null,
+   "match": "1.21 ",
+   "user": [
+    "Closing the Spent / Money in / Saved form takes you back to the Add shapes; closing the shapes takes you back to where you were"
+   ]
+  },
+  {
    "v": "1.20",
    "date": "2026-12-04",
    "commit": null,
