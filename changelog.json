@@ -2,6 +2,15 @@
  "repo": "seaslate/seaslate.github.io",
  "versions": [
   {
+   "v": "1.22",
+   "date": "2026-12-04",
+   "commit": null,
+   "match": "1.22 ",
+   "user": [
+    "Your pinned goal on the Overview is now a slim teal bar with its name and progress; tap it to open the goal"
+   ]
+  },
+  {
    "v": "1.21",
    "date": "2026-12-04",
    "commit": null,

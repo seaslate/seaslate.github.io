@@ -440,6 +440,12 @@ body{-webkit-tap-highlight-color:transparent}
 .calg button:disabled{color:var(--line);cursor:default}
 /* 1.16 water: wash on save, profile water, pressed buttons */
 .app{position:relative;z-index:1}nav{z-index:5}
+.pinline[hidden]{display:none}
+.pinbtn{display:flex;align-items:center;gap:12px;width:100%;background:var(--teal);color:var(--on);border-radius:18px;padding:14px 16px;text-align:left;min-height:52px}
+.pinbtn .pdrop{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pinbtn .pname{flex:1;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pinbtn .pbar{width:84px;height:6px;border-radius:4px;background:color-mix(in srgb,var(--on) 22%,transparent);overflow:hidden;flex:none}.pinbtn .pbar i{display:block;height:100%;background:var(--on);border-radius:4px}
+.pinbtn b{font-weight:600;font-size:14px;min-width:34px;text-align:right}
 .pick{display:grid;gap:14px;margin-top:4px}.pick[hidden]{display:none}
 .shape{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;height:clamp(130px,calc((100dvh - 290px)/3),210px);display:flex;align-items:flex-end;justify-content:space-between;padding:22px 24px;color:#fff;font-weight:600;font-size:26px;text-align:left;width:100%}
 .pick.two .shape{height:clamp(150px,calc((100dvh - 330px)/2),260px)}
@@ -555,7 +561,7 @@ button:not(.ent):not(:disabled):active,button.press:not(.ent){transform:scale(.9
     <div class="gap"></div>
     <div class="card" id="dayCard" hidden></div>
     <div class="gap" id="dayGap" hidden></div>
-    <div class="card" id="pinCard" hidden></div>
+    <div class="pinline" id="pinCard" hidden></div>
     <div class="gap" id="pinGap" hidden></div>
     <button type="button" class="card limnote" id="limNote" data-act="nav" data-v="goals" hidden></button>
   </section>
@@ -1018,8 +1024,8 @@ function renderGoals(){renderLimits();const guest=isGuest();$('#goalsGuest').hid
   $('#goalList').innerHTML=act.length?act.map(goalCard).join(''):($('#goalForm').hidden?`<div class="card" style="text-align:center;padding:28px 20px">${tideSvg({color:'#0f766e'},20)}<h2 style="margin:12px 0 6px">${done.length?'What’s next?':'Save up for something'}</h2><p class="note" style="margin:0 0 16px">A trip, a laptop, a rainy-day fund. Set a target and watch it fill up.</p><button class="primary" data-act="goal-new">${done.length?'Start a new goal':'Create your first goal'}</button></div>`:'');
   $('#goalDoneWrap').hidden=!done.length;$('#goalDoneSum').textContent=`Completed goals (${done.length})`;$('#goalDone').innerHTML=done.map(goalCard).join('')}
 function renderPinned(){const g=isGuest()?null:S.goals.find(x=>x.pinned&&!x.done),c=$('#pinCard');c.hidden=!g;$('#pinGap').hidden=!g;if(!g)return;
-  const saved=goalSaved(g.id),pct=g.target>0?saved/g.target*100:0;
-  c.innerHTML=`<div class="gtop">${tideSvg(g,pct,'sm')}<div style="flex:1;min-width:0"><p class="gname" style="font-size:15px">${esc(g.name)}</p><p class="gamt"><b class="num">${esc(money(saved))}</b> of <span class="num">${esc(money(g.target))}</span> · ${Math.max(0,Math.round(pct))}%</p></div><button class="small-btn" data-act="pin-add" data-v="${g.id}" style="min-height:40px;padding:0 12px">Add</button></div><div class="gbar" style="margin-bottom:0"><i style="width:${Math.max(0,Math.min(100,pct))}%;background:${g.color}"></i></div>`}
+  const saved=goalSaved(g.id),pct=g.target>0?saved/g.target*100:0,w=Math.max(0,Math.min(100,pct));
+  c.innerHTML=`<button type="button" class="pinbtn" data-act="pin-open" data-v="${esc(g.id)}" aria-label="${esc(g.name)}: ${esc(money(saved))} of ${esc(money(g.target))} saved"><svg class="pdrop" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.5 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.5 6-11z"/></svg><span class="pname">${esc(g.name)}</span><span class="pbar" aria-hidden="true"><i style="width:${w}%"></i></span><b class="num">${Math.max(0,Math.round(pct))}%</b></button>`}
 function showGoal(id,mode){const g=S.goals.find(x=>x.id===id);if(!g){toast('That goal was deleted');return}closeGoalForm(true);gOpen=id;gMode=mode;go('goals');
   setTimeout(()=>{const f=document.querySelector(`[data-act=goal-add][data-v="${id}"]`)||document.querySelector(`[data-act=goal-hist][data-v="${id}"]`);if(f)f.closest('.goal').scrollIntoView({block:'center'});const i=document.querySelector('#gmAmt');if(i)try{i.focus()}catch(_){}},60)}
 function renderGoalSwatches(){$('#gfSw').innerHTML=PAL.map(p=>`<button type="button" data-act="gsw" data-v="${p}" style="background:${p}" aria-label="Colour ${p}" aria-pressed="${p===gColor}"></button>`).join('')}
@@ -1096,6 +1102,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='period'){period=v;renderOverview()}
   else if(a==='ins-toggle'){toggleIns()}
   else if(a==='bd-open'){openBd()}
+  else if(a==='pin-open'){showGoal(v)}
   else if(a==='bd-close'){closeBd()}
   else if(a==='cat-hist'){openCatHistory(v)}
   else if(a==='cat-page'){openCatPage(v)}
