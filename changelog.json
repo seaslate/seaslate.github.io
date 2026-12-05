@@ -2,6 +2,15 @@
  "repo": "seaslate/seaslate.github.io",
  "versions": [
   {
+   "v": "1.30",
+   "date": "2026-12-06",
+   "commit": null,
+   "match": "1.30 ",
+   "user": [
+    "Breakdown sits on the soft mint background; each category is its own block"
+   ]
+  },
+  {
    "v": "1.29",
    "date": "2026-12-06",
    "commit": null,
