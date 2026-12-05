@@ -2,6 +2,17 @@
  "repo": "seaslate/seaslate.github.io",
  "versions": [
   {
+   "v": "1.27",
+   "date": "2026-12-06",
+   "commit": null,
+   "match": "1.27 ",
+   "user": [
+    "Breakdown donut: each slice shows its category icon, so you can tell them apart",
+    "Categories that share a colour get different shades in the Breakdown",
+    "The list under the donut uses the same icons and shades"
+   ]
+  },
+  {
    "v": "1.26",
    "date": "2026-12-06",
    "commit": null,

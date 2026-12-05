@@ -440,6 +440,8 @@ body{-webkit-tap-highlight-color:transparent}
 .calg button:disabled{color:var(--line);cursor:default}
 /* 1.16 water: wash on save, profile water, pressed buttons */
 .app{position:relative;z-index:1}nav{z-index:5}
+.dbadge{cursor:pointer}.dbadge circle{filter:drop-shadow(0 1px 2px rgb(0 0 0/.18))}
+.crow .cic{display:flex;align-items:center;gap:10px}.crow .cic .eic{width:30px;height:30px;font-size:13px}.crow .cic .eic svg{width:16px;height:16px}
 .pwwrap{position:relative;display:block}.pwwrap .txt{padding-right:52px}
 .pweye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;color:var(--mute);border-radius:10px}
 .pweye:active{transform:translateY(-50%) scale(.94)}
@@ -891,9 +893,9 @@ function renderOverview(){const now=Date.now();renderInstall();renderLimHint();
     return}
   for(const e of S.entries)if(e.type==='out'&&e.ts>=a&&e.ts<b){by[e.cat]=(by[e.cat]||0)+e.amount;tot+=e.amount}
   $('#catTitle').textContent='By category · '+lbl.toLowerCase();
-  const rows=Object.entries(by).sort((x,y)=>y[1]-x[1]);
-  $('#donutWrap').innerHTML=donutSVG(rows.map(([id,v])=>({id,name:catOf(id).name,v,color:catOf(id).color})),tot,'Spent · '+lbl.toLowerCase(),'Nothing spent yet');
-  $('#catRows').innerHTML=rows.length?rows.map(([id,v])=>{const c=catOf(id),p=v/tot*100;return`<div class="crow tap" role="button" tabindex="0" data-act="cat-hist" data-v="${esc(id)}" aria-label="See ${esc(c.name)} entries"><span><span class="dot" style="background:${c.color}"></span>${esc(c.name)}</span><span class="num">${esc(money(v))} <span class="note">${Math.round(p)}%</span></span><div class="bar"><i style="width:${p}%;background:${c.color}"></i></div></div>`}).join('')
+  const rows=Object.entries(by).sort((x,y)=>y[1]-x[1]),dcol=distinctCols(rows.map(([id])=>catOf(id).color));
+  $('#donutWrap').innerHTML=donutSVG(rows.map(([id,v],i)=>({id,name:catOf(id).name,v,color:dcol[i]})),tot,'Spent · '+lbl.toLowerCase(),'Nothing spent yet');
+  $('#catRows').innerHTML=rows.length?rows.map(([id,v],i)=>{const c={...catOf(id),color:dcol[i]},p=v/tot*100;return`<div class="crow tap" role="button" tabindex="0" data-act="cat-hist" data-v="${esc(id)}" aria-label="See ${esc(c.name)} entries"><span class="cic">${entIcon(c.name,c.color)}${esc(c.name)}</span><span class="num">${esc(money(v))} <span class="note">${Math.round(p)}%</span></span><div class="bar"><i style="width:${p}%;background:${c.color}"></i></div></div>`}).join('')
     :`<div class="empty">${S.entries.length?'No spending '+(period==='all'?'yet':lbl.toLowerCase()==='today'?'today':'in '+lbl.toLowerCase())+'.':'Nothing logged yet. Tap + to add a purchase or your pay.'}</div>`}
 // how far back the week arrows go: the week of your first entry (or this week)
 function minWeekOff(){const ts=S.entries.filter(e=>e.type==='in'||e.type==='out').map(e=>e.ts);if(!ts.length)return 0;
@@ -1726,12 +1728,17 @@ function applyIns(animate){const o=true,c=$('#insCard');if(!c)return;c.classList
 function toggleIns(){const o=!insOpen();try{localStorage.setItem(INS_KEY,o?'1':'0')}catch(e){}applyIns(true);
   if(o)setTimeout(()=>{try{$('#insCard').scrollIntoView({behavior:'smooth',block:'nearest'})}catch(_){}},380)}
 // Donut: slices in each category's colour, tiny ones grouped, total in the middle.
+function distinctCols(cols){const seen={};return cols.map(c=>{const k=String(c).toLowerCase(),n=seen[k]=(seen[k]||0)+1;return n===1?c:n===2?`color-mix(in srgb,${c} 55%,#fff)`:n===3?`color-mix(in srgb,${c} 65%,#000)`:`color-mix(in srgb,${c} 35%,#fff)`})}
+function iconInner(name){const h=entIcon(name,'#000'),m=h.match(/<svg[^>]*>([\s\S]*?)<\/svg>/);return m?{svg:m[1]}:{letter:(String(name||'?').trim()[0]||'?').toUpperCase()}}
 function donutSVG(items,total,label,empty){const S0=200,sw=30,r=(S0-sw)/2,C=2*Math.PI*r,cx=S0/2;
   if(!items.length||!(total>0))return`<svg viewBox="0 0 ${S0} ${S0}" role="img" aria-label="${esc(empty)}"><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="var(--line)" stroke-width="${sw}"/><text x="50%" y="52%" text-anchor="middle" font-size="14" fill="var(--mute)">${esc(empty)}</text></svg>`;
-  let list=items.slice();if(list.length>6){const top=list.slice(0,5),rest=list.slice(5);list=top.concat([{name:'Smaller ones',v:rest.reduce((t,x)=>t+x.v,0),color:'#9aa9a6'}])}
+  let list=items.slice();if(list.length>6){const top=list.slice(0,5),rest=list.slice(5);list=top.concat([{name:'Smaller ones',n:rest.length,v:rest.reduce((t,x)=>t+x.v,0),color:'#9aa9a6'}])}
   const gap=list.length>1?2.5:0;let o=0;
-  const segs=list.map(x=>{const L=x.v/total*C,len=Math.max(.5,L-gap);const sg=`<circle class="${x.id?'seg-s':''}"${x.id?` data-act="cat-hist" data-v="${esc(x.id)}"`:''} cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${esc(x.color)}" stroke-width="${sw}" stroke-dasharray="${len} ${C}" stroke-dashoffset="${-o}" transform="rotate(-90 ${cx} ${cx})"><title>${esc(x.name)}: ${esc(money(x.v))} (${Math.round(x.v/total*100)}%)</title></circle>`;o+=L;return sg}).join('');
-  return`<svg viewBox="0 0 ${S0} ${S0}" role="img" aria-label="${esc(label)}: ${esc(money(total))}">${segs}<text x="50%" y="45%" text-anchor="middle" font-size="12" fill="var(--mute)">${esc(label)}</text><text x="50%" y="58%" text-anchor="middle" font-size="24" font-weight="700" fill="var(--ink)" class="num">${esc(money(total))}</text></svg>`}
+  let badges='';
+  const segs=list.map(x=>{const L=x.v/total*C,len=Math.max(.5,L-gap);
+    if(x.v/total>=0.06){const ang=((o+L/2)/C)*2*Math.PI-Math.PI/2,bx=cx+r*Math.cos(ang),by=cx+r*Math.sin(ang),ic=x.id?iconInner(x.name):{letter:x.n?'+'+x.n:(x.name||'?')[0].toUpperCase()};
+      badges+=`<g class="dbadge"${x.id?` data-act="cat-hist" data-v="${esc(x.id)}"`:''}><circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="12" fill="var(--soft)"/>${ic.svg?`<svg x="${(bx-7).toFixed(1)}" y="${(by-7).toFixed(1)}" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="${esc(x.color)}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ic.svg}</svg>`:`<text x="${bx.toFixed(1)}" y="${(by+4.5).toFixed(1)}" text-anchor="middle" font-size="${ic.letter&&ic.letter.length>1?11:12.5}" font-weight="700" fill="${esc(x.color)}">${esc(ic.letter)}</text>`}<title>${esc(x.name)}</title></g>`}const sg=`<circle class="${x.id?'seg-s':''}"${x.id?` data-act="cat-hist" data-v="${esc(x.id)}"`:''} cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${esc(x.color)}" stroke-width="${sw}" stroke-dasharray="${len} ${C}" stroke-dashoffset="${-o}" transform="rotate(-90 ${cx} ${cx})"><title>${esc(x.name)}: ${esc(money(x.v))} (${Math.round(x.v/total*100)}%)</title></circle>`;o+=L;return sg}).join('');
+  return`<svg viewBox="0 0 ${S0} ${S0}" role="img" aria-label="${esc(label)}: ${esc(money(total))}">${segs}${badges}<text x="50%" y="45%" text-anchor="middle" font-size="12" fill="var(--mute)">${esc(label)}</text><text x="50%" y="58%" text-anchor="middle" font-size="24" font-weight="700" fill="var(--ink)" class="num">${esc(money(total))}</text></svg>`}
 function miniDonut(items,total){const S0=44,sw=8,r=(S0-sw)/2,C=2*Math.PI*r,cx=S0/2;let o=0;
   if(!items.length)return`<svg viewBox="0 0 44 44" width="44" height="44"><circle cx="22" cy="22" r="${r}" fill="none" stroke="var(--line)" stroke-width="${sw}"/></svg>`;
   return`<svg viewBox="0 0 44 44" width="44" height="44">${items.map(x=>{const L=x.v/total*C;const s=`<circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${esc(x.color)}" stroke-width="${sw}" stroke-dasharray="${Math.max(.5,L-(items.length>1?1.5:0))} ${C}" stroke-dashoffset="${-o}" transform="rotate(-90 ${cx} ${cx})"/>`;o+=L;return s}).join('')}</svg>`}
