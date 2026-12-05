@@ -2,6 +2,15 @@
  "repo": "seaslate/seaslate.github.io",
  "versions": [
   {
+   "v": "1.24",
+   "date": "2026-12-05",
+   "commit": null,
+   "match": "1.24 ",
+   "user": [
+    "The pinned goal on the Overview now looks like it does in Plans: a water shape in its own colour, with the % and how much you have saved"
+   ]
+  },
+  {
    "v": "1.23",
    "date": "2026-12-04",
    "commit": null,

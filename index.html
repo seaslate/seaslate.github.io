@@ -468,6 +468,7 @@ body{-webkit-tap-highlight-color:transparent}
 @keyframes pinv{to{transform:translateY(-50%)}}
 .pinbtn .psub{font-size:14px;opacity:.9;white-space:nowrap}
 .pinline[hidden]{display:none}
+.ws.ovgoal .wtap{min-height:128px;gap:12px;padding:18px 20px}.ws.ovgoal .wbig{font-size:28px}
 .pinbtn{display:flex;align-items:center;gap:12px;width:100%;background:var(--teal);color:var(--on);border-radius:18px;padding:14px 16px;text-align:left;min-height:52px}
 .pinbtn .pdrop{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pinbtn .pname{flex:1;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1062,7 +1063,9 @@ function renderGoals(){renderLimits();const guest=isGuest();$('#goalsGuest').hid
 function renderPinned(){const g=isGuest()?null:S.goals.find(x=>x.pinned&&!x.done),c=$('#pinCard');c.hidden=!g;$('#pinGap').hidden=!g;if(!g)return;
   const saved=goalSaved(g.id),pct=g.target>0?saved/g.target*100:0,w=Math.max(0,Math.min(100,pct));
   const reached=saved>=g.target&&g.target>0;
-  c.innerHTML=`<button type="button" class="pinbtn" style="--c:${esc(g.color)}" data-act="pin-open" data-v="${esc(g.id)}" aria-label="${esc(g.name)}: ${esc(money(saved))} of ${esc(money(g.target))} saved"><span class="pfill" style="width:${reached?100:w}%" aria-hidden="true">${!reached&&w>0?'<svg viewBox="0 0 14 400" preserveAspectRatio="none"><path d="M0 0 Q14 25 7 50 T7 100 T7 150 T7 200 T7 250 T7 300 T7 350 T7 400 H0Z"/></svg>':''}</span><svg class="pdrop" viewBox="0 0 24 24" aria-hidden="true">${reached?TICK_P:DROP_P}</svg><span class="pname">${esc(g.name)}</span>${reached?'<span class="psub">Reached · tap to finish</span>':`<span class="psub num">${esc(money(saved))} of ${esc(money(g.target))}</span><b class="num">${Math.max(0,Math.floor(pct))}%</b>`}</button>`}
+  c.innerHTML=`<div class="ws ovgoal" style="--c:${esc(g.color)}">${wLevel(reached?1:pct/100)}<button type="button" class="wtap" data-act="pin-open" data-v="${esc(g.id)}" aria-label="${esc(g.name)}: ${esc(money(saved))} of ${esc(money(g.target))} saved">${reached
+    ?`<span class="wt"><span class="wn"><svg viewBox="0 0 24 24" aria-hidden="true">${TICK_P}</svg><span>${esc(g.name)}</span></span><span class="wpills"><span class="wpill">Reached</span></span></span><span><span class="wbig">You made it</span><span class="wsm" style="display:block">Tap to finish</span></span>`
+    :`<span class="wt"><span class="wn"><svg viewBox="0 0 24 24" aria-hidden="true">${DROP_P}</svg><span>${esc(g.name)}</span></span></span><span><span class="wbig num">${Math.max(0,Math.floor(pct))}%</span><span class="wsm num" style="display:block">${esc(money(saved))} of ${esc(money(g.target))}${g.due?' · by '+esc(fd(g.due,{month:'short',year:'numeric'})):''}</span></span>`}</button></div>`}
 function showGoal(id,mode){const g=S.goals.find(x=>x.id===id);if(!g){toast('That goal was deleted');return}closeGoalForm(true);gOpen=id;gMode=mode;go('goals');
   setTimeout(()=>{const f=document.querySelector(`[data-act=goal-add][data-v="${id}"]`)||document.querySelector(`[data-act=goal-hist][data-v="${id}"]`);if(f)f.closest('.goal').scrollIntoView({block:'center'});const i=document.querySelector('#gmAmt');if(i)try{i.focus()}catch(_){}},60)}
 function renderGoalSwatches(){$('#gfSw').innerHTML=PAL.map(p=>`<button type="button" data-act="gsw" data-v="${p}" style="background:${p}" aria-label="Colour ${p}" aria-pressed="${p===gColor}"></button>`).join('')}
