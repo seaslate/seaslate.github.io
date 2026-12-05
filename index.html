@@ -440,6 +440,20 @@ body{-webkit-tap-highlight-color:transparent}
 .calg button:disabled{color:var(--line);cursor:default}
 /* 1.16 water: wash on save, profile water, pressed buttons */
 .app{position:relative;z-index:1}nav{z-index:5}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none;width:0;height:0}
+.sronly{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bpills{display:flex;gap:8px;position:relative}
+.bpill{display:flex;align-items:center;gap:4px;background:var(--bg);border-radius:999px;padding:0 14px;min-height:40px;font-weight:600;font-size:15px;color:var(--ink)}
+.bpill svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bpmenu{position:absolute;top:46px;background:var(--soft);border-radius:16px;box-shadow:0 10px 30px rgb(0 0 0/.18);padding:6px;z-index:5;min-width:160px}.bpmenu[hidden]{display:none}
+.bpmenu button{display:block;width:100%;text-align:left;padding:11px 14px;border-radius:10px;font-size:15px;color:var(--ink)}.bpmenu button[aria-checked=true]{background:var(--bg);font-weight:700;color:var(--teal)}
+.cdots{display:flex;justify-content:center;gap:4px;margin:2px 0 6px}.cdots button{width:22px;height:22px;display:grid;place-items:center}
+.cdots button::after{content:"";width:6px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--teal) 25%,var(--line));transition:width .2s,background .2s}
+.cdots button[aria-pressed=true]::after{width:18px;background:var(--teal)}.cdots button:active{transform:none}
+.donutwrap .seg-s{cursor:pointer;transition:opacity .2s,stroke-width .2s}
+.chin{animation:chin .28s cubic-bezier(.2,.8,.2,1)}.chin.l{animation-name:chinl}@keyframes chin{from{opacity:0;transform:translateX(24px)}}@keyframes chinl{from{opacity:0;transform:translateX(-24px)}}
+.crow.tap{margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px}.crow.tap.sel,.crow.tap.sel:hover{background:color-mix(in srgb,var(--cc) 12%,var(--soft))}
+#insInner .cdots+.cattitle{margin-top:4px}
 .dbadge{cursor:pointer}.dbadge circle{filter:drop-shadow(0 1px 2px rgb(0 0 0/.18))}
 .crow .cic{display:flex;align-items:center;gap:10px}.crow .cic .eic{width:30px;height:30px;font-size:13px}.crow .cic .eic svg{width:16px;height:16px}
 .pwwrap{position:relative;display:block}.pwwrap .txt{padding-right:52px}
@@ -726,19 +740,20 @@ button:not(.ent):not(:disabled):active,button.press:not(.ent){transform:scale(.9
   </section>
 </main>
 
-<div class="modal bdsheet" id="bdModal" hidden role="dialog" aria-modal="true" aria-labelledby="bdTitle"><div class="bdpanel"><div class="bdgrab" aria-hidden="true"></div><div class="bdhead"><h2 id="bdTitle">Breakdown</h2><button type="button" class="xbtn" data-act="bd-close" aria-label="Close breakdown"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="modal bdsheet" id="bdModal" hidden role="dialog" aria-modal="true" aria-labelledby="bdTitle"><div class="bdpanel"><div class="bdgrab" aria-hidden="true"></div><div class="bdhead"><h2 id="bdTitle" class="sronly">Breakdown</h2><div class="bpills"><button type="button" class="bpill" id="bpPer" data-act="bp-menu" data-v="per" aria-haspopup="menu"><span>This week</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="bpill" id="bpFlow" data-act="bp-menu" data-v="flow" aria-haspopup="menu"><span>Spent</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="bpmenu" id="bpMenu" role="menu" hidden></div></div><button type="button" class="xbtn" data-act="bd-close" aria-label="Close breakdown"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="inscard open" id="insCard">
       <span hidden><span id="insMini"></span><span id="insSum"></span></span>
       <div class="insbody" id="insBody"><div class="insinner" id="insInner">
-        <div class="bdctl"><select class="sel" id="bdPeriod" aria-label="Period"><option value="day">Today</option><option value="week">This week</option><option value="month">This month</option><option value="all">All time</option></select><div class="seg"><button data-act="flow" data-v="out" aria-pressed="true">Spent</button><button data-act="flow" data-v="in" aria-pressed="false">Money in</button></div></div>
+        <div class="bdctl" hidden><select class="sel" id="bdPeriod" aria-label="Period"><option value="day">Today</option><option value="week">This week</option><option value="month">This month</option><option value="all">All time</option></select><div class="seg"><button data-act="flow" data-v="out" aria-pressed="true">Spent</button><button data-act="flow" data-v="in" aria-pressed="false">Money in</button></div></div>
         <h2 id="flowTitle" hidden>Spending</h2><div class="tiles" id="tiles" hidden></div>
-        <div class="seg ctabs" role="group" aria-label="Chart type"><button data-act="ctype" data-v="donut" aria-pressed="true">Donut</button><button data-act="ctype" data-v="line" aria-pressed="false">Line</button><button data-act="ctype" data-v="bar" aria-pressed="false">Bars</button></div>
+        <div class="seg ctabs" role="group" aria-label="Chart type" hidden><button data-act="ctype" data-v="donut" aria-pressed="true">Donut</button><button data-act="ctype" data-v="line" aria-pressed="false">Line</button><button data-act="ctype" data-v="bar" aria-pressed="false">Bars</button></div>
         <div class="donutwrap" id="donutWrap"></div>
         <div id="lineWrap" hidden>
           <div class="chhead"><div class="readout" id="readout"></div></div>
           <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Spending over time"></svg></div>
           <div class="legend" id="legend"></div>
         </div>
+        <div class="cdots" role="group" aria-label="Chart"><button type="button" data-act="ctype" data-v="donut" aria-label="Donut chart"></button><button type="button" data-act="ctype" data-v="line" aria-label="Line chart"></button><button type="button" data-act="ctype" data-v="bar" aria-label="Bar chart"></button></div>
         <h2 id="catTitle" class="cattitle">By category</h2><div class="rows" id="catRows"></div>
       </div></div>
     </div>
@@ -797,7 +812,7 @@ let S={settings:JSON.parse(JSON.stringify(DEF)),entries:[],goals:[],limits:[]};
 let selDay=null;
 let catEdit=false,catColor=null,flow='out',catPage=null,cpA=null,cpB=null,cpShort='This month';
 let gOpen=null,gMode=null,gEdit=null,gColor='#0f766e',gArm=null,gDelArm=false;
-let aMore=null,aStep='pick',aGoal=null,gotLim=false,aRepDays=[],aRepTouched=false,recs=[],gotRec=false,recSynced=null,aRep='once',recOpen=null,recStopArm=false,fbType='idea',profWrote={};
+let bdSel=null,aMore=null,aStep='pick',aGoal=null,gotLim=false,aRepDays=[],aRepTouched=false,recs=[],gotRec=false,recSynced=null,aRep='once',recOpen=null,recStopArm=false,fbType='idea',profWrote={};
 let F=null,user=null,loaded=false,authMode='login',formKind='signin',mergeFrom=null,logoutArm=false,unsubs=[],view='overview',period='week',weekOff=0,ctype='donut',hType='all',hCat='all',editing=null,aType='out',aCat=null,newColor=PAL[1],delArm=false,catArm=null,chart=null,aDay=0,aPick=false,calM=0;
 
 /* ---------- storage (Firebase Firestore) ---------- */
@@ -877,6 +892,7 @@ function renderOverview(){const now=Date.now();renderInstall();renderLimHint();
   {const ps=$('#bdPeriod');if(ps&&ps.value!==period){ps.value=period;if(ps._ddSync)ps._ddSync()}}
   $('#tiles').innerHTML=['day','week','month','all'].map(k=>`<button class="tile" data-act="period" data-v="${k}" aria-pressed="${k===period}"><span>${R[k][2]}</span><b class="num">${esc(money(sum(R[k][0],R[k][1],flow)))}</b></button>`).join('');
   document.querySelectorAll('[data-act=ctype]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===ctype));
+  {const PL={day:'Today',week:'This week',month:'This month',all:'All time'};$('#bpPer span').textContent=PL[period];$('#bpFlow span').textContent=flow==='in'?'Money in':'Spent'}
   $('#lineWrap').hidden=ctype==='donut';$('#donutWrap').hidden=ctype!=='donut';
   chart=chartData();if(ctype!=='donut'){drawChart();setReadout(chart.L.length-1)}
   renderInsSummary();
@@ -886,16 +902,16 @@ function renderOverview(){const now=Date.now();renderInstall();renderLimHint();
     const SRC=['#0f766e','#14b8a6','#0891b2','#4f7fe0','#7a9e3b','#6b7a78'],src={};
     for(const e of S.entries)if(e.type==='in'&&e.ts>=a&&e.ts<b){const k=(e.note||'Other').trim()||'Other',key=k.toLowerCase();if(!src[key])src[key]={name:k,v:0};src[key].v+=e.amount;tot+=e.amount}
     const rs=Object.values(src).sort((x,y)=>y.v-x.v);
-    $('#catTitle').textContent='By source · '+lbl.toLowerCase();
-    $('#donutWrap').innerHTML=donutSVG(rs.map((r,i)=>({name:r.name,v:r.v,color:SRC[i%SRC.length]})),tot,'Money in · '+lbl.toLowerCase(),'No money in yet');
-    $('#catRows').innerHTML=rs.length?rs.map((r,i)=>{const col=SRC[i%SRC.length],p=r.v/tot*100;return`<div class="crow"><span><span class="dot" style="background:${col}"></span>${esc(r.name)}</span><span class="num">${esc(money(r.v))} <span class="note">${Math.round(p)}%</span></span><div class="bar"><i style="width:${p}%;background:${col}"></i></div></div>`}).join('')
+    $('#catTitle').textContent='By source';
+    $('#donutWrap').innerHTML=donutSVG(rs.map((r,i)=>({id:'in:'+i,name:r.name,v:r.v,color:SRC[i%SRC.length]})),tot,'Money in','No money in yet',bdSel);
+    $('#catRows').innerHTML=rs.length?rs.map((r,i)=>{const col=SRC[i%SRC.length],p=r.v/tot*100;return`<div class="crow tap${bdSel==='in:'+i?' sel':''}" style="--cc:${col}" role="button" tabindex="0" data-act="bd-pick" data-v="in:${i}"><span class="cic"><span class="eic" style="background:color-mix(in srgb,${col} 15%,var(--soft));color:${col}">${esc((r.name.trim()[0]||'?').toUpperCase())}</span>${esc(r.name)}</span><span class="num">${esc(money(r.v))} <span class="note">${Math.round(p)}%</span></span><div class="bar"><i style="width:${p}%;background:${col}"></i></div></div>`}).join('')
       :`<div class="empty">No money in ${period==='all'?'yet':lbl.toLowerCase()==='today'?'today':'in '+lbl.toLowerCase()}. Add your pay with + and choose Money in.</div>`;
     return}
   for(const e of S.entries)if(e.type==='out'&&e.ts>=a&&e.ts<b){by[e.cat]=(by[e.cat]||0)+e.amount;tot+=e.amount}
-  $('#catTitle').textContent='By category · '+lbl.toLowerCase();
+  $('#catTitle').textContent='By category';
   const rows=Object.entries(by).sort((x,y)=>y[1]-x[1]),dcol=distinctCols(rows.map(([id])=>catOf(id).color));
-  $('#donutWrap').innerHTML=donutSVG(rows.map(([id,v],i)=>({id,name:catOf(id).name,v,color:dcol[i]})),tot,'Spent · '+lbl.toLowerCase(),'Nothing spent yet');
-  $('#catRows').innerHTML=rows.length?rows.map(([id,v],i)=>{const c={...catOf(id),color:dcol[i]},p=v/tot*100;return`<div class="crow tap" role="button" tabindex="0" data-act="cat-hist" data-v="${esc(id)}" aria-label="See ${esc(c.name)} entries"><span class="cic">${entIcon(c.name,c.color)}${esc(c.name)}</span><span class="num">${esc(money(v))} <span class="note">${Math.round(p)}%</span></span><div class="bar"><i style="width:${p}%;background:${c.color}"></i></div></div>`}).join('')
+  $('#donutWrap').innerHTML=donutSVG(rows.map(([id,v],i)=>({id,name:catOf(id).name,v,color:dcol[i],open:true})),tot,'Spent','Nothing spent yet',bdSel);
+  $('#catRows').innerHTML=rows.length?rows.map(([id,v],i)=>{const c={...catOf(id),color:dcol[i]},p=v/tot*100;return`<div class="crow tap${bdSel===id?' sel':''}" style="--cc:${c.color}" role="button" tabindex="0" data-act="bd-pick" data-v="${esc(id)}" aria-label="${esc(c.name)}"><span class="cic">${entIcon(c.name,c.color)}${esc(c.name)}</span><span class="num">${esc(money(v))} <span class="note">${Math.round(p)}%</span></span><div class="bar"><i style="width:${p}%;background:${c.color}"></i></div></div>`}).join('')
     :`<div class="empty">${S.entries.length?'No spending '+(period==='all'?'yet':lbl.toLowerCase()==='today'?'today':'in '+lbl.toLowerCase())+'.':'Nothing logged yet. Tap + to add a purchase or your pay.'}</div>`}
 // how far back the week arrows go: the week of your first entry (or this week)
 function minWeekOff(){const ts=S.entries.filter(e=>e.type==='in'||e.type==='out').map(e=>e.ts);if(!ts.length)return 0;
@@ -1164,13 +1180,18 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='period'){period=v;renderOverview()}
   else if(a==='ins-toggle'){toggleIns()}
   else if(a==='bd-open'){openBd()}
+  else if(a==='bd-pick'){if(!v)return;if(bdSel===v){if(flow==='out'&&v!=='more'&&!v.startsWith('in:'))openCatPage(v)}else{bdSel=v;if(ctype!=='donut'){}renderOverview()}}
+  else if(a==='bp-menu'){const m=$('#bpMenu');if(!m.hidden&&m.dataset.for===v){m.hidden=true;return}m.dataset.for=v;const btn=v==='per'?$('#bpPer'):$('#bpFlow');m.style.left=btn.offsetLeft+'px';
+    const opts=v==='per'?[['day','Today'],['week','This week'],['month','This month'],['all','All time']]:[['out','Spent'],['in','Money in']],cur=v==='per'?period:flow;
+    m.innerHTML=opts.map(([k,l])=>`<button type="button" role="menuitemradio" aria-checked="${k===cur}" data-act="bp-set" data-k="${v}" data-v="${k}">${l}</button>`).join('');m.hidden=false;try{m.querySelector('[aria-checked=true]').focus()}catch(_){}}
+  else if(a==='bp-set'){const k=b.dataset.k;$('#bpMenu').hidden=true;bdSel=null;if(k==='per')period=v;else flow=v;renderOverview()}
   else if(a==='pin-open'){showGoal(v)}
   else if(a==='bd-close'){closeBd()}
   else if(a==='cat-hist'){openCatHistory(v)}
   else if(a==='cat-page'){openCatPage(v)}
   else if(a==='cat-back'){catPage=null;renderCats();window.scrollTo(0,0)}
   else if(a==='cat-range'){openHf('cat')}
-  else if(a==='ctype'){ctype=v;try{localStorage.setItem('seaslate-ctype',v)}catch(_){}renderOverview()}
+  else if(a==='ctype'){const ord=['donut','line','bar'],dir=ord.indexOf(v)<ord.indexOf(ctype)?'l':'';ctype=v;setTimeout(()=>{const el=ctype==='donut'?$('#donutWrap'):$('#lineWrap');el.classList.remove('chin','l');void el.offsetWidth;el.classList.add('chin');if(dir)el.classList.add('l')},0);try{localStorage.setItem('seaslate-ctype',v)}catch(_){}renderOverview()}
   else if(a==='atype'){aType=v;renderAdd()}
   else if(a==='acat'){aCat=v;renderAdd()}
   else if(a==='pw-toggle'){const inp=document.getElementById(v),on=inp.type==='password';inp.type=on?'text':'password';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Hide password':'Show password');b.innerHTML=on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';try{inp.focus({preventScroll:true})}catch(_){}}
@@ -1728,17 +1749,17 @@ function applyIns(animate){const o=true,c=$('#insCard');if(!c)return;c.classList
 function toggleIns(){const o=!insOpen();try{localStorage.setItem(INS_KEY,o?'1':'0')}catch(e){}applyIns(true);
   if(o)setTimeout(()=>{try{$('#insCard').scrollIntoView({behavior:'smooth',block:'nearest'})}catch(_){}},380)}
 // Donut: slices in each category's colour, tiny ones grouped, total in the middle.
-function distinctCols(cols){const seen={};return cols.map(c=>{const k=String(c).toLowerCase(),n=seen[k]=(seen[k]||0)+1;return n===1?c:n===2?`color-mix(in srgb,${c} 55%,#fff)`:n===3?`color-mix(in srgb,${c} 65%,#000)`:`color-mix(in srgb,${c} 35%,#fff)`})}
+function distinctCols(cols){const seen={};return cols.map(c=>{const k=String(c).toLowerCase(),n=seen[k]=(seen[k]||0)+1;return n===1?c:n===2?`color-mix(in srgb,${c} 68%,#000)`:n===3?`color-mix(in srgb,${c} 50%,#000)`:`color-mix(in srgb,${c} 82%,#000)`})}
 function iconInner(name){const h=entIcon(name,'#000'),m=h.match(/<svg[^>]*>([\s\S]*?)<\/svg>/);return m?{svg:m[1]}:{letter:(String(name||'?').trim()[0]||'?').toUpperCase()}}
-function donutSVG(items,total,label,empty){const S0=200,sw=30,r=(S0-sw)/2,C=2*Math.PI*r,cx=S0/2;
+function donutSVG(items,total,label,empty,sel){const S0=200,sw=30,r=(S0-sw)/2,C=2*Math.PI*r,cx=S0/2;
   if(!items.length||!(total>0))return`<svg viewBox="0 0 ${S0} ${S0}" role="img" aria-label="${esc(empty)}"><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="var(--line)" stroke-width="${sw}"/><text x="50%" y="52%" text-anchor="middle" font-size="14" fill="var(--mute)">${esc(empty)}</text></svg>`;
-  let list=items.slice();if(list.length>6){const top=list.slice(0,5),rest=list.slice(5);list=top.concat([{name:'Smaller ones',n:rest.length,v:rest.reduce((t,x)=>t+x.v,0),color:'#9aa9a6'}])}
+  let list=items.slice();if(list.length>7){const top=list.slice(0,6),rest=list.slice(6);list=top.concat([{id:'more',name:'Smaller ones',n:rest.length,v:rest.reduce((t,x)=>t+x.v,0),color:'#9aa9a6'}])}
   const gap=list.length>1?2.5:0;let o=0;
-  let badges='';
-  const segs=list.map(x=>{const L=x.v/total*C,len=Math.max(.5,L-gap);
-    if(x.v/total>=0.06){const ang=((o+L/2)/C)*2*Math.PI-Math.PI/2,bx=cx+r*Math.cos(ang),by=cx+r*Math.sin(ang),ic=x.id?iconInner(x.name):{letter:x.n?'+'+x.n:(x.name||'?')[0].toUpperCase()};
-      badges+=`<g class="dbadge"${x.id?` data-act="cat-hist" data-v="${esc(x.id)}"`:''}><circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="12" fill="var(--soft)"/>${ic.svg?`<svg x="${(bx-7).toFixed(1)}" y="${(by-7).toFixed(1)}" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="${esc(x.color)}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ic.svg}</svg>`:`<text x="${bx.toFixed(1)}" y="${(by+4.5).toFixed(1)}" text-anchor="middle" font-size="${ic.letter&&ic.letter.length>1?11:12.5}" font-weight="700" fill="${esc(x.color)}">${esc(ic.letter)}</text>`}<title>${esc(x.name)}</title></g>`}const sg=`<circle class="${x.id?'seg-s':''}"${x.id?` data-act="cat-hist" data-v="${esc(x.id)}"`:''} cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${esc(x.color)}" stroke-width="${sw}" stroke-dasharray="${len} ${C}" stroke-dashoffset="${-o}" transform="rotate(-90 ${cx} ${cx})"><title>${esc(x.name)}: ${esc(money(x.v))} (${Math.round(x.v/total*100)}%)</title></circle>`;o+=L;return sg}).join('');
-  return`<svg viewBox="0 0 ${S0} ${S0}" role="img" aria-label="${esc(label)}: ${esc(money(total))}">${segs}${badges}<text x="50%" y="45%" text-anchor="middle" font-size="12" fill="var(--mute)">${esc(label)}</text><text x="50%" y="58%" text-anchor="middle" font-size="24" font-weight="700" fill="var(--ink)" class="num">${esc(money(total))}</text></svg>`}
+  const has=sel&&list.some(x=>x.id===sel);
+  const segs=list.map(x=>{const L=x.v/total*C,len=Math.max(.5,L-gap),on=has&&x.id===sel,dim=has&&!on;const sg=`<circle class="seg-s" data-act="bd-pick" data-v="${esc(x.id||'')}" cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${esc(x.color)}" stroke-width="${on?sw+8:sw}" stroke-dasharray="${len} ${C}" stroke-dashoffset="${-o}" transform="rotate(-90 ${cx} ${cx})" opacity="${dim?.28:1}"><title>${esc(x.name)}: ${esc(money(x.v))} (${Math.round(x.v/total*100)}%)</title></circle>`;o+=L;return sg}).join('');
+  if(has){const x=list.find(y=>y.id===sel),canOpen=!!x.open;
+    return`<svg viewBox="-6 -6 ${S0+12} ${S0+12}" role="img" aria-label="${esc(x.name)}: ${esc(money(x.v))}">${segs}<text x="${cx}" y="${cx-18}" text-anchor="middle" font-size="14" font-weight="700" fill="${esc(x.color)}">${esc(x.name.length>16?x.name.slice(0,15)+'…':x.name)}</text><text x="${cx}" y="${cx+11}" text-anchor="middle" font-size="26" font-weight="700" fill="var(--ink)" class="num">${esc(money(x.v))}</text><text x="${cx}" y="${cx+30}" text-anchor="middle" font-size="11" fill="var(--mute)">${Math.round(x.v/total*100)}%${canOpen?' · tap again to open':''}</text></svg>`}
+  return`<svg viewBox="-6 -6 ${S0+12} ${S0+12}" role="img" aria-label="${esc(label)}: ${esc(money(total))}">${segs}<text x="${cx}" y="${cx-14}" text-anchor="middle" font-size="12" fill="var(--mute)">${esc(label)}</text><text x="${cx}" y="${cx+13}" text-anchor="middle" font-size="26" font-weight="700" fill="var(--ink)" class="num">${esc(money(total))}</text><text x="${cx}" y="${cx+32}" text-anchor="middle" font-size="11" fill="var(--mute)">tap a slice</text></svg>`}
 function miniDonut(items,total){const S0=44,sw=8,r=(S0-sw)/2,C=2*Math.PI*r,cx=S0/2;let o=0;
   if(!items.length)return`<svg viewBox="0 0 44 44" width="44" height="44"><circle cx="22" cy="22" r="${r}" fill="none" stroke="var(--line)" stroke-width="${sw}"/></svg>`;
   return`<svg viewBox="0 0 44 44" width="44" height="44">${items.map(x=>{const L=x.v/total*C;const s=`<circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${esc(x.color)}" stroke-width="${sw}" stroke-dasharray="${Math.max(.5,L-(items.length>1?1.5:0))} ${C}" stroke-dashoffset="${-o}" transform="rotate(-90 ${cx} ${cx})"/>`;o+=L;return s}).join('')}</svg>`}
@@ -1750,9 +1771,12 @@ function renderInsSummary(){const a=sow(Date.now()),b=addD(a,7),by={};let tot=0;
   $('#insSum').textContent=rows.length?rows[0].name+' was '+Math.round(rows[0].v/tot*100)+'% of this week':'Nothing spent this week yet';
   applyIns(false)}
 function openCatHistory(id){if(flow==='in')return;openCatPage(id)}
-function openBd(){$('#bdModal').hidden=false;renderOverview();if(ctype!=='donut')setTimeout(()=>{drawChart();if(chart)setReadout(chart.L.length-1)},60);setTimeout(()=>{try{$('#bdModal .xbtn').focus({preventScroll:true})}catch(_){}},50)}
+function openBd(){bdSel=null;$('#bpMenu').hidden=true;$('#bdModal').hidden=false;renderOverview();if(ctype!=='donut')setTimeout(()=>{drawChart();if(chart)setReadout(chart.L.length-1)},60);setTimeout(()=>{try{$('#bdModal .xbtn').focus({preventScroll:true})}catch(_){}},50)}
 function closeBd(){$('#bdModal').hidden=true;try{$('[data-act=bd-open]').focus({preventScroll:true})}catch(_){}}
-$('#bdModal').addEventListener('click',e=>{if(e.target.id==='bdModal')closeBd()});
+$('#bdModal').addEventListener('click',e=>{if(e.target.id==='bdModal')closeBd();if(!e.target.closest('.bpills'))$('#bpMenu').hidden=true;if(e.target.closest('#donutWrap')&&!e.target.closest('[data-act]')&&bdSel){bdSel=null;renderOverview()}});
+{let sx=0,sy=0,st=0;const area=$('#insInner');
+ area.addEventListener('pointerdown',e=>{if(!e.target.closest('#donutWrap,#lineWrap'))return;sx=e.clientX;sy=e.clientY;st=Date.now()},{passive:true});
+ area.addEventListener('pointerup',e=>{if(!st)return;const dx=e.clientX-sx,dy=e.clientY-sy,dt=Date.now()-st;st=0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5&&dt<600){const ord=['donut','line','bar'],i=ord.indexOf(ctype),n=dx<0?Math.min(2,i+1):Math.max(0,i-1);if(n!==i){const btn=document.querySelector(`.cdots [data-v=${ord[n]}]`);if(btn)btn.click()}}},{passive:true})}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#bdModal').hidden&&!document.querySelector('.dd-pop:not([hidden])'))closeBd()});
 function openCatPage(id){$('#bdModal').hidden=true;go('cats');catPage=id;cpA=som(Date.now());cpB=sod(Date.now());cpShort='This month';renderCats();window.scrollTo(0,0)}
 function fillIcon(c,p){const h=p>0?Math.round(10+p*.8):0,y=40-h*.4;const base=entIcon(c.name,c.color);

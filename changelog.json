@@ -2,6 +2,19 @@
  "repo": "seaslate/seaslate.github.io",
  "versions": [
   {
+   "v": "1.28",
+   "date": "2026-12-06",
+   "commit": null,
+   "match": "1.28 ",
+   "user": [
+    "Breakdown top is now two small pills: This week and Spent",
+    "Tap a slice or a row once to see it, tap again to open the category",
+    "Swipe the chart (or tap the dots) for donut, line and bars",
+    "Categories that share a colour get darker shades",
+    "No scroll bars anywhere in the app"
+   ]
+  },
+  {
    "v": "1.27",
    "date": "2026-12-06",
    "commit": null,
