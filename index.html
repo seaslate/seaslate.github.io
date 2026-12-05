@@ -440,8 +440,12 @@ body{-webkit-tap-highlight-color:transparent}
 .calg button:disabled{color:var(--line);cursor:default}
 /* 1.16 water: wash on save, profile water, pressed buttons */
 .app{position:relative;z-index:1}nav{z-index:5}
+.pwwrap{position:relative;display:block}.pwwrap .txt{padding-right:52px}
+.pweye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;color:var(--mute);border-radius:10px}
+.pweye:active{transform:translateY(-50%) scale(.94)}
+.pweye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.pweye[aria-pressed=true]{color:var(--teal)}
 #addForm .addbox>span:first-child,#addForm .addbox>label>span:first-child,#addForm label.addbox>span:first-child,#amtLbl{display:none}
-.mini{display:flex;gap:8px}.mini[hidden]{display:none}.mini button{flex:1;display:flex;justify-content:center;align-items:center;gap:7px;background:var(--soft);border-radius:999px;min-height:46px;font-weight:600;font-size:15px;color:var(--ink);padding:0 12px}.mini button[hidden]{display:none}
+.mini{display:flex;gap:16px;margin-bottom:6px}.mini[hidden]{display:none}.mini button{flex:1;display:flex;justify-content:center;align-items:center;gap:7px;background:var(--soft);border-radius:999px;min-height:46px;font-weight:600;font-size:15px;color:var(--ink);padding:0 12px}.mini button[hidden]{display:none}
 .mini button[aria-expanded=true]{background:color-mix(in srgb,var(--teal) 14%,var(--soft));color:var(--teal)}
 .mini svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.75;flex:none}
 .igrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px}
@@ -563,7 +567,7 @@ button:not(.ent):not(:disabled):active,button.press:not(.ent){transform:scale(.9
         <h2 id="aTitle">Welcome back</h2>
         <p class="note" id="aNote"></p>
         <label class="field" style="margin:0"><span>Email</span><input class="txt" id="aEmail" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"></label>
-        <label class="field" style="margin:0"><span>Password</span><input class="txt" id="aPass" type="password" autocomplete="current-password" placeholder="At least 6 characters"></label>
+        <label class="field" style="margin:0"><span>Password</span><span class="pwwrap"><input class="txt" id="aPass" type="password" autocomplete="current-password" placeholder="At least 6 characters"><button type="button" class="pweye" data-act="pw-toggle" data-v="aPass" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
         <label class="check" style="padding:0"><input type="checkbox" id="aKeep" checked><span>Keep me logged in on this device<small>Untick on shared computers. You'll be logged out when you close the browser.</small></span></label>
         <button class="primary" type="submit" id="aSubmit">Log in</button>
         <p class="note" id="aPriv" hidden style="margin:0">By creating an account you agree to how SeaSlate handles your data, explained in the <a href="privacy.html" style="color:var(--teal);font-weight:600">privacy policy</a>.</p>
@@ -711,7 +715,7 @@ button:not(.ent):not(:disabled):active,button.press:not(.ent){transform:scale(.9
       <p class="note" style="margin:0 0 12px" id="delText">This permanently deletes your account and every entry, category and setting in it. It can't be undone.</p>
       <div id="delStart"><button class="ghostbtn danger" data-act="del-start" style="padding-left:0">Delete my account…</button></div>
       <form id="delForm" hidden autocomplete="off">
-        <label class="field" id="delPassWrap" style="margin:0 0 10px"><span>Enter your password to confirm</span><input class="txt" type="password" id="delPass" autocomplete="current-password"></label>
+        <label class="field" id="delPassWrap" style="margin:0 0 10px"><span>Enter your password to confirm</span><span class="pwwrap"><input class="txt" type="password" id="delPass" autocomplete="current-password"><button type="button" class="pweye" data-act="pw-toggle" data-v="delPass" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
         <label class="check" style="padding:0 0 10px"><input type="checkbox" id="delSure"><span>I understand everything will be deleted forever</span></label>
         <p class="err" id="delErr"></p>
         <div class="btnrow" style="margin:0"><button type="button" class="ghostbtn" data-act="del-cancel">Cancel</button><button type="submit" class="ghostbtn danger" style="font-weight:600">Delete forever</button></div>
@@ -1167,6 +1171,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='ctype'){ctype=v;try{localStorage.setItem('seaslate-ctype',v)}catch(_){}renderOverview()}
   else if(a==='atype'){aType=v;renderAdd()}
   else if(a==='acat'){aCat=v;renderAdd()}
+  else if(a==='pw-toggle'){const inp=document.getElementById(v),on=inp.type==='password';inp.type=on?'text':'password';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Hide password':'Show password');b.innerHTML=on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';try{inp.focus({preventScroll:true})}catch(_){}}
   else if(a==='amore'){aMore=aMore===v?null:v;renderAdd()}
   else if(a==='apick'){aType=v;aStep='form';aCat=null;aRep='once';aRepDays=[];aRepTouched=false;if(v!=='save')aGoal=null;renderAdd();const f=$('#addForm');f.classList.remove('in');void f.offsetWidth;f.classList.add('in');setTimeout(()=>churnWaves('#v-add .addhero .waves'),40);setTimeout(()=>{try{$('#fAmt').focus()}catch(e){}},60)}
   else if(a==='add-pick'){aStep='pick';renderAdd();window.scrollTo(0,0)}

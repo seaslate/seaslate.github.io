@@ -2,6 +2,16 @@
  "repo": "seaslate/seaslate.github.io",
  "versions": [
   {
+   "v": "1.26",
+   "date": "2026-12-06",
+   "commit": null,
+   "match": "1.26 ",
+   "user": [
+    "An eye button on password boxes shows or hides what you type",
+    "More space between the Today and Once chips and above Save"
+   ]
+  },
+  {
    "v": "1.25",
    "date": "2026-12-06",
    "commit": null,
