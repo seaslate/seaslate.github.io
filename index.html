@@ -440,6 +440,16 @@ body{-webkit-tap-highlight-color:transparent}
 .calg button:disabled{color:var(--line);cursor:default}
 /* 1.16 water: wash on save, profile water, pressed buttons */
 .app{position:relative;z-index:1}nav{z-index:5}
+#addForm .addbox>span:first-child,#addForm .addbox>label>span:first-child,#addForm label.addbox>span:first-child,#amtLbl{display:none}
+.mini{display:flex;gap:8px}.mini[hidden]{display:none}.mini button{flex:1;display:flex;justify-content:center;align-items:center;gap:7px;background:var(--soft);border-radius:999px;min-height:46px;font-weight:600;font-size:15px;color:var(--ink);padding:0 12px}.mini button[hidden]{display:none}
+.mini button[aria-expanded=true]{background:color-mix(in srgb,var(--teal) 14%,var(--soft));color:var(--teal)}
+.mini svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.75;flex:none}
+.igrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px}
+.icat{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:2px 0;color:var(--ink)}
+.icat .eic{width:48px;height:48px;border-radius:50%;transition:box-shadow .15s}.icat .eic svg{width:22px;height:22px}
+.icat>span:last-child{font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.icat[aria-pressed=true] .eic{box-shadow:0 0 0 3px var(--soft),0 0 0 5px var(--cc)}.icat[aria-pressed=true]>span:last-child{font-weight:700}
+.icat.newc .eic{background:var(--bg);color:var(--teal);font-size:24px;font-weight:600}
 .plh{display:flex;justify-content:space-between;align-items:center;margin:18px 4px 10px}.plh h2{margin:0;font-size:17px}.plh .dsum{font-size:15px;color:var(--mute);font-weight:600}
 .plus{width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--teal);font-size:22px;font-weight:600;display:grid;place-items:center;line-height:1}.plus[hidden]{display:none}
 .wlist{display:grid;gap:12px}
@@ -608,7 +618,8 @@ button:not(.ent):not(:disabled):active,button.press:not(.ent){transform:scale(.9
       <div class="field addbox" id="catField"><span>Category</span><div class="chips" id="fCats"></div><div class="limhint" id="limHint" hidden></div></div>
       <label class="field addbox"><span id="noteLbl">What was it for?</span><input class="txt" id="fNote" maxlength="80" placeholder="e.g. Lunch with friends"></label>
       <div class="field addbox" id="repField"><span id="repLbl">Repeat</span><div class="seg repseg" role="group" aria-labelledby="repLbl"><button type="button" data-act="arep" data-v="once">Just once</button><button type="button" data-act="arep" data-v="week">Every week</button><button type="button" data-act="arep" data-v="month">Every month</button></div><div id="repPick"></div><p class="note" id="repNote" style="margin:10px 0 0"></p></div>
-      <div class="field addbox"><span>Date</span><div class="chips" id="fDays"></div><div class="cal" id="fCal" hidden></div><p class="note" id="whenNote" style="margin:10px 0 0"></p></div>
+      <div class="field addbox" id="dateField"><span>Date</span><div class="chips" id="fDays"></div><div class="cal" id="fCal" hidden></div><p class="note" id="whenNote" style="margin:10px 0 0"></p></div>
+      <div class="mini" id="aMini"><button type="button" data-act="amore" data-v="date" id="miniDate"></button><button type="button" data-act="amore" data-v="rep" id="miniRep"></button></div>
       <button class="primary" id="saveBtn" type="submit">Save</button>
       <div class="btnrow" id="editBtns" hidden><button type="button" class="ghostbtn" data-act="cancel">Cancel</button><button type="button" class="ghostbtn danger" data-act="del" id="delBtn">Delete</button></div>
     </form>
@@ -780,7 +791,7 @@ let S={settings:JSON.parse(JSON.stringify(DEF)),entries:[],goals:[],limits:[]};
 let selDay=null;
 let catEdit=false,catColor=null,flow='out',catPage=null,cpA=null,cpB=null,cpShort='This month';
 let gOpen=null,gMode=null,gEdit=null,gColor='#0f766e',gArm=null,gDelArm=false;
-let aStep='pick',aGoal=null,gotLim=false,aRepDays=[],aRepTouched=false,recs=[],gotRec=false,recSynced=null,aRep='once',recOpen=null,recStopArm=false,fbType='idea',profWrote={};
+let aMore=null,aStep='pick',aGoal=null,gotLim=false,aRepDays=[],aRepTouched=false,recs=[],gotRec=false,recSynced=null,aRep='once',recOpen=null,recStopArm=false,fbType='idea',profWrote={};
 let F=null,user=null,loaded=false,authMode='login',formKind='signin',mergeFrom=null,logoutArm=false,unsubs=[],view='overview',period='week',weekOff=0,ctype='donut',hType='all',hCat='all',editing=null,aType='out',aCat=null,newColor=PAL[1],delArm=false,catArm=null,chart=null,aDay=0,aPick=false,calM=0;
 
 /* ---------- storage (Firebase Firestore) ---------- */
@@ -917,7 +928,7 @@ fig.addEventListener('pointerleave',()=>{if(chart)setReadout(chart.L.length-1);c
 const ro=new ResizeObserver(drawChart);ro.observe($('#fig'));
 
 /* ---------- add / edit ---------- */
-function openAdd(entry){editing=entry||null;aStep=entry?'form':'pick';aGoal=entry&&entry.goal||null;aRep='once';aRepDays=[];aRepTouched=false;delArm=false;aDay=sod(entry?entry.ts:Date.now());aPick=false;calM=som(aDay);aType=entry?entry.type:'out';aCat=entry?entry.cat:null;
+function openAdd(entry){editing=entry||null;aMore=null;aStep=entry?'form':'pick';aGoal=entry&&entry.goal||null;aRep='once';aRepDays=[];aRepTouched=false;delArm=false;aDay=sod(entry?entry.ts:Date.now());aPick=false;calM=som(aDay);aType=entry?entry.type:'out';aCat=entry?entry.cat:null;
   $('#fAmt').value=entry?String(entry.amount):'';$('#fNote').value=entry?entry.note:'';go('add');if(entry)setTimeout(()=>{try{$('#fAmt').focus()}catch(e){}},50)}
 function activeGoals(){return isGuest()?[]:S.goals.filter(g=>!g.done).sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||a.created-b.created)}
 const SH_IC={out:'<path d="M12 5v14M6 13l6 6 6-6"/>',in:'<path d="M12 19V5M6 11l6-6 6 6"/>',save:'<path d="M12 3c3.5 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.5 6-11z"/>'};
@@ -945,9 +956,14 @@ function renderAdd(){setTimeout(renderAddLimit,0);
   if(aRep!=='once'&&!aRepTouched)aRepDays=[aRep==='week'?new Date(aDay).getDay():new Date(aDay).getDate()];
   $('#repPick').innerHTML=aRep==='once'?'':repGrid(aRep,aRepDays,'arepday');
   $('#repNote').textContent=aRep==='once'?'Logged one time only.':'Next one: '+fd(nextOcc({every:aRep,days:aRepDays,day:aRepDays[0]},aDay),{weekday:'short',day:'numeric',month:'short'});
-  $('#noteLbl').textContent=aType==='out'?'What was it for?':aType==='save'?'Note (optional)':'Where is it from?';$('#fNote').placeholder=aType==='out'?'e.g. Lunch with friends':aType==='save'?'e.g. Leftover from this week':'e.g. Weekly pay';
+  $('#noteLbl').textContent=aType==='out'?'What was it for?':aType==='save'?'Note (optional)':'Where is it from?';$('#fNote').placeholder=$('#noteLbl').textContent;$('#fNote').setAttribute('aria-label',$('#noteLbl').textContent);$('#fAmt').setAttribute('aria-label',$('#amtLbl').textContent);
+  {const td0=sod(Date.now()),yd0=addD(td0,-1),showRep=!editing&&aType!=='save';if(!showRep&&aMore==='rep')aMore=null;
+   $('#dateField').hidden=aMore!=='date';$('#repField').hidden=aMore!=='rep'||!showRep;
+   const md=$('#miniDate');md.setAttribute('aria-expanded',aMore==='date');md.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'+esc(aDay===td0?'Today':aDay===yd0?'Yesterday':fd(aDay,{weekday:'short',day:'numeric',month:'short'}));
+   const mr=$('#miniRep');mr.hidden=!showRep;mr.setAttribute('aria-expanded',aMore==='rep');mr.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>'+(aRep==='week'?'Every week':aRep==='month'?'Every month':'Once')}
   const cats=S.settings.cats.filter(c=>!c.hidden||c.id===aCat);
-  $('#fCats').innerHTML=cats.map(c=>`<button type="button" class="chip" data-act="acat" data-v="${esc(c.id)}" aria-pressed="${c.id===aCat}"><span class="dot" style="background:${c.color}"></span>${esc(c.name)}</button>`).join('')+(isGuest()?`<button type="button" class="chip ghost" data-act="nav" data-v="cats">+ New category</button>`:`<button type="button" class="chip ghost" data-act="cat-new-add">+ New category</button>`);
+  $('#fCats').className='igrid';
+  $('#fCats').innerHTML=cats.map(c=>`<button type="button" class="icat" style="--cc:${esc(c.color)}" data-act="acat" data-v="${esc(c.id)}" aria-pressed="${c.id===aCat}">${entIcon(c.name,c.color)}<span>${esc(c.name)}</span></button>`).join('')+`<button type="button" class="icat newc" data-act="${isGuest()?'nav':'cat-new-add'}" data-v="cats" aria-label="New category"><span class="eic">+</span><span>New</span></button>`;
   const td=sod(Date.now()),yd=addD(td,-1),older=aDay<yd;
   $('#fDays').innerHTML=`<button type="button" class="chip" data-act="aday" data-v="0" aria-pressed="${aDay===td&&!aPick}">Today</button><button type="button" class="chip" data-act="aday" data-v="1" aria-pressed="${aDay===yd&&!aPick}">Yesterday</button><button type="button" class="chip" data-act="aday" data-v="pick" aria-pressed="${older||aPick}">${older?esc(fd(aDay,{weekday:'short',day:'numeric',month:'short'})):'Earlier day'}</button>`;
   const cal=$('#fCal');cal.hidden=!(older||aPick);if(!cal.hidden){
@@ -1151,11 +1167,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='ctype'){ctype=v;try{localStorage.setItem('seaslate-ctype',v)}catch(_){}renderOverview()}
   else if(a==='atype'){aType=v;renderAdd()}
   else if(a==='acat'){aCat=v;renderAdd()}
+  else if(a==='amore'){aMore=aMore===v?null:v;renderAdd()}
   else if(a==='apick'){aType=v;aStep='form';aCat=null;aRep='once';aRepDays=[];aRepTouched=false;if(v!=='save')aGoal=null;renderAdd();const f=$('#addForm');f.classList.remove('in');void f.offsetWidth;f.classList.add('in');setTimeout(()=>churnWaves('#v-add .addhero .waves'),40);setTimeout(()=>{try{$('#fAmt').focus()}catch(e){}},60)}
   else if(a==='add-pick'){aStep='pick';renderAdd();window.scrollTo(0,0)}
   else if(a==='agoal'){aGoal=v;renderAdd()}
-  else if(a==='aday'){const td=sod(Date.now());if(v==='pick'){aPick=true;if(aPick&&aDay<addD(td,-1)){renderAdd();return}aPick=true;calM=som(aDay);renderAdd()}else{aPick=false;aDay=addD(td,-v);calM=som(aDay);renderAdd()}}
-  else if(a==='cday'){const t=+v;if(t<=sod(Date.now())){aDay=t;aPick=true;renderAdd()}}
+  else if(a==='aday'){const td=sod(Date.now());if(v==='pick'){aPick=true;if(aPick&&aDay<addD(td,-1)){renderAdd();return}aPick=true;calM=som(aDay);renderAdd()}else{aPick=false;aDay=addD(td,-v);calM=som(aDay);aMore=null;renderAdd()}}
+  else if(a==='cday'){const t=+v;if(t<=sod(Date.now())){aDay=t;aPick=true;aMore=null;renderAdd()}}
   else if(a==='cmon'){calM=addM(calM,+v);renderAdd()}
   else if(a==='htype'){hType=v;renderHistory()}
   else if(a==='edit'){const en=S.entries.find(x=>x.id===v);if(en)openAdd(en)}
@@ -1176,7 +1193,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='sort-pick'){sortPick(b.dataset.id,b.dataset.c)}
   else if(a==='sort-done'){sortDone()}
   else if(a==='news-ok'){newsOk()}
-  else if(a==='arep'){if(v!==aRep){aRepTouched=false}aRep=v;renderAdd()}
+  else if(a==='arep'){if(v!==aRep){aRepTouched=false}aRep=v;if(v==='once')aMore=null;renderAdd()}
   else if(a==='arepday'){aRepTouched=true;aRepDays=toggleDay(aRepDays,+v);renderAdd()}
   else if(a==='recday'){recEditDays=toggleDay(recEditDays,+v);const r=recs.find(x=>x.id===recOpen);if(r)$('#recDays').innerHTML=repGrid(r.every,recEditDays,'recday')}
   else if(a==='rec-ok'){$('#recAdded').hidden=true}

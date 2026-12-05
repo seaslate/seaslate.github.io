@@ -2,6 +2,16 @@
  "repo": "seaslate/seaslate.github.io",
  "versions": [
   {
+   "v": "1.25",
+   "date": "2026-12-06",
+   "commit": null,
+   "match": "1.25 ",
+   "user": [
+    "Add form is quieter: no headings, categories are round icons",
+    "Date and Repeat are two small chips (Today, Once) that open their choices when tapped"
+   ]
+  },
+  {
    "v": "1.24",
    "date": "2026-12-05",
    "commit": null,
