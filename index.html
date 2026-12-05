@@ -812,7 +812,7 @@ let S={settings:JSON.parse(JSON.stringify(DEF)),entries:[],goals:[],limits:[]};
 let selDay=null;
 let catEdit=false,catColor=null,flow='out',catPage=null,cpA=null,cpB=null,cpShort='This month';
 let gOpen=null,gMode=null,gEdit=null,gColor='#0f766e',gArm=null,gDelArm=false;
-let bdSel=null,aMore=null,aStep='pick',aGoal=null,gotLim=false,aRepDays=[],aRepTouched=false,recs=[],gotRec=false,recSynced=null,aRep='once',recOpen=null,recStopArm=false,fbType='idea',profWrote={};
+let catFrom=null,bdSel=null,aMore=null,aStep='pick',aGoal=null,gotLim=false,aRepDays=[],aRepTouched=false,recs=[],gotRec=false,recSynced=null,aRep='once',recOpen=null,recStopArm=false,fbType='idea',profWrote={};
 let F=null,user=null,loaded=false,authMode='login',formKind='signin',mergeFrom=null,logoutArm=false,unsubs=[],view='overview',period='week',weekOff=0,ctype='donut',hType='all',hCat='all',editing=null,aType='out',aCat=null,newColor=PAL[1],delArm=false,catArm=null,chart=null,aDay=0,aPick=false,calM=0;
 
 /* ---------- storage (Firebase Firestore) ---------- */
@@ -1180,7 +1180,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='period'){period=v;renderOverview()}
   else if(a==='ins-toggle'){toggleIns()}
   else if(a==='bd-open'){openBd()}
-  else if(a==='bd-pick'){if(!v)return;if(bdSel===v){if(flow==='out'&&v!=='more'&&!v.startsWith('in:'))openCatPage(v)}else{bdSel=v;if(ctype!=='donut'){}renderOverview()}}
+  else if(a==='bd-pick'){if(!v)return;if(bdSel===v){if(flow==='out'&&v!=='more'&&!v.startsWith('in:')){openCatPage(v);catFrom='overview'}}else{bdSel=v;if(ctype!=='donut'){}renderOverview()}}
   else if(a==='bp-menu'){const m=$('#bpMenu');if(!m.hidden&&m.dataset.for===v){m.hidden=true;return}m.dataset.for=v;const btn=v==='per'?$('#bpPer'):$('#bpFlow');m.style.left=btn.offsetLeft+'px';
     const opts=v==='per'?[['day','Today'],['week','This week'],['month','This month'],['all','All time']]:[['out','Spent'],['in','Money in']],cur=v==='per'?period:flow;
     m.innerHTML=opts.map(([k,l])=>`<button type="button" role="menuitemradio" aria-checked="${k===cur}" data-act="bp-set" data-k="${v}" data-v="${k}">${l}</button>`).join('');m.hidden=false;try{m.querySelector('[aria-checked=true]').focus()}catch(_){}}
@@ -1189,7 +1189,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='bd-close'){closeBd()}
   else if(a==='cat-hist'){openCatHistory(v)}
   else if(a==='cat-page'){openCatPage(v)}
-  else if(a==='cat-back'){catPage=null;renderCats();window.scrollTo(0,0)}
+  else if(a==='cat-back'){if(catFrom==='overview'){catFrom=null;go('overview');window.scrollTo(0,0);return}catPage=null;renderCats();window.scrollTo(0,0)}
   else if(a==='cat-range'){openHf('cat')}
   else if(a==='ctype'){const ord=['donut','line','bar'],dir=ord.indexOf(v)<ord.indexOf(ctype)?'l':'';ctype=v;setTimeout(()=>{const el=ctype==='donut'?$('#donutWrap'):$('#lineWrap');el.classList.remove('chin','l');void el.offsetWidth;el.classList.add('chin');if(dir)el.classList.add('l')},0);try{localStorage.setItem('seaslate-ctype',v)}catch(_){}renderOverview()}
   else if(a==='atype'){aType=v;renderAdd()}
@@ -1778,7 +1778,7 @@ $('#bdModal').addEventListener('click',e=>{if(e.target.id==='bdModal')closeBd();
  area.addEventListener('pointerdown',e=>{if(!e.target.closest('#donutWrap,#lineWrap'))return;sx=e.clientX;sy=e.clientY;st=Date.now()},{passive:true});
  area.addEventListener('pointerup',e=>{if(!st)return;const dx=e.clientX-sx,dy=e.clientY-sy,dt=Date.now()-st;st=0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5&&dt<600){const ord=['donut','line','bar'],i=ord.indexOf(ctype),n=dx<0?Math.min(2,i+1):Math.max(0,i-1);if(n!==i){const btn=document.querySelector(`.cdots [data-v=${ord[n]}]`);if(btn)btn.click()}}},{passive:true})}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#bdModal').hidden&&!document.querySelector('.dd-pop:not([hidden])'))closeBd()});
-function openCatPage(id){$('#bdModal').hidden=true;go('cats');catPage=id;cpA=som(Date.now());cpB=sod(Date.now());cpShort='This month';renderCats();window.scrollTo(0,0)}
+function openCatPage(id){catFrom=null;$('#bdModal').hidden=true;go('cats');catPage=id;cpA=som(Date.now());cpB=sod(Date.now());cpShort='This month';renderCats();window.scrollTo(0,0)}
 function fillIcon(c,p){const h=p>0?Math.round(10+p*.8):0,y=40-h*.4;const base=entIcon(c.name,c.color);
   const w=h?`<svg class="wfill" viewBox="0 0 80 40" preserveAspectRatio="none" aria-hidden="true"><path class="slide t1" d="M0 ${y} Q5 ${y-2.5} 10 ${y} T20 ${y} T30 ${y} T40 ${y} T50 ${y} T60 ${y} T70 ${y} T80 ${y} V40 H0Z"/></svg>`:'';
   return base.replace('<span class="eic"','<span class="eic fill"').replace(/<\/span>$/,w+'</span>')}

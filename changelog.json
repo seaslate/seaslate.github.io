@@ -2,6 +2,15 @@
  "repo": "seaslate/seaslate.github.io",
  "versions": [
   {
+   "v": "1.29",
+   "date": "2026-12-06",
+   "commit": null,
+   "match": "1.29 ",
+   "user": [
+    "Opening a category from the Breakdown and pressing back takes you to the Overview"
+   ]
+  },
+  {
    "v": "1.28",
    "date": "2026-12-06",
    "commit": null,
