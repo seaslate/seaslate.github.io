@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="color-scheme" content="only light">
+<script>(function(){try{var t=localStorage.getItem('seaslate-theme')||'light';if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}})()</script>
+<style>:root[data-theme=dark]{color-scheme:dark;--bg:#0b1615;--soft:#13221f;--line:#223633;--ink:#e2eeeb;--mute:#8ea7a2;--teal:#178a7e;--tealsoft:#173a35;--on:#ffffff}:root[data-theme=dark] .hero{background:#11645c}</style>
+
+<meta name="robots" content="noindex">
+<title>SeaSlate</title>
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=EB+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:light-dark(#e3f0ec,#0b1615);--soft:light-dark(#ffffff,#12201e);--line:light-dark(#d2e3df,#20322f);
+--ink:light-dark(#0e2926,#e2eeeb);--mute:light-dark(#5a736f,#8ea7a2);
+--teal:light-dark(#0f766e,#2ec4b0);--tealsoft:light-dark(#d4eeea,#163833);--on:light-dark(#ffffff,#03201c);--warm:light-dark(#b4533c,#e58f78)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.app{max-width:460px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 18px 48px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.hero{position:relative;overflow:hidden;isolation:isolate;background:var(--teal);color:var(--on);border-radius:24px;padding:34px 20px 68px;text-align:center}
+.word{font-family:'EB Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:56px;line-height:1}
+.waves{position:absolute;left:0;right:0;bottom:0;width:100%;height:90px;z-index:-1;overflow:visible}
+.slide{animation:slide linear infinite}.s1{animation-duration:14s;--d:-200px}.s2{animation-duration:9s;--d:-160px}
+.bob{animation:bob ease-in-out infinite alternate}.b1{animation-duration:6s}.b2{animation-duration:4.5s;animation-delay:-2s}
+@keyframes slide{to{transform:translateX(var(--d))}}@keyframes bob{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
+.badge{width:60px;height:60px;border-radius:50%;background:var(--tealsoft);display:grid;place-items:center;margin:-30px auto 0;position:relative;border:4px solid var(--bg)}
+.badge.bad{background:light-dark(#f6ddd6,#3a201a)}
+.badge svg{width:26px;height:26px;fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.badge.bad svg{stroke:var(--warm)}
+.body{padding:0 4px}
+h1{font-size:24px;font-weight:600;margin:16px 0 6px;text-align:center}
+p{margin:0;color:var(--mute);text-align:center}
+.left h1,.left p{text-align:left}
+.btn{display:block;width:100%;text-align:center;background:var(--teal);color:var(--on);border:0;border-radius:14px;min-height:52px;padding:14px;font:600 17px Figtree,system-ui,sans-serif;margin-top:22px;text-decoration:none;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:default}
+.small{font-size:14px;margin-top:16px}
+label{display:block;margin-top:18px}label span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+input{width:100%;font:16px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+input:focus{outline:2px solid var(--teal);outline-offset:-1px;border-color:transparent}
+.err{color:var(--warm);font-size:14px;margin-top:10px;min-height:20px;text-align:left}
+.spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--tealsoft);border-top-color:var(--teal);margin:26px auto 0;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="hero"><svg class="waves" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true">
+    <g class="bob b1"><path class="slide s1" d="M0 38 Q50 24 100 38 T200 38 T300 38 T400 38 T500 38 T600 38 T700 38 T800 38 V120 H0Z" fill="currentColor" opacity=".09"/></g>
+    <g class="bob b2"><path class="slide s2" d="M0 58 Q40 48 80 58 T160 58 T240 58 T320 58 T400 58 T480 58 T560 58 T640 58 T720 58 T800 58 V120 H0Z" fill="currentColor" opacity=".1"/></g>
+  </svg><div class="word">SeaSlate</div></div>
+
+  <section id="loading"><div class="spin" role="status" aria-label="Working"></div><p class="small">One moment…</p></section>
+
+  <section id="done" class="body" hidden>
+    <div class="badge"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1 id="doneTitle">You're all set</h1>
+    <p id="doneText"></p>
+    <a class="btn" href="./">Open SeaSlate</a>
+    <p class="small" id="doneHint"></p>
+  </section>
+
+  <section id="reset" class="body left" hidden>
+    <h1 style="margin-top:22px">Choose a new password</h1>
+    <p id="resetFor"></p>
+    <form id="resetForm" novalidate>
+      <label><span>New password</span><input id="p1" type="password" autocomplete="new-password" placeholder="At least 6 characters"></label>
+      <label><span>Type it again</span><input id="p2" type="password" autocomplete="new-password"></label>
+      <p class="err" id="resetErr"></p>
+      <button class="btn" id="resetBtn" type="submit" style="margin-top:8px">Save new password</button>
+    </form>
+  </section>
+
+  <section id="fail" class="body" hidden>
+    <div class="badge bad"><svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg></div>
+    <h1 id="failTitle">This link didn't work</h1>
+    <p id="failText"></p>
+    <a class="btn" href="./">Open SeaSlate</a>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, applyActionCode, checkActionCode, verifyPasswordResetCode, confirmPasswordReset }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const $ = s => document.querySelector(s);
+function show(id) { for (const s of ["loading", "done", "reset", "fail"]) $("#" + s).hidden = s !== id; }
+function done(title, text, hint) { $("#doneTitle").textContent = title; $("#doneText").textContent = text; $("#doneHint").textContent = hint || ""; $("#doneHint").hidden = !hint; show("done"); }
+function fail(code) {
+  const used = code === "auth/invalid-action-code", old = code === "auth/expired-action-code";
+  $("#failTitle").textContent = old ? "This link has expired" : used ? "This link has already been used" : "This link didn't work";
+  $("#failText").textContent = old || used
+    ? "Links from SeaSlate emails only work once and expire after a while. Open SeaSlate and ask for a new email. If you already confirmed your email, you're fine — just open SeaSlate."
+    : "Something went wrong. Check your connection and try the link again, or open SeaSlate and ask for a new email.";
+  show("fail");
+}
+
+const q = new URLSearchParams(location.search);
+const mode = q.get("mode"), code = q.get("oobCode");
+const cfg = window.SEASLATE_FIREBASE || {};
+
+if (!mode || !code || !cfg.apiKey) {
+  fail("missing");
+} else {
+  const auth = getAuth(initializeApp(cfg));
+  try {
+    if (mode === "verifyEmail") {
+      const info = await checkActionCode(auth, code);
+      await applyActionCode(auth, code);
+      done("You're all set", `${info.data.email || "Your email"} is confirmed. Your SeaSlate account is ready.`,
+        "Signed up in the SeaSlate app on your home screen? Go back to it — it will notice you've confirmed.");
+    } else if (mode === "resetPassword") {
+      const email = await verifyPasswordResetCode(auth, code);
+      $("#resetFor").textContent = "For " + email;
+      show("reset");
+      $("#p1").focus();
+      $("#resetForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        const a = $("#p1").value, b = $("#p2").value, err = $("#resetErr");
+        err.textContent = "";
+        if (a.length < 6) { err.textContent = "Use at least 6 characters."; return; }
+        if (a !== b) { err.textContent = "The two passwords don't match."; return; }
+        $("#resetBtn").disabled = true;
+        try {
+          await confirmPasswordReset(auth, code, a);
+          done("Password changed", "You can now log in to SeaSlate with your new password.");
+        } catch (x) {
+          $("#resetBtn").disabled = false;
+          if (x.code === "auth/weak-password") err.textContent = "Use a stronger password with at least 6 characters.";
+          else fail(x.code);
+        }
+      });
+    } else if (mode === "recoverEmail") {
+      const info = await checkActionCode(auth, code);
+      await applyActionCode(auth, code);
+      done("Email restored", `Your SeaSlate account is back to ${info.data.email || "your old email"}. If you didn't ask for the change, reset your password too.`);
+    } else {
+      fail("unknown");
+    }
+  } catch (x) {
+    fail(x.code);
+  }
+}
+</script>
+</body>
+</html>

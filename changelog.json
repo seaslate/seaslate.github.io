@@ -1,0 +1,408 @@
+{
+  "repo": "seaslate/seaslate.github.io",
+  "versions": [
+    {
+      "v": "1.36",
+      "date": "2026-12-07",
+      "commit": null,
+      "match": "1.36 ",
+      "user": [
+        "All your goals are on the Overview now, the bigger the goal the bigger its shape"
+      ]
+    },
+    {
+      "v": "1.35",
+      "date": "2026-12-07",
+      "commit": null,
+      "match": "1.35 ",
+      "user": [
+        "Calmer balance card: the days are soft shapes, and the week name and arrows are gone",
+        "Tap the line under the number to pick a week",
+        "Swipe the big card to switch spaces too"
+      ]
+    },
+    {
+      "v": "1.34",
+      "date": "2026-12-07",
+      "commit": null,
+      "match": "1.34 ",
+      "user": [
+        "Switch spaces from your profile circle: swipe it and the page follows, or tap it to pick a space",
+        "Tap the circle again to open your profile"
+      ]
+    },
+    {
+      "v": "1.33",
+      "date": "2026-12-07",
+      "commit": null,
+      "match": "1.33 ",
+      "user": [
+        "New: spaces. Keep a business or a trip separate from your own money.",
+        "Swipe the big card to switch spaces; tap + under it to make a new one."
+      ]
+    },
+    {
+      "v": "1.32",
+      "date": "2026-12-06",
+      "commit": null,
+      "match": "1.32 ",
+      "user": [
+        "Opening a category from the Breakdown now slides in on top of the sheet, so you stay in the Breakdown; back slides it away",
+        "Removed the extra detail box under the donut",
+        "Tapping Smaller ones highlights those categories in the list"
+      ]
+    },
+    {
+      "v": "1.31",
+      "date": "2026-12-06",
+      "commit": null,
+      "match": "1.31 ",
+      "user": [
+        "Breakdown: hover over a slice (or tap it on a phone) to peek inside: amount, share, purchases, most often, biggest and your latest three",
+        "Click the slice, or Open in the card, to go to the category"
+      ]
+    },
+    {
+      "v": "1.30",
+      "date": "2026-12-06",
+      "commit": null,
+      "match": "1.30 ",
+      "user": [
+        "Breakdown sits on the soft mint background; each category is its own block"
+      ]
+    },
+    {
+      "v": "1.29",
+      "date": "2026-12-06",
+      "commit": null,
+      "match": "1.29 ",
+      "user": [
+        "Opening a category from the Breakdown and pressing back takes you to the Overview"
+      ]
+    },
+    {
+      "v": "1.28",
+      "date": "2026-12-06",
+      "commit": null,
+      "match": "1.28 ",
+      "user": [
+        "Breakdown top is now two small pills: This week and Spent",
+        "Tap a slice or a row once to see it, tap again to open the category",
+        "Swipe the chart (or tap the dots) for donut, line and bars",
+        "Categories that share a colour get darker shades",
+        "No scroll bars anywhere in the app"
+      ]
+    },
+    {
+      "v": "1.27",
+      "date": "2026-12-06",
+      "commit": null,
+      "match": "1.27 ",
+      "user": [
+        "Breakdown donut: each slice shows its category icon, so you can tell them apart",
+        "Categories that share a colour get different shades in the Breakdown",
+        "The list under the donut uses the same icons and shades"
+      ]
+    },
+    {
+      "v": "1.26",
+      "date": "2026-12-06",
+      "commit": null,
+      "match": "1.26 ",
+      "user": [
+        "An eye button on password boxes shows or hides what you type",
+        "More space between the Today and Once chips and above Save"
+      ]
+    },
+    {
+      "v": "1.25",
+      "date": "2026-12-06",
+      "commit": null,
+      "match": "1.25 ",
+      "user": [
+        "Add form is quieter: no headings, categories are round icons",
+        "Date and Repeat are two small chips (Today, Once) that open their choices when tapped"
+      ]
+    },
+    {
+      "v": "1.24",
+      "date": "2026-12-05",
+      "commit": null,
+      "match": "1.24 ",
+      "user": [
+        "The pinned goal on the Overview now looks like it does in Plans: a water shape in its own colour, with the % and how much you have saved"
+      ]
+    },
+    {
+      "v": "1.23",
+      "date": "2026-12-04",
+      "commit": null,
+      "match": "1.23 ",
+      "user": [
+        "Plans: limits and goals are now big water shapes that fill as you spend or save",
+        "Going over a limit turns its shape soft sand",
+        "Tap a goal for Add money, Take out and More",
+        "A reached goal fills up and says You made it, with Mark as done or Keep saving",
+        "Finished goals sit in a small Done list",
+        "The Overview goal is in its own colour and fills with water",
+        "Reaching a goal brings a bigger wave in its colour"
+      ]
+    },
+    {
+      "v": "1.22",
+      "date": "2026-12-04",
+      "commit": null,
+      "match": "1.22 ",
+      "user": [
+        "Your pinned goal on the Overview is now a slim teal bar with its name and progress; tap it to open the goal"
+      ]
+    },
+    {
+      "v": "1.21",
+      "date": "2026-12-04",
+      "commit": null,
+      "match": "1.21 ",
+      "user": [
+        "Closing the Spent / Money in / Saved form takes you back to the Add shapes; closing the shapes takes you back to where you were"
+      ]
+    },
+    {
+      "v": "1.20",
+      "date": "2026-12-04",
+      "commit": null,
+      "match": "1.20 ",
+      "user": [
+        "Tapping + now shows big Spent / Money in / Saved shapes instead of a form full of text",
+        "New: Saved. Pick a goal and see how far this gets you before you save",
+        "Saved only appears when you have a goal; otherwise there is a small Start a goal link"
+      ]
+    },
+    {
+      "v": "1.19",
+      "date": "2026-12-04",
+      "commit": null,
+      "match": "1.19 ",
+      "shown": true,
+      "user": [
+        "The balance card is now the main face of the Overview",
+        "Charts moved into a Breakdown sheet, opened from See breakdown on the balance card",
+        "Today / This week / This month / All time is now one small dropdown",
+        "The spending bar is mint instead of coral"
+      ]
+    },
+    {
+      "v": "1.18",
+      "date": "2026-12-04",
+      "commit": null,
+      "match": "1.18 ",
+      "user": [
+        "Welcome screen now asks clearly: Create an account or Log in, with guest below",
+        "Signing up with an email that already has an account switches you to Log in",
+        "A wrong password offers Create an account in case you are new"
+      ]
+    },
+    {
+      "v": "1.17",
+      "date": "2026-12-04",
+      "commit": null,
+      "match": "1.17 ",
+      "user": [
+        "The save wash now flows over everything on screen instead of behind it"
+      ]
+    },
+    {
+      "v": "1.16",
+      "date": "2026-12-04",
+      "commit": null,
+      "match": "1.16 ",
+      "shown": true,
+      "user": [
+        "Saving brings in a soft wash of waves, and the Overview card waves churn and settle",
+        "A quiet wave sound when you save, with a switch in Profile → Settings",
+        "A tiny vibration on save on Android",
+        "Opening Profile fills the screen with layered water that drains away",
+        "Buttons sink in and turn a deeper teal when pressed"
+      ]
+    },
+    {
+      "v": "1.15",
+      "date": "2026-12-04",
+      "commit": null,
+      "match": "1.15 ",
+      "user": [
+        "Tap a category to open its own page: total, share of spending, 6-week bars, usual week, most often, biggest, busiest day, and every entry",
+        "Pick any day or period on a category page",
+        "Category icons fill with water up to their share of the month",
+        "Tapping a category on the Overview opens its page"
+      ]
+    },
+    {
+      "v": "1.14",
+      "date": "2026-12-04",
+      "commit": null,
+      "match": "1.14 ",
+      "user": [
+        "New category button opens a sheet with name, colour and a live preview",
+        "Adding a category from the Add screen selects it straight away"
+      ]
+    },
+    {
+      "v": "1.13",
+      "date": "2026-12-04",
+      "commit": null,
+      "match": "1.13 ",
+      "user": [
+        "Limits can count only the days you choose",
+        "Simpler limit hints: just what's left or over",
+        "A small sign in History on entries that don't count toward a limit"
+      ],
+      "admin": "Security rules: limits can store their days"
+    },
+    {
+      "v": "1.12",
+      "date": "2026-12-03",
+      "commit": null,
+      "match": "1.12 ",
+      "shown": true,
+      "user": [
+        "Goals tab renamed to Plans",
+        "Spending limits per category, weekly or monthly, with suggestions from your usual spending",
+        "On-track tick on each limit bar",
+        "What's left shown on the Add screen",
+        "End-of-week offer to move unspent money to a goal"
+      ],
+      "admin": "Security rules: new limits collection (accounts only); privacy policy mentions limits"
+    },
+    {
+      "v": "1.11",
+      "date": "2026-12-03",
+      "commit": null,
+      "match": "1.11 ",
+      "user": [
+        "Pick repeat days with squares: several weekdays, or several days of the month",
+        "Change the repeat days later in Profile → Recurring"
+      ],
+      "admin": "Security rules: recurring entries can store several days"
+    },
+    {
+      "v": "1.10",
+      "date": "2026-12-03",
+      "commit": null,
+      "match": "1.10 ",
+      "shown": true,
+      "user": [
+        "Simpler History: just name and amount per entry",
+        "Tap an entry for its details, tap a day to open it",
+        "Date and period picker, with type and category filters"
+      ]
+    },
+    {
+      "v": "1.9",
+      "date": "2026-12-03",
+      "commit": null,
+      "user": [
+        "History redesigned: each day in its own card, with category icons"
+      ],
+      "match": "1.9 "
+    },
+    {
+      "v": "1.8",
+      "date": "2026-12-03",
+      "commit": null,
+      "shown": true,
+      "user": [
+        "Calmer overview: charts fold away into a Charts card",
+        "New donut chart, shown first",
+        "Tap a slice or category to see its entries"
+      ],
+      "admin": "Feedback text now says \"our developer\" instead of a name",
+      "match": "1.8 "
+    },
+    {
+      "v": "1.7",
+      "date": "2026-12-03",
+      "commit": "83fa339",
+      "shown": true,
+      "user": [
+        "Entries without a category go to Other",
+        "Sort this week's Other entries from History",
+        "What's new popup after updates"
+      ],
+      "admin": "Update log with version downloads on the admin page"
+    },
+    {
+      "v": "1.6",
+      "date": "2026-12-03",
+      "commit": "33509c3",
+      "shown": true,
+      "user": [
+        "Recurring entries, weekly or monthly",
+        "Send feedback in the app"
+      ],
+      "admin": "Admin page, activity summaries, new security rules, privacy policy update"
+    },
+    {
+      "v": "1.5",
+      "date": "2026-12-03",
+      "commit": "dbd3da5",
+      "user": [
+        "Install as an app",
+        "Dark mode setting",
+        "Swipe to delete in History"
+      ]
+    },
+    {
+      "v": "1.4",
+      "date": "2026-12-03",
+      "commit": "65ac638",
+      "user": [
+        "New Add screen with a teal top",
+        "Labelled weekly bar, showing the amount over when overspent",
+        "Same light colours on phones in dark mode"
+      ]
+    },
+    {
+      "v": "1.3",
+      "date": "2026-12-02",
+      "commit": "10021c9",
+      "user": [
+        "Privacy policy",
+        "First-run setup, which you can run again",
+        "Download your data",
+        "Currency search",
+        "Close button on Add"
+      ]
+    },
+    {
+      "v": "1.2",
+      "date": "2026-12-02",
+      "commit": "bf5caa2",
+      "user": [
+        "Ask before adding guest data to an account",
+        "Category colours",
+        "Week days on the overview, tap a day to see it",
+        "Money in view",
+        "SeaSlate-style dropdowns and spacing"
+      ]
+    },
+    {
+      "v": "1.1",
+      "date": "2026-12-02",
+      "commit": "7affff4",
+      "user": [
+        "Savings goals",
+        "Profile page",
+        "Loading screen",
+        "Removing categories fixed"
+      ]
+    },
+    {
+      "v": "1.0",
+      "date": "2026-12-02",
+      "commit": "bf1b628",
+      "user": [
+        "First release: log spending and money in, weekly overview with charts, history, your own categories, accounts and guest mode"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f766e">
+<meta name="color-scheme" content="only light">
+<title>Admin · SeaSlate</title>
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=EB+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e3f0ec;--soft:#fff;--line:#d2e3df;--ink:#0e2926;--mute:#5a736f;--teal:#0f766e;--tealsoft:#d4eeea;--on:#fff;--warm:#c4553d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+[hidden]{display:none!important}
+.word{font-family:'EB Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:30px;color:var(--teal);line-height:1}
+.tag{font:600 12px Figtree,system-ui;background:var(--teal);color:var(--on);border-radius:999px;padding:3px 10px;margin-left:10px;vertical-align:middle}
+/* login */
+.login{min-height:100dvh;display:grid;place-items:center;padding:20px}
+.lcard{background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:26px;width:100%;max-width:360px}
+.lcard h1{font-size:17px;margin:12px 0 2px}.lcard p{color:var(--mute);font-size:14px;margin:0}
+.lcard label{display:block;font-size:13px;color:var(--mute);margin:14px 0 4px}
+.lcard input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;background:var(--bg);color:var(--ink)}
+.lcard input:focus{outline:2px solid var(--teal);outline-offset:-1px;border-color:transparent}
+.primary{width:100%;margin-top:18px;min-height:48px;border-radius:14px;background:var(--teal);color:var(--on);font-weight:600;font-size:16px}
+.primary:disabled{opacity:.6}
+.err{color:var(--warm);font-size:14px;margin:10px 0 0;min-height:1em}
+/* dashboard */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 24px;max-width:1160px;margin:0 auto;flex-wrap:wrap}
+.who{color:var(--mute);font-size:14px}.who button{color:var(--teal);font-weight:600;margin-left:6px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px 40px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.tile{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.tile span{color:var(--mute);font-size:13px;display:block}.tile b{display:block;font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}
+.tile.hero{background:var(--teal);color:var(--on);border:0}.tile.hero span{color:#d9f1ec}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:18px}
+.card h2{margin:0 0 12px;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card h2 small{font-weight:400;color:var(--mute);font-size:13px}
+.tools{display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.tools input{flex:1;min-width:160px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit;background:var(--bg);color:var(--ink)}
+.seg{display:inline-flex;background:var(--bg);border-radius:10px;padding:3px}
+.seg button{font-size:13px;padding:5px 11px;border-radius:8px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--soft);color:var(--ink);font-weight:600}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mute);font-weight:500;font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.e{white-space:normal;word-break:break-all}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.d1{background:#1aa37a}.d2{background:#e0a400}.d3{background:#c9d6d3}
+.legend{font-size:13px;color:var(--mute);margin:10px 0 0}
+.empty{color:var(--mute);font-size:14px;padding:14px 0}
+.fb{border-top:1px solid var(--line);padding:12px 0}.fb:first-child{border-top:0;padding-top:0}
+.fb .h{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.pill{font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px}
+.bug{background:#fde3dc;color:#a8432c}.idea{background:var(--tealsoft);color:var(--teal)}.other{background:#eceff0;color:#4a5a58}
+.fb p{margin:6px 0;white-space:pre-wrap;word-break:break-word}
+.fb .acts{display:flex;gap:14px;font-size:13px}.fb .acts button,.fb .acts a{color:var(--teal);font-weight:600;text-decoration:none}
+.fb.done{opacity:.55}
+.ver{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:16px;padding:14px 0;border-top:1px solid var(--line);align-items:start}.ver:first-child{border-top:0;padding-top:0}
+.ver .vn{font-weight:700;font-size:18px}.ver .vd{color:var(--mute);font-size:13px}
+.ver ul{margin:0;padding-left:18px}.ver li{margin:2px 0}.ver .adm{color:var(--mute);font-size:13px;margin-top:6px}
+.shown{display:inline-block;font-size:12px;font-weight:600;background:var(--tealsoft);color:var(--teal);border-radius:999px;padding:2px 9px;margin-bottom:6px}
+.dl{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.dl a{color:var(--on);background:var(--teal);border-radius:10px;padding:7px 12px;font-weight:600;font-size:13px;text-decoration:none;white-space:nowrap}.dl span{font-size:12px;color:var(--mute);font-family:ui-monospace,monospace}
+.cm{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}.cm:first-child{border-top:0}.cm .cmm{flex:1;min-width:0}.cm .cmd{color:var(--mute);font-size:13px;white-space:nowrap}
+.cm a{color:var(--teal);font-weight:600;text-decoration:none;white-space:nowrap}
+@media (max-width:860px){.ver{grid-template-columns:1fr}.dl{align-items:flex-start}}
+.status{color:var(--mute);font-size:14px;text-align:center;padding:40px 0}
+@media (max-width:860px){.cols{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,1fr)}.top,.wrap{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<!-- Login -->
+<div class="login" id="vLogin" hidden>
+  <form class="lcard" id="lForm" autocomplete="on">
+    <div class="word">SeaSlate</div>
+    <h1>Admin</h1>
+    <p>Only the SeaSlate admin account can open this page.</p>
+    <label for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="username" required>
+    <label for="lPass">Password</label><input id="lPass" type="password" autocomplete="current-password" required>
+    <button class="primary" id="lBtn" type="submit">Log in</button>
+    <p class="err" id="lErr" role="alert"></p>
+  </form>
+</div>
+
+<!-- Dashboard -->
+<div id="vDash" hidden>
+  <div class="top"><div><span class="word">SeaSlate</span><span class="tag">Admin</span></div>
+    <div class="who"><span id="whoEmail"></span> · <button id="refresh" type="button">Refresh</button><button id="logout" type="button">Log out</button></div></div>
+  <div class="wrap">
+    <div class="tiles">
+      <div class="tile hero"><span>Accounts</span><b id="tAcc">0</b><span id="tAccNew"></span></div>
+      <div class="tile"><span>Active this week</span><b id="tAct">0</b><span>logged at least once</span></div>
+      <div class="tile"><span>Guests</span><b id="tGuest">0</b><span>no email</span></div>
+      <div class="tile"><span>Logs this week</span><b id="tLogs">0</b><span id="tLogsAvg"></span></div>
+    </div>
+    <div class="cols">
+      <div class="card"><h2>Users <small>sorted by last active</small></h2>
+        <div class="tools"><input id="uSearch" type="search" placeholder="Search email or name" aria-label="Search users">
+          <div class="seg" role="group" aria-label="Filter users"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="active" aria-pressed="false">Active</button><button type="button" data-f="inactive" aria-pressed="false">Inactive</button><button type="button" data-f="guests" aria-pressed="false">Guests</button></div></div>
+        <div class="tbl"><table><thead><tr><th>Email</th><th>Name</th><th>Joined</th><th>Last active</th><th class="n">Logs</th><th class="n">7 days</th></tr></thead><tbody id="uBody"></tbody></table></div>
+        <p class="legend"><span class="dot d1"></span>active in the last 3 days · <span class="dot d2"></span>this week · <span class="dot d3"></span>inactive</p>
+      </div>
+      <div class="card"><h2>Feedback <small id="fbCount"></small></h2>
+        <div class="tools"><div class="seg" role="group" aria-label="Filter feedback"><button type="button" data-fb="open" aria-pressed="true">New</button><button type="button" data-fb="done" aria-pressed="false">Done</button><button type="button" data-fb="all" aria-pressed="false">All</button></div></div>
+        <div id="fbList"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px"><h2>Updates <small id="upCount"></small></h2>
+      <div class="tools"><div class="seg" role="group" aria-label="Show"><button type="button" data-up="v" aria-pressed="true">Versions</button><button type="button" data-up="c" aria-pressed="false">Every upload</button></div></div>
+      <div id="upList"><p class="empty">Loading…</p></div>
+      <p class="legend">Each download is the whole site exactly as it was at that point, straight from GitHub.</p>
+    </div>
+  </div>
+</div>
+<div class="status" id="vStatus">Loading…</div>
+
+<script src="config.js"></script>
+<script type="module">
+// SeaSlate admin. Logging in here uses a separate Firebase session, so it doesn't log you out of the app.
+// Security is enforced by Firestore's rules: only seaslate.app@gmail.com (with a confirmed email) can read this data.
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const ADMIN = 'seaslate.app@gmail.com';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const show = v => { $('#vLogin').hidden = v !== 'login'; $('#vDash').hidden = v !== 'dash'; $('#vStatus').hidden = v !== 'status'; };
+const app = initializeApp(window.SEASLATE_FIREBASE || {}, 'admin');
+const auth = getAuth(app), db = getFirestore(app);
+let users = [], fbs = [], uf = 'all', ff = 'open', vers = [], commits = [], upv = 'v';
+const REPO = 'seaslate/seaslate.github.io';
+
+const DAY = 864e5;
+const ago = t => { if (!t) return '—'; const d = Math.floor((Date.now() - t) / DAY), h = Math.floor((Date.now() - t) / 36e5);
+  if (h < 1) return 'Just now'; if (h < 24 && new Date(t).toDateString() === new Date().toDateString()) return 'Today';
+  if (d <= 1) return 'Yesterday'; if (d < 7) return d + ' days ago'; return new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }); };
+const date = t => t ? new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: new Date(t).getFullYear() === new Date().getFullYear() ? undefined : 'numeric' }) : '—';
+const level = t => { const d = (Date.now() - (t || 0)) / DAY; return d <= 3 ? 'd1' : d <= 7 ? 'd2' : 'd3'; };
+
+onAuthStateChanged(auth, async u => {
+  if (!u) { show('login'); return; }
+  if (u.email !== ADMIN) { await signOut(auth); show('login'); $('#lErr').textContent = "That account doesn't have admin access."; return; }
+  if (!u.emailVerified) { await signOut(auth); show('login'); $('#lErr').textContent = 'Confirm this email address first (check the inbox for the SeaSlate email), then log in again.'; return; }
+  $('#whoEmail').textContent = u.email; show('status'); $('#vStatus').textContent = 'Loading…';
+  await load();
+});
+
+async function load() {
+  try {
+    const [p, f] = await Promise.all([getDocs(collection(db, 'profiles')), getDocs(collection(db, 'feedback'))]);
+    users = p.docs.map(d => ({ id: d.id, ...d.data() }));
+    fbs = f.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.created || 0) - (a.created || 0));
+    render(); show('dash'); loadUpdates();
+  } catch (e) {
+    show('status');
+    $('#vStatus').textContent = e && e.code === 'permission-denied'
+      ? "Firebase refused access. Make sure the new security rules are published."
+      : "Couldn't load the data. Check your connection and press Refresh.";
+  }
+}
+
+function render() {
+  const now = Date.now(), acc = users.filter(u => !u.guest), guests = users.filter(u => u.guest);
+  const activeAll = users.filter(u => (u.logs7 || 0) > 0 && now - (u.lastActive || 0) <= 7 * DAY);
+  const logs7 = users.reduce((t, u) => t + (u.logs7 || 0), 0);
+  $('#tAcc').textContent = acc.length;
+  const nw = acc.filter(u => now - (u.joined || 0) <= 7 * DAY).length; $('#tAccNew').textContent = '+' + nw + ' this week';
+  $('#tAct').textContent = activeAll.length;
+  $('#tGuest').textContent = guests.length;
+  $('#tLogs').textContent = logs7;
+  $('#tLogsAvg').textContent = activeAll.length ? 'avg ' + Math.round(logs7 / activeAll.length) + ' per active user' : 'no activity yet';
+
+  const q = $('#uSearch').value.trim().toLowerCase();
+  let list = (uf === 'guests' ? guests : acc).slice();
+  if (uf === 'active') list = list.filter(u => now - (u.lastActive || 0) <= 7 * DAY);
+  if (uf === 'inactive') list = list.filter(u => now - (u.lastActive || 0) > 7 * DAY);
+  if (q) list = list.filter(u => (u.email || '').toLowerCase().includes(q) || (u.name || '').toLowerCase().includes(q));
+  list.sort((a, b) => (b.lastActive || 0) - (a.lastActive || 0));
+  $('#uBody').innerHTML = list.length ? list.map(u => `<tr><td class="e"><span class="dot ${level(u.lastActive)}"></span>${esc(u.guest ? 'Guest ' + u.id.slice(0, 6) : u.email || '(no email)')}</td><td>${esc(u.name || '—')}</td><td>${esc(date(u.joined))}</td><td>${esc(ago(u.lastActive))}</td><td class="n">${u.logs || 0}</td><td class="n">${u.logs7 || 0}</td></tr>`).join('')
+    : `<tr><td colspan="6" class="empty">${users.length ? 'Nobody matches.' : 'No users yet. People appear here the next time they open SeaSlate.'}</td></tr>`;
+
+  const open = fbs.filter(f => !f.done).length;
+  $('#fbCount').textContent = open ? open + ' new' : 'all read';
+  const fl = fbs.filter(f => ff === 'all' || (ff === 'done' ? f.done : !f.done));
+  const label = { bug: 'Bug', idea: 'Idea', other: 'Other' };
+  $('#fbList').innerHTML = fl.length ? fl.map(f => `<div class="fb${f.done ? ' done' : ''}"><div class="h"><span class="pill ${esc(f.type)}">${esc(label[f.type] || 'Other')}</span>${esc(f.email || f.name || 'No email shared')} · ${esc(ago(f.created))}</div><p>${esc(f.text)}</p><div class="acts"><button type="button" data-done="${esc(f.id)}">${f.done ? 'Mark as new' : 'Mark as done'}</button>${f.email ? `<a href="mailto:${esc(f.email)}?subject=${encodeURIComponent('About your SeaSlate feedback')}">Reply</a>` : ''}</div></div>`).join('')
+    : `<p class="empty">${ff === 'done' ? 'Nothing marked done yet.' : 'No new feedback.'}</p>`;
+}
+
+$('#lForm').addEventListener('submit', async e => {
+  e.preventDefault(); $('#lErr').textContent = ''; $('#lBtn').disabled = true;
+  try { await signInWithEmailAndPassword(auth, $('#lEmail').value.trim(), $('#lPass').value); }
+  catch (x) { $('#lErr').textContent = /invalid|wrong|not-found|user/.test(x.code || '') ? 'Wrong email or password.' : x.code === 'auth/too-many-requests' ? 'Too many tries. Wait a few minutes.' : "Couldn't log in. Check your connection."; }
+  finally { $('#lBtn').disabled = false; $('#lPass').value = ''; }
+});
+async function loadUpdates() {
+  try { const r = await fetch('changelog.json?x=' + Date.now(), { cache: 'no-store' }); vers = (await r.json()).versions || []; } catch (e) { vers = []; }
+  try { const r = await fetch('https://api.github.com/repos/' + REPO + '/commits?per_page=100'); commits = r.ok ? await r.json() : []; } catch (e) { commits = []; }
+  renderUpdates();
+}
+function shaFor(v) {
+  if (v.commit) { const c = commits.find(c => c.sha.startsWith(v.commit)); return c ? c.sha : v.commit; }
+  if (v.match) { const c = commits.find(c => (c.commit.message || '').startsWith(v.match)); return c ? c.sha : null; }
+  return null;
+}
+const zip = sha => 'https://github.com/' + REPO + '/archive/' + sha + '.zip';
+function renderUpdates() {
+  $('#upCount').textContent = (commits.length ? commits.length + ' uploads · ' : '') + vers.length + ' versions';
+  if (upv === 'v') {
+    $('#upList').innerHTML = vers.length ? vers.map(v => { const sha = shaFor(v);
+      return `<div class="ver"><div><div class="vn">${esc(v.v)}</div><div class="vd">${esc(date(Date.parse(v.date)))}</div></div><div>${v.shown ? '<span class="shown">Shown to users</span>' : ''}<ul>${(v.user || []).map(u => `<li>${esc(u)}</li>`).join('')}</ul>${v.admin ? `<div class="adm">Admin: ${esc(v.admin)}</div>` : ''}</div><div class="dl">${sha ? `<a href="${zip(sha)}">Download .zip</a><span>${esc(sha.slice(0, 7))}</span>` : '<span>uploading…</span>'}</div></div>`; }).join('')
+      : '<p class="empty">No update log found.</p>';
+  } else {
+    $('#upList').innerHTML = commits.length ? commits.map(c => `<div class="cm"><span class="cmm">${esc((c.commit.message || '').split('\n')[0])}</span><span class="cmd">${esc(new Date(c.commit.author.date).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }))}</span><a href="${zip(c.sha)}">.zip</a></div>`).join('')
+      : '<p class="empty">Couldn\'t reach GitHub right now. Try Refresh in a minute.</p>';
+  }
+}
+document.querySelectorAll('[data-up]').forEach(b => b.addEventListener('click', () => { upv = b.dataset.up; document.querySelectorAll('[data-up]').forEach(x => x.setAttribute('aria-pressed', x === b)); renderUpdates(); }));
+$('#logout').addEventListener('click', () => signOut(auth));
+$('#refresh').addEventListener('click', load);
+$('#uSearch').addEventListener('input', render);
+document.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => { uf = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); }));
+document.querySelectorAll('[data-fb]').forEach(b => b.addEventListener('click', () => { ff = b.dataset.fb; document.querySelectorAll('[data-fb]').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); }));
+$('#fbList').addEventListener('click', async e => {
+  const b = e.target.closest('[data-done]'); if (!b) return;
+  const f = fbs.find(x => x.id === b.dataset.done); if (!f) return;
+  const v = !f.done; f.done = v; render();
+  try { await updateDoc(doc(db, 'feedback', f.id), { done: v }); } catch (x) { f.done = !v; render(); $('#fbCount').textContent = "Couldn't save that change"; }
+});
+</script>
+</body>
+</html>

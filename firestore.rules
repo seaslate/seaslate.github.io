@@ -1,0 +1,192 @@
+rules_version = '2';
+
+// SeaSlate's privacy rules.
+// - Each person (guests included) can only read and write their own data.
+// - Email accounts must have confirmed their email first.
+// - Entries, goals, recurring entries and settings must look like real SeaSlate data.
+// - The admin account can read activity profiles and feedback, never anyone's entries.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(userId) {
+      return request.auth != null
+        && request.auth.uid == userId
+        && (request.auth.token.firebase.sign_in_provider == 'anonymous'
+            || request.auth.token.email_verified == true);
+    }
+
+    function isGuest() {
+      return request.auth.token.firebase.sign_in_provider == 'anonymous';
+    }
+
+    // The only account that can open admin.html's data.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'seaslate.app@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function validEntry() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['type', 'amount', 'cat', 'note', 'ts', 'goal', 'rec'])
+        && d.type in ['in', 'out', 'save', 'take']
+        && d.amount is number && d.amount > 0 && d.amount < 1000000000
+        && d.cat is string && d.cat.size() <= 40
+        && d.note is string && d.note.size() <= 80
+        && d.ts is number
+        && (!('goal' in d) || (d.goal is string && d.goal.size() <= 60))
+        && (!('rec' in d) || (d.rec is string && d.rec.size() <= 60))
+        && (!(d.type in ['save', 'take']) || !isGuest());
+    }
+
+    function validSettings() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['cats', 'cur', 'ws', 'updated'])
+        && (!('cats' in d) || (d.cats is list && d.cats.size() <= 100))
+        && (!('cur' in d) || (d.cur is string && d.cur.size() <= 4))
+        && (!('ws' in d) || (d.ws is int && d.ws >= 0 && d.ws <= 6));
+    }
+
+    function validGoal() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['name', 'target', 'color', 'due', 'pinned', 'done', 'created'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 40
+        && d.target is number && d.target > 0 && d.target < 1000000000
+        && d.color is string && d.color.size() <= 9
+        && (d.due == null || d.due is number)
+        && d.pinned is bool && d.done is bool
+        && d.created is number;
+    }
+
+    function validRecurring() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['type', 'amount', 'cat', 'note', 'every', 'day', 'days', 'start', 'last', 'paused', 'created'])
+        && (!('days' in d) || (d.days is list && d.days.size() > 0 && d.days.size() <= 31))
+        && d.type in ['in', 'out']
+        && d.amount is number && d.amount > 0 && d.amount < 1000000000
+        && d.cat is string && d.cat.size() <= 40
+        && d.note is string && d.note.size() <= 80
+        && d.every in ['week', 'month']
+        && d.day is int && d.day >= 0 && d.day <= 31
+        && d.start is number && d.last is number
+        && d.paused is bool && d.created is number;
+    }
+
+    function validLimit() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['cat', 'amount', 'per', 'days', 'created'])
+        && (!('days' in d) || (d.days is list && d.days.size() > 0 && d.days.size() <= 7))
+        && d.cat is string && d.cat.size() > 0 && d.cat.size() <= 40
+        && d.amount is number && d.amount > 0 && d.amount < 1000000000
+        && d.per in ['week', 'month']
+        && d.created is number;
+    }
+
+    // Extra spaces: a name, type, look and their own categories.
+    function validSpace() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['name', 'type', 'icon', 'color', 'cur', 'cats', 'created', 'updated'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 40
+        && d.type in ['personal', 'business', 'shared']
+        && (!('icon' in d) || (d.icon is string && d.icon.size() <= 8))
+        && (!('color' in d) || (d.color is string && d.color.size() <= 9))
+        && (!('cur' in d) || (d.cur is string && d.cur.size() <= 4))
+        && (!('cats' in d) || (d.cats is list && d.cats.size() <= 100))
+        && (!('created' in d) || d.created is number);
+    }
+
+    // Activity only: no amounts, notes or categories.
+    function validProfile() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['email', 'name', 'guest', 'joined', 'lastActive', 'logs', 'logs7'])
+        && (d.email == null || (d.email is string && d.email == request.auth.token.email))
+        && d.name is string && d.name.size() <= 40
+        && d.guest == isGuest()
+        && d.joined is number && d.lastActive is number
+        && d.logs is int && d.logs >= 0 && d.logs7 is int && d.logs7 >= 0;
+    }
+
+    function validFeedback() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['uid', 'email', 'name', 'type', 'text', 'created', 'done'])
+        && d.uid == request.auth.uid
+        && (d.email == null || d.email == request.auth.token.email)
+        && d.name is string && d.name.size() <= 40
+        && d.type in ['bug', 'idea', 'other']
+        && d.text is string && d.text.size() > 0 && d.text.size() <= 2000
+        && d.created is number
+        && d.done == false;
+    }
+
+    // Settings: categories, currency symbol, week start day
+    match /users/{userId} {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId) && validSettings();
+
+      // Spending, money-in and goal deposits
+      match /entries/{entryId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && validEntry();
+      }
+
+      // Savings goals (accounts only, not guests)
+      match /goals/{goalId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && !isGuest() && validGoal();
+      }
+
+      // Spending limits (accounts only, not guests)
+      match /limits/{limitId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && !isGuest() && validLimit();
+      }
+
+      // Recurring entries (weekly pay, monthly bills), guests included
+      match /recurring/{recId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && validRecurring();
+      }
+
+      // Extra spaces (a business, a trip): accounts only, each with its own data
+      match /spaces/{spaceId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && !isGuest() && validSpace();
+        match /entries/{entryId} {
+          allow read, delete: if isOwner(userId);
+          allow create, update: if isOwner(userId) && !isGuest() && validEntry();
+        }
+        match /goals/{goalId} {
+          allow read, delete: if isOwner(userId);
+          allow create, update: if isOwner(userId) && !isGuest() && validGoal();
+        }
+        match /limits/{limitId} {
+          allow read, delete: if isOwner(userId);
+          allow create, update: if isOwner(userId) && !isGuest() && validLimit();
+        }
+        match /recurring/{recId} {
+          allow read, delete: if isOwner(userId);
+          allow create, update: if isOwner(userId) && !isGuest() && validRecurring();
+        }
+      }
+    }
+
+    // Activity profiles for the admin page: each person writes their own,
+    // only the admin can read them all.
+    match /profiles/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow delete: if isOwner(userId);
+      allow create, update: if isOwner(userId) && validProfile();
+    }
+
+    // Feedback: accounts can send it, only the admin can read it or mark it done.
+    match /feedback/{fbId} {
+      allow create: if request.auth != null && !isGuest()
+        && request.auth.token.email_verified == true && validFeedback();
+      allow read, delete: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done'])
+        && request.resource.data.done is bool;
+    }
+  }
+}
