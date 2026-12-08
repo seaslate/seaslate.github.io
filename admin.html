@@ -207,16 +207,17 @@ async function loadUpdates() {
   renderUpdates();
 }
 function shaFor(v) {
+  if (v.repo && v.repo !== REPO && v.commit) return v.commit;
   if (v.commit) { const c = commits.find(c => c.sha.startsWith(v.commit)); return c ? c.sha : v.commit; }
   if (v.match) { const c = commits.find(c => (c.commit.message || '').startsWith(v.match)); return c ? c.sha : null; }
   return null;
 }
-const zip = sha => 'https://github.com/' + REPO + '/archive/' + sha + '.zip';
+const zip = (sha, repo) => 'https://github.com/' + (repo || REPO) + '/archive/' + sha + '.zip';
 function renderUpdates() {
   $('#upCount').textContent = (commits.length ? commits.length + ' uploads · ' : '') + vers.length + ' versions';
   if (upv === 'v') {
     $('#upList').innerHTML = vers.length ? vers.map(v => { const sha = shaFor(v);
-      return `<div class="ver"><div><div class="vn">${esc(v.v)}</div><div class="vd">${esc(date(Date.parse(v.date)))}</div></div><div>${v.shown ? '<span class="shown">Shown to users</span>' : ''}<ul>${(v.user || []).map(u => `<li>${esc(u)}</li>`).join('')}</ul>${v.admin ? `<div class="adm">Admin: ${esc(v.admin)}</div>` : ''}</div><div class="dl">${sha ? `<a href="${zip(sha)}">Download .zip</a><span>${esc(sha.slice(0, 7))}</span>` : '<span>uploading…</span>'}</div></div>`; }).join('')
+      return `<div class="ver"><div><div class="vn">${esc(v.v)}</div><div class="vd">${esc(date(Date.parse(v.date)))}</div></div><div>${v.shown ? '<span class="shown">Shown to users</span>' : ''}<ul>${(v.user || []).map(u => `<li>${esc(u)}</li>`).join('')}</ul>${v.admin ? `<div class="adm">Admin: ${esc(v.admin)}</div>` : ''}</div><div class="dl">${sha ? `<a href="${zip(sha, v.repo)}">Download .zip</a><span>${esc(sha.slice(0, 7))}${v.repo && v.repo !== REPO ? ' · private, sign in to GitHub' : ''}</span>` : '<span>uploading…</span>'}</div></div>`; }).join('')
       : '<p class="empty">No update log found.</p>';
   } else {
     $('#upList').innerHTML = commits.length ? commits.map(c => `<div class="cm"><span class="cmm">${esc((c.commit.message || '').split('\n')[0])}</span><span class="cmd">${esc(new Date(c.commit.author.date).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }))}</span><a href="${zip(c.sha)}">.zip</a></div>`).join('')
