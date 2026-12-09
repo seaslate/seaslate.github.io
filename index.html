@@ -445,6 +445,34 @@ body{-webkit-tap-highlight-color:transparent}
 .spdots button.d[aria-current=true]::after{width:20px;background:var(--teal)}
 .spdots .add{width:26px;height:26px;border-radius:50%;color:var(--mute);font-size:18px;line-height:1;display:grid;place-items:center;margin-left:2px}
 .ovgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;grid-auto-flow:dense}
+.ovgrid+.ovgrid{margin-top:22px}
+#plHome{margin-top:6px}#plHome .shape small{display:block;font-size:14px;font-weight:500;opacity:.85;margin-top:2px}
+#plHome .shape{height:clamp(130px,calc((100dvh - 300px)/3),210px)}
+.shape.s-lb{background:#5fb3a8}
+.plhead{display:flex;align-items:center;justify-content:space-between;margin:2px 0 12px}
+.plhead[hidden]{display:none}
+.plhead .bk{display:flex;align-items:center;gap:4px;font-weight:700;font-size:20px;color:var(--ink);padding:4px 4px 4px 0}
+.plhead .bk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#limCard>.plh,#goalPlh{display:none}
+#plLb[hidden],#lbItem[hidden]{display:none}
+.lbhist{background:var(--soft);border-radius:22px;padding:4px 16px;margin-top:14px}
+.lbrow{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.lbrow:first-child{border-top:0}
+.lbrow b{display:block;font-size:15px}.lbrow small{color:var(--mute);font-size:13px}
+.lbrow .lbamt{display:block;font-weight:700;text-align:right;white-space:nowrap}.lbrow .eff{display:block;text-align:right;font-size:11.5px;color:var(--mute)}
+.lbacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.lbacts button{border-radius:22px;padding:16px;min-height:92px;color:#fff;font-weight:700;font-size:17px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;background:var(--teal)}
+.lbacts button small{font-weight:500;font-size:12px;opacity:.9}
+.lbdel{display:block;margin:14px auto 0;color:var(--mute);font-size:14px;font-weight:600;padding:8px 12px}
+.lbdel.arm{color:#b4442c}
+.lbsheet{gap:12px}.lbtop{display:flex;justify-content:space-between;align-items:center}.lbtop h2{margin:0;font-size:20px}
+.odir{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.odir button{border-radius:20px;padding:14px;min-height:84px;color:#fff;font-weight:700;font-size:17px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;background:var(--teal);opacity:.4;transition:opacity .2s}
+.odir button small{font-weight:500;font-size:12px;opacity:.9}.odir button[aria-pressed=true]{opacity:1}
+.ofield{background:color-mix(in srgb,var(--teal) 7%,transparent);border-radius:16px;padding:2px 16px;display:flex;align-items:center;gap:4px}
+.ofield input{flex:1;border:0;background:none;font:inherit;font-size:16px;padding:13px 0;color:var(--ink);outline:none;min-width:0}
+.ofield.big input,.ofield.big em{font-size:28px;font-weight:700;font-style:normal}
+.lbsheet .onote{font-size:13px;color:var(--mute);margin:0;text-align:center}.lbsheet .mini{color:var(--mute);font-size:14px;margin:-6px 0 0}
 .ovgrid .ws{border-radius:24px;grid-column:span 1}.ovgrid .ws.wide{grid-column:1/-1;border-radius:28px}
 #pinCard .ovgrid .ws .wtap{min-height:var(--h);height:100%;padding:16px;gap:10px}#pinCard .ovgrid .ws.wide .wtap{padding:18px 20px}
 .ovgrid .ws:not(.wide) .wn{font-size:16px}.ovgrid .ws:not(.wide) .wn svg{width:16px;height:16px}.ovgrid .ws:not(.wide) .wn>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -743,9 +771,14 @@ button:not(.ent):not(:disabled):active,button.press:not(.ent){transform:scale(.9
   <!-- GOALS -->
   <section id="v-goals" hidden>
     <div class="ghead"><h2>Plans</h2><span class="note" id="plansWeek" style="margin:0"></span></div>
+    <div class="pick" id="plHome"></div>
+    <div class="plhead" id="plHead" hidden><button type="button" class="bk" data-act="pl-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="plTitle"></span></button><button type="button" class="plus" id="plPlus" aria-label="Add">+</button></div>
+    <div id="plLim">
     <div id="limSuggest"></div>
     <div id="limCard"><div class="plh"><h2>Limits</h2><button type="button" class="plus" data-act="lim-new" aria-label="Add a limit">+</button></div><div id="limList" class="wlist"></div></div>
-    <div class="plh"><h2>Saving for</h2><button type="button" class="plus" data-act="goal-new" id="goalNewBtn" aria-label="Add a goal">+</button></div>
+    </div>
+    <div id="plGoal">
+    <div class="plh" id="goalPlh"><h2>Saving for</h2><button type="button" class="plus" data-act="goal-new" id="goalNewBtn" aria-label="Add a goal">+</button></div>
     <div class="card" id="goalsGuest" hidden><div style="text-align:center"><svg class="tide" viewBox="0 0 80 80" aria-hidden="true" id="ggTide"></svg></div>
       <h2 style="margin:12px 0 8px;text-align:center">Make a plan for your money</h2>
       <p style="margin:0 0 16px">Plans are for SeaSlate accounts. Create a free account to set spending limits and savings goals, and keep everything safe across your devices. Everything you've logged as a guest comes with you.</p>
@@ -763,7 +796,27 @@ button:not(.ent):not(:disabled):active,button.press:not(.ent){transform:scale(.9
     </form>
     <div id="goalList" class="wlist"></div>
     <div id="goalDoneWrap" hidden><div class="plh"><h2 class="dsum" id="goalDoneSum">Done</h2></div><div id="goalDone" class="wlist"></div></div>
+    </div>
+    <div id="plLb" hidden><div id="lbList" class="wlist"></div><div id="lbItem" hidden></div></div>
   </section>
+  <div class="modal" id="lbNewM" hidden role="dialog" aria-modal="true" aria-labelledby="lbNewT"><form class="sheet lbsheet" id="lbNewF" autocomplete="off" novalidate>
+    <div class="lbtop"><h2 id="lbNewT">New</h2><button type="button" class="xbtn" data-act="lb-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="odir" id="lbDir"><button type="button" data-act="lb-dir" data-v="lent" aria-pressed="true">I lent<small>Someone owes you</small></button><button type="button" data-act="lb-dir" data-v="borrowed" aria-pressed="false">I borrowed<small>You owe someone</small></button></div>
+    <label class="ofield"><input id="lbWho" maxlength="40" placeholder="Who? e.g. Alex" aria-label="Who"></label>
+    <label class="ofield big"><em class="gcur">$</em><input id="lbAmt" inputmode="decimal" placeholder="0" aria-label="Amount"></label>
+    <label class="ofield"><input id="lbNote" maxlength="80" placeholder="Note (optional)" aria-label="Note"></label>
+    <div class="sw" id="lbSw" style="margin:2px 0"></div>
+    <p class="err" id="lbErr"></p>
+    <button class="primary" type="submit">Save</button>
+    <p class="onote" id="lbInfo"></p></form></div>
+  <div class="modal" id="lbActM" hidden role="dialog" aria-modal="true" aria-labelledby="lbActT"><form class="sheet lbsheet" id="lbActF" autocomplete="off" novalidate>
+    <div class="lbtop"><h2 id="lbActT"></h2><button type="button" class="xbtn" data-act="lb-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p class="mini" id="lbActS"></p>
+    <label class="ofield big"><em class="gcur">$</em><input id="lbActAmt" inputmode="decimal" placeholder="0" aria-label="Amount"></label>
+    <label class="ofield"><input id="lbActNote" maxlength="80" placeholder="Note, e.g. cash, or paid for dinner" aria-label="Note"></label>
+    <p class="err" id="lbActErr"></p>
+    <button class="primary" type="submit">Save</button>
+    <p class="onote" id="lbActInfo"></p></form></div>
 
   <!-- PROFILE -->
   <section id="v-profile" hidden>
@@ -897,7 +950,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const PAL=['#0f766e','#14b8a6','#0891b2','#4f7fe0','#8b7cf6','#c25a8a','#d97757','#e0a030','#7a9e3b','#6b7a78'];
 const DEF={cats:[{id:'food',name:'Food',color:'#0f766e'},{id:'transport',name:'Transport',color:'#0891b2'},{id:'shopping',name:'Shopping',color:'#8b7cf6'},{id:'fun',name:'Fun',color:'#d97757'},{id:'bills',name:'Bills',color:'#e0a030'},{id:'other',name:'Other',color:'#6b7a78'}],cur:'$',ws:1};
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-let S={settings:JSON.parse(JSON.stringify(DEF)),entries:[],goals:[],limits:[]};
+let S={settings:JSON.parse(JSON.stringify(DEF)),entries:[],goals:[],limits:[],owes:[]};let plSec=null,lbOpen=null,lbDirV='lent',lbCol=null,lbAct=null,lbDelArm=false;
 let selDay=null;
 let catEdit=false,catColor=null,flow='out',catPage=null,cpA=null,cpB=null,cpShort='This month';
 let gOpen=null,gMode=null,gEdit=null,gColor='#0f766e',gArm=null,gDelArm=false;
@@ -905,7 +958,7 @@ let catFrom=null,bdSel=null,aMore=null,aStep='pick',aGoal=null,gotLim=false,aRep
 let F=null,user=null,loaded=false,authMode='login',formKind='signin',mergeFrom=null,logoutArm=false,unsubs=[],view='overview',period='week',weekOff=0,ctype='donut',hType='all',hCat='all',editing=null,aType='out',aCat=null,newColor=PAL[1],delArm=false,catArm=null,chart=null,aDay=0,aPick=false,calM=0;
 
 /* ---------- storage (Firebase Firestore) ---------- */
-function clean(v){if(!v)return null;const a=Number(v.amount),t=Number(v.ts);if(!isFinite(a)||!isFinite(t))return null;const ty=['in','out','save','take'].includes(v.type)?v.type:'out';const o={id:String(v.id),type:ty,amount:a,cat:String(v.cat||''),note:String(v.note||''),ts:t};if(ty==='save'||ty==='take')o.goal=String(v.goal||'');if(v.rec&&(ty==='in'||ty==='out'))o.rec=String(v.rec);return o}
+function clean(v){if(!v)return null;const a=Number(v.amount),t=Number(v.ts);if(!isFinite(a)||!isFinite(t))return null;const ty=['in','out','save','take'].includes(v.type)?v.type:'out';const o={id:String(v.id),type:ty,amount:a,cat:String(v.cat||''),note:String(v.note||''),ts:t};if(ty==='save'||ty==='take')o.goal=String(v.goal||'');if(v.rec&&(ty==='in'||ty==='out'))o.rec=String(v.rec);if(v.owe&&(ty==='in'||ty==='out'))o.owe=String(v.owe);return o}
 function cleanGoal(v,id){if(!v)return null;const t=Number(v.target);if(!(t>0))return null;return{id:String(id),name:String(v.name||'Goal').slice(0,40),target:t,color:/^#[0-9a-f]{6}$/i.test(v.color)?v.color:'#0f766e',due:typeof v.due==='number'&&isFinite(v.due)?v.due:null,pinned:!!v.pinned,done:!!v.done,created:Number(v.created)||0}}
 function applySettings(st){if(!st)return;S.settings={cats:Array.isArray(st.cats)&&st.cats.length?st.cats.map(c=>({id:String(c.id),name:String(c.name),color:/^#[0-9a-f]{6}$/i.test(c.color)?c.color:'#6b7a78',hidden:!!c.hidden})):JSON.parse(JSON.stringify(DEF.cats)),cur:typeof st.cur==='string'?st.cur.slice(0,4):'$',ws:[0,1,2,3,4,5,6].includes(st.ws)?st.ws:1}}
 const saveFail=e=>toast(friendly(e,"Couldn't save. It will retry when you're back online."));
@@ -913,7 +966,7 @@ let SP='p',SPACES=[],PWS=null,spUnsubs=[],spGot=false;
 const spBase=()=>SP==='p'?['users',user.uid]:['users',user.uid,'spaces',SP];
 const curSpace=()=>SP==='p'?null:SPACES.find(x=>x.id===SP)||null;
 const entryRef=id=>F.doc(F.db,...spBase(),'entries',id);
-const row=e=>{const r={type:e.type,amount:e.amount,cat:e.cat,note:e.note,ts:e.ts};if(e.goal)r.goal=e.goal;if(e.rec)r.rec=e.rec;return r};
+const row=e=>{const r={type:e.type,amount:e.amount,cat:e.cat,note:e.note,ts:e.ts};if(e.goal)r.goal=e.goal;if(e.rec)r.rec=e.rec;if(e.owe)r.owe=e.owe;return r};
 const goalRef=id=>F.doc(F.db,...spBase(),'goals',id);
 const goalRow=g=>({name:g.name,target:g.target,color:g.color,due:g.due,pinned:g.pinned,done:g.done,created:g.created});
 function putGoal(g){if(!user)return;const i=S.goals.findIndex(x=>x.id===g.id);if(i>=0)S.goals[i]=g;else S.goals.push(g);render();F.setDoc(goalRef(g.id),goalRow(g)).catch(saveFail)}
@@ -940,9 +993,10 @@ function startData(){stopData();const me=user.uid;loaded=false;S.entries=[];S.go
     const cs=curSpace();if(cs){applySettings({cats:cs.cats,cur:cs.cur,ws:PWS==null?1:PWS})}applyAccent();render()},e=>{spGot=true}));
   applyAccent();startSpace()}
 function startSpace(){spUnsubs.forEach(u=>{try{u()}catch(e){}});spUnsubs=[];const me=user.uid,sp=SP,base=spBase();loaded=false;
-  S.entries=[];S.goals=[];S.limits=[];gotLim=false;gotRec=false;recs=[];
+  S.entries=[];S.goals=[];S.limits=[];S.owes=[];gotLim=false;gotRec=false;recs=[];
   const live=()=>user&&user.uid===me&&SP===sp;
   if(!user.isAnonymous)spUnsubs.push(F.onSnapshot(F.collection(F.db,...base,'limits'),s=>{if(!live())return;S.limits=s.docs.map(d=>cleanLimit(d.data(),d.id)).filter(Boolean);gotLim=true;render();maybeReview()},e=>{gotLim=true}));else gotLim=true;
+  if(!user.isAnonymous)spUnsubs.push(F.onSnapshot(F.collection(F.db,...base,'owes'),s=>{if(!live())return;S.owes=s.docs.map(d=>cleanOwe(d.data(),d.id)).filter(Boolean).sort((a,b)=>b.created-a.created);render()},e=>{}));
   spUnsubs.push(F.onSnapshot(F.collection(F.db,...base,'goals'),s=>{if(!live())return;S.goals=s.docs.map(d=>cleanGoal(d.data(),d.id)).filter(Boolean).sort((a,b)=>a.created-b.created);render()},e=>{}));
   let gotE=false;const t=setTimeout(()=>{if(!gotE)status("Can't reach SeaSlate's server yet. Still trying…")},10000);
   spUnsubs.push(F.onSnapshot(F.collection(F.db,...base,'recurring'),s=>{if(!live())return;recs=s.docs.map(d=>cleanRec(d.data(),d.id)).filter(Boolean).sort((a,b)=>a.created-b.created);gotRec=true;render();syncRecurring()},e=>{gotRec=true}));
@@ -977,6 +1031,17 @@ function openWkMenu(){const m=$('#wkMenu'),cs=curSpace(),T=SP_TYPES[cs?cs.type:'
   for(let o=0;o>=lo;o--){const t=wkPhrase(o);h+=`<button type="button" role="menuitem" data-act="wk-go" data-v="${o}" aria-current="${o===weekOff}">${t[0].toUpperCase()+t.slice(1)}</button>`}
   m.innerHTML=h;m.hidden=false;$('#netLbl').setAttribute('aria-expanded','true')}
 function closeWkMenu(){const m=$('#wkMenu');if(m&&!m.hidden){m.hidden=true;$('#netLbl').setAttribute('aria-expanded','false')}}
+const parseAmt=v=>{const n=parseFloat(String(v||'').replace(/[^0-9.,]/g,'').replace(',','.'));return isFinite(n)?Math.round(n*100)/100:0};
+document.addEventListener('submit',e=>{
+  if(e.target.id==='lbNewF'){e.preventDefault();const a=parseAmt($('#lbAmt').value),who=$('#lbWho').value.trim();
+    if(!who){$('#lbErr').textContent='Add who it is.';return}if(!(a>0)){$('#lbErr').textContent='Add an amount.';return}
+    const o={id:uid(),who:who.slice(0,40),dir:lbDirV,color:lbCol||PAL[2],created:Date.now(),log:[]};const n=$('#lbNote').value.trim().slice(0,80);
+    if(o.dir==='borrowed')o.log.push({a,n,ts:Date.now()});putOwe(o);if(o.dir==='lent')oweMove(o,'give',a,n);
+    closeLb();plSec='lb';lbOpen=o.id;if(view!=='goals')go('goals');else render();washFx();toast('Saved')}
+  if(e.target.id==='lbActF'){e.preventDefault();const o=S.owes.find(x=>x.id===lbOpen);const a=parseAmt($('#lbActAmt').value);if(!o)return closeLb();
+    if(!(a>0)){$('#lbActErr').textContent='Add an amount.';return}oweMove(o,lbAct,a,$('#lbActNote').value.trim().slice(0,80));closeLb();render();washFx();toast('Saved')}},true);
+['lbNewM','lbActM'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{if(e.target.id===id)closeLb()}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(!$('#lbNewM').hidden||!$('#lbActM').hidden)){e.stopPropagation();closeLb()}},true);
 function spHintDone(){try{localStorage.setItem('seaslate-sphint','1')}catch(e){}$('#spHint').hidden=true}
 function spView(){return document.getElementById('v-'+view)}
 function spSlideTo(id,dir){const el=spView(),done=()=>setSpace(id);if(!el||RM.matches){done();return}
@@ -1017,7 +1082,7 @@ function renderSpaces(){const acct=user&&!user.isAnonymous,cs=curSpace(),T=SP_TY
   const card=$('#spCard');card.hidden=!acct;if(acct){$('#spList').innerHTML=[{id:'p',name:'Personal',type:'personal',icon:'P',color:'#0f766e'},...SPACES].map(x=>`<div class="sprow"><span class="ic" style="background:${esc(x.color)}">${esc(x.icon)}</span><span class="t"><b>${esc(x.name)}</b><span>${SP_TYPES[x.type].t}${x.id===SP?' · open now':''}</span></span>${x.id===SP?'':`<button type="button" class="small-btn" data-act="sp-go" data-v="${esc(x.id)}">Open</button>`}${x.id==='p'?'':`<button type="button" class="ghostbtn danger" data-act="sp-del" data-v="${esc(x.id)}">${spArm===x.id?'Delete?':'Delete'}</button>`}</div>`).join('')}}
 let spArm=null;
 async function deleteSpace(id){const sp=SPACES.find(x=>x.id===id);if(!sp)return;if(SP===id)setSpace('p',true);SPACES=SPACES.filter(x=>x.id!==id);spArm=null;render();
-  try{for(const c of ['entries','goals','recurring','limits']){const snap=await F.getDocs(F.collection(F.db,'users',user.uid,'spaces',id,c));const ids=snap.docs.map(d=>d.id);
+  try{for(const c of ['entries','goals','recurring','limits','owes']){const snap=await F.getDocs(F.collection(F.db,'users',user.uid,'spaces',id,c));const ids=snap.docs.map(d=>d.id);
       for(let i=0;i<ids.length;i+=400){const b=F.writeBatch(F.db);for(const x of ids.slice(i,i+400))b.delete(F.doc(F.db,'users',user.uid,'spaces',id,c,x));await b.commit()}}
     await F.deleteDoc(F.doc(F.db,'users',user.uid,'spaces',id));toast(sp.name+' deleted')}catch(e){saveFail(e)}}
 /*card swipe replaced by the profile circle*/
@@ -1037,7 +1102,7 @@ const sum=(a,b,type)=>S.entries.reduce((s,e)=>e.type===type&&e.ts>=a&&e.ts<b?s+e
 const nf=new Intl.NumberFormat(undefined,{maximumFractionDigits:2}),cf=new Intl.NumberFormat(undefined,{notation:'compact',maximumFractionDigits:1});
 const money=(n,sign)=>(n<0?'−':sign&&n>0?'+':'')+S.settings.cur+nf.format(Math.abs(n));
 const fd=(t,o)=>new Date(t).toLocaleDateString(undefined,o);
-const catOf=id=>S.settings.cats.find(c=>c.id===id)||{name:'Uncategorised',color:'#9aa9a6'};
+const catOf=id=>S.settings.cats.find(c=>c.id===id)||(id==='owe'?{id:'owe',name:'Lent & borrowed',color:'#5fb3a8'}:{name:'Uncategorised',color:'#9aa9a6'});
 
 /* ---------- overview ---------- */
 function ranges(){const now=Date.now();return{
@@ -1275,7 +1340,7 @@ function goalCard(g){const saved=goalSaved(g.id),pct=g.target>0?saved/g.target*1
     ?`<div class="wbody"><div class="wacts"><button class="pri" data-act="goal-done" data-v="${g.id}">Mark as done</button><button data-act="goal-add" data-v="${g.id}">Keep saving</button><button data-act="goal-more" data-v="${g.id}" aria-expanded="${open&&gMode==='more'}">More</button></div>${panel}</div>`
     :(open?`<div class="wbody"><p class="wplan">${esc(planText(g,saved))}</p><div class="wacts"><button class="pri" data-act="goal-add" data-v="${g.id}">Add money</button><button data-act="goal-take" data-v="${g.id}">Take out</button><button data-act="goal-more" data-v="${g.id}" aria-expanded="${gMode==='more'}">More</button></div>${panel}</div>`:'');
   return`<div class="ws goal" style="--c:${esc(g.color)}">${wLevel(pct/100)}<button type="button" class="wtap" data-act="goal-tap" data-v="${g.id}" aria-expanded="${open||reached}">${head}</button>${body}</div>`}
-function renderGoals(){renderLimits();const guest=isGuest();$('#goalsGuest').hidden=!guest;
+function renderGoals(){renderPlans();renderLimits();const guest=isGuest();$('#goalsGuest').hidden=!guest;
   if(guest){$('#ggTide').outerHTML=tideSvg({color:'#0f766e'},35).replace('<svg class="tide ','<svg id="ggTide" class="tide ');$('#goalNewBtn').hidden=true;$('#goalForm').hidden=true;$('#goalList').innerHTML='';$('#goalDoneWrap').hidden=true;return}
   $('#goalNewBtn').hidden=!$('#goalForm').hidden;
   const act=S.goals.filter(g=>!g.done),done=S.goals.filter(g=>g.done);
@@ -1285,14 +1350,67 @@ function ovGoalTile(g,wide,h){const saved=goalSaved(g.id),pct=g.target>0?saved/g
   return`<div class="ws ovgoal${wide?' wide':''}" style="--c:${esc(g.color)};--h:${h}px">${wLevel(reached?1:pct/100)}<button type="button" class="wtap" data-act="pin-open" data-v="${esc(g.id)}" aria-label="${esc(g.name)}: ${esc(money(saved))} of ${esc(money(g.target))} saved">${reached
     ?`<span class="wt"><span class="wn"><svg viewBox="0 0 24 24" aria-hidden="true">${TICK_P}</svg><span>${esc(g.name)}</span></span></span><span><span class="wbig">You made it</span><span class="wsm" style="display:block">Tap to finish</span></span>`
     :`<span class="wt"><span class="wn"><svg viewBox="0 0 24 24" aria-hidden="true">${DROP_P}</svg><span>${esc(g.name)}</span></span></span><span><span class="wbig num">${Math.max(0,Math.floor(pct))}%</span><span class="wsm num" style="display:block">${esc(money(saved))} of ${esc(money(g.target))}${g.due&&wide?' · by '+esc(fd(g.due,{month:'short',year:'numeric'})):''}</span></span>`}</button></div>`}
-function renderPinned(){const gs=isGuest()?[]:S.goals.filter(x=>!x.done).sort((a,b)=>b.target-a.target||a.created-b.created),c=$('#pinCard');c.hidden=!gs.length;$('#pinGap').hidden=!gs.length;if(!gs.length)return;
-  const mx=gs[0].target||1,wide=gs.map((g,i)=>i===0||g.target>=mx*.6);let half=wide.filter(w=>!w).length;
-  if(half%2){for(let i=gs.length-1;i>=0;i--)if(!wide[i]){wide[i]=true;break}}
-  c.innerHTML=`<div class="ovgrid">${gs.map((g,i)=>ovGoalTile(g,wide[i],Math.round(112+64*Math.sqrt(Math.max(0,g.target)/mx)))).join('')}</div>`}
-function showGoal(id,mode){const g=S.goals.find(x=>x.id===id);if(!g){toast('That goal was deleted');return}closeGoalForm(true);gOpen=id;gMode=mode;go('goals');
+function sizeGrid(vals){const mx=Math.max(1,...vals),wide=vals.map((v,i)=>i===0||v>=mx*.6);if(wide.filter(w=>!w).length%2){for(let i=vals.length-1;i>=0;i--)if(!wide[i]){wide[i]=true;break}}return{mx,wide}}
+function renderPinned(){const gs=isGuest()?[]:S.goals.filter(x=>!x.done).sort((a,b)=>b.target-a.target||a.created-b.created),os=isGuest()?[]:S.owes.filter(o=>oweSt(o).left>0).sort((a,b)=>oweSt(b).left-oweSt(a).left),c=$('#pinCard');
+  const any=gs.length||os.length;c.hidden=!any;$('#pinGap').hidden=!any;if(!any)return;let h='';
+  if(gs.length){const {mx,wide}=sizeGrid(gs.map(g=>g.target));h+=`<div class="ovgrid">${gs.map((g,i)=>ovGoalTile(g,wide[i],Math.round(112+64*Math.sqrt(Math.max(0,g.target)/mx)))).join('')}</div>`}
+  if(os.length){const L=os.map(o=>oweSt(o).left),{mx,wide}=sizeGrid(L);h+=`<div class="ovgrid">${os.map((o,i)=>oweTile(o,wide[i],Math.round(104+56*Math.sqrt(L[i]/mx)))).join('')}</div>`}
+  c.innerHTML=h}
+function cleanOwe(v,id){if(!v||typeof v.who!=='string')return null;return{id:String(id),who:v.who.slice(0,40)||'Someone',dir:v.dir==='borrowed'?'borrowed':'lent',color:/^#[0-9a-f]{6}$/i.test(v.color)?v.color:'#0891b2',created:Number(v.created)||0,
+  log:Array.isArray(v.log)?v.log.filter(l=>l&&isFinite(Number(l.a))&&Number(l.a)>0).map(l=>({a:Number(l.a),n:String(l.n||'').slice(0,80),ts:Number(l.ts)||0})):[]}}
+const oweRef=id=>F.doc(F.db,...spBase(),'owes',id);
+const oweRow=o=>({who:o.who,dir:o.dir,color:o.color,created:o.created,log:o.log});
+function putOwe(o){if(!user)return;const i=S.owes.findIndex(x=>x.id===o.id);if(i>=0)S.owes[i]=o;else S.owes.unshift(o);render();F.setDoc(oweRef(o.id),oweRow(o)).catch(saveFail)}
+function oweLines(o){const es=S.entries.filter(e=>e.owe===o.id).map(e=>{const pre=['Lent to ','Back from ','Paid back '].map(p=>p+o.who).find(p=>e.note===p||e.note.startsWith(p+' · '));return pre?{...e,note:e.note.slice(pre.length).replace(/^ · /,'')}:e});const L=[];
+  if(o.dir==='lent'){es.forEach(e=>L.push({k:e.type==='out'?'give':'back',a:e.amount,n:e.note,ts:e.ts,id:e.id}))}
+  else{o.log.forEach(l=>L.push({k:'give',a:l.a,n:l.n,ts:l.ts}));es.filter(e=>e.type==='out').forEach(e=>L.push({k:'back',a:e.amount,n:e.note,ts:e.ts,id:e.id}))}
+  return L.sort((a,b)=>a.ts-b.ts)}
+function oweSt(o){const L=oweLines(o),tot=L.filter(l=>l.k==='give').reduce((a,l)=>a+l.a,0),bk=L.filter(l=>l.k==='back').reduce((a,l)=>a+l.a,0);return{tot,bk,left:Math.max(0,tot-bk),extra:Math.max(0,bk-tot)}}
+const OWE_IC={borrowed:'<path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',lent:'<path d="M15 14l5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>'};
+const oweTitle=o=>o.dir==='lent'?`${o.who} owes you`:`You owe ${o.who}`;
+function oweTile(o,wide,h){const s=oweSt(o),f=s.tot?Math.min(1,s.bk/s.tot):0;
+  return`<div class="ws ovgoal${wide?' wide':''}" style="--c:${esc(o.color)};${h?'--h:'+h+'px':''}">${wLevel(f)}<button type="button" class="wtap" data-act="lb-open" data-v="${esc(o.id)}" aria-label="${esc(oweTitle(o))}"><span class="wt"><span class="wn"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round">${OWE_IC[o.dir]}</svg><span>${esc(oweTitle(o))}</span></span></span><span><span class="wbig num">${s.left?esc(money(s.left)):(s.tot?'All back':'Nothing yet')}</span><span class="wsm num" style="display:block">${esc(money(s.bk))} of ${esc(money(s.tot))} back${s.extra?' · '+esc(money(s.extra))+' extra':''}</span></span></button></div>`}
+const PL_IC={lim:'<path d="M4 16a8 8 0 0 1 16 0M12 16l4-5"/>',lb:'<path d="M7 7h11l-3-3M17 17H6l3 3"/>'};
+function renderPlans(){const guest=isGuest(),home=!guest&&!plSec;
+  $('#plHome').hidden=!home;$('#plHead').hidden=guest||!plSec;
+  $('#plLim').hidden=guest||plSec!=='lim';$('#plGoal').hidden=!guest&&plSec!=='goal';$('#plLb').hidden=guest||plSec!=='lb';
+  if(home){const nl=S.limits.length,ng=S.goals.filter(g=>!g.done).length,no=S.owes.filter(o=>oweSt(o).left>0).length;
+    const sh=(cls,lab,sub,ic,k)=>`<button type="button" class="shape ${cls}" data-act="pl-sec" data-v="${k}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${SH_WV}<span>${lab}<small>${sub}</small></span><span class="arr" aria-hidden="true">›</span></button>`;
+    $('#plHome').innerHTML=sh('s-out','Limits',nl?nl+(nl>1?' limits':' limit'):'None yet',PL_IC.lim,'lim')+sh('s-in','Saving for',ng?ng+(ng>1?' goals':' goal'):'None yet',DROP_P,'goal')+sh('s-lb','Lent & borrowed',no?no+' open':'None yet',PL_IC.lb,'lb');return}
+  if(guest)return;
+  const o=plSec==='lb'&&lbOpen?S.owes.find(x=>x.id===lbOpen):null;if(plSec==='lb'&&lbOpen&&!o)lbOpen=null;
+  $('#plTitle').textContent=o?oweTitle(o):{lim:'Limits',goal:'Saving for',lb:'Lent & borrowed'}[plSec];
+  const pp=$('#plPlus');pp.hidden=!!o||(plSec==='goal'&&!$('#goalForm').hidden);pp.dataset.act={lim:'lim-new',goal:'goal-new',lb:'lb-new'}[plSec];
+  if(plSec==='lb')renderLb(o)}
+function renderLb(o){$('#lbList').hidden=!!o;$('#lbItem').hidden=!o;
+  if(!o){const os=S.owes.slice().sort((a,b)=>(oweSt(b).left>0)-(oweSt(a).left>0)||b.created-a.created);
+    $('#lbList').innerHTML=os.length?os.map(x=>oweTile(x,true)).join(''):'<p class="wnote">Money you lent someone, or borrowed. Tap + to add one, then note each bit that\'s paid back.</p>';return}
+  const lent=o.dir==='lent',L=oweLines(o).slice().reverse();
+  const nm=l=>l.k==='back'?(lent?'Got back':'Paid back'):(lent?'Lent':'Borrowed');
+  const ef=l=>lent?(l.k==='back'?'Added to your balance':'Taken from your balance'):(l.k==='back'?'Counts as spent':'Balance stays the same');
+  $('#lbItem').innerHTML=oweTile(o,true)+`<div class="lbacts"><button type="button" data-act="lb-act" data-v="back">${lent?'Got some back':'Paid some back'}<small>${lent?'Added to your balance':'Counts as spent'}</small></button><button type="button" data-act="lb-act" data-v="give" style="background:${esc(o.color)}">${lent?'Lent more':'Borrowed more'}<small>${lent?'Taken from your balance':'Balance stays the same'}</small></button></div>`
+   +(L.length?`<div class="lbhist">${L.map(l=>`<div class="lbrow"><div><b>${nm(l)}</b><small>${esc(fd(l.ts,{day:'numeric',month:'short'}))}${l.n?' · '+esc(l.n):''}</small></div><div><span class="lbamt num">${l.k==='back'?'−':'+'}${esc(money(l.a))}</span><span class="eff">${ef(l)}</span></div></div>`).join('')}</div>`:'')
+   +`<button type="button" class="lbdel${lbDelArm?' arm':''}" data-act="lb-del">${lbDelArm?'Tap again to delete it and its entries':'Delete'}</button>`}
+function lbSw(){$('#lbSw').innerHTML=PAL.map(p=>`<button type="button" data-act="lb-sw" data-v="${p}" style="background:${p}" aria-label="Colour ${p}" aria-pressed="${p===lbCol}"></button>`).join('')}
+function lbSetDir(d){lbDirV=d;document.querySelectorAll('#lbDir button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===d));$('#lbInfo').textContent=d==='lent'?'Taken from your balance now, added back as it\'s paid back.':'Your balance stays the same. Paying it back counts as spent.'}
+function openLbNew(){if(isGuest())return;lbCol=PAL.slice(0,9)[(S.owes.length*3+6)%9];lbSetDir('lent');lbSw();['#lbWho','#lbAmt','#lbNote'].forEach(k=>$(k).value='');$('#lbErr').textContent='';document.querySelectorAll('.gcur').forEach(x=>x.textContent=S.settings.cur);$('#lbNewM').hidden=false;setTimeout(()=>{try{$('#lbWho').focus()}catch(_){}},40)}
+function openLbAct(k){const o=S.owes.find(x=>x.id===lbOpen);if(!o)return;lbAct=k;const lent=o.dir==='lent',s=oweSt(o);
+  $('#lbActT').textContent=k==='back'?(lent?'Got some back':'Paid some back'):(lent?'Lent more':'Borrowed more');
+  $('#lbActS').textContent=k==='back'?(s.left?money(s.left)+' left':'Nothing left, extra counts too'):oweTitle(o);
+  $('#lbActInfo').textContent=k==='back'?(lent?'Added to your balance. If they give back more than they owe, the extra counts as money in too.':'Counts as spent.'):(lent?'Taken from your balance.':'Your balance stays the same.');
+  $('#lbActAmt').value='';$('#lbActNote').value='';$('#lbActErr').textContent='';document.querySelectorAll('.gcur').forEach(x=>x.textContent=S.settings.cur);$('#lbActM').hidden=false;setTimeout(()=>{try{$('#lbActAmt').focus()}catch(_){}},40)}
+function closeLb(){$('#lbNewM').hidden=true;$('#lbActM').hidden=true}
+function oweMove(o,k,a,n){const now=Date.now();
+  const lab=o.dir==='lent'?(k==='give'?'Lent to ':'Back from '):'Paid back ';const note=(lab+o.who+(n?' · '+n:'')).slice(0,80);
+  if(o.dir==='lent')putEntry({id:uid(),type:k==='give'?'out':'in',amount:a,cat:'owe',note,ts:now,owe:o.id});
+  else if(k==='back')putEntry({id:uid(),type:'out',amount:a,cat:'owe',note,ts:now,owe:o.id});
+  else{o.log.push({a,n:n||'',ts:now});putOwe(o)}}
+async function dropOwe(o){const deps=S.entries.filter(e=>e.owe===o.id).map(e=>e.id);S.owes=S.owes.filter(x=>x.id!==o.id);S.entries=S.entries.filter(e=>e.owe!==o.id);lbOpen=null;lbDelArm=false;render();
+  try{for(let i=0;i<deps.length;i+=400){const b=F.writeBatch(F.db);for(const id of deps.slice(i,i+400))b.delete(entryRef(id));await b.commit()}await F.deleteDoc(oweRef(o.id))}catch(e){saveFail(e)}}
+function showGoal(id,mode){const g=S.goals.find(x=>x.id===id);if(!g){toast('That goal was deleted');return}closeGoalForm(true);gOpen=id;gMode=mode;plSec='goal';go('goals');
   setTimeout(()=>{const f=document.querySelector(`[data-act=goal-add][data-v="${id}"]`)||document.querySelector(`[data-act=goal-hist][data-v="${id}"]`);if(f)f.closest('.goal').scrollIntoView({block:'center'});const i=document.querySelector('#gmAmt');if(i)try{i.focus()}catch(_){}},60)}
 function renderGoalSwatches(){$('#gfSw').innerHTML=PAL.map(p=>`<button type="button" data-act="gsw" data-v="${p}" style="background:${p}" aria-label="Colour ${p}" aria-pressed="${p===gColor}"></button>`).join('')}
-function openGoalForm(g){if(isGuest()){go('goals');return}gEdit=g||null;gDelArm=false;gOpen=null;gMode=null;const f=$('#goalForm');f.hidden=false;
+function openGoalForm(g){if(isGuest()){go('goals');return}plSec='goal';gEdit=g||null;gDelArm=false;gOpen=null;gMode=null;const f=$('#goalForm');f.hidden=false;
   $('#gfTitle').textContent=g?'Edit goal':'New goal';$('#gfSave').textContent=g?'Save changes':'Create goal';
   $('#gfName').value=g?g.name:'';$('#gfTarget').value=g?String(g.target):'';document.querySelectorAll('.gcur').forEach(x=>x.textContent=S.settings.cur);
   const y0=new Date().getFullYear(),dy=g&&g.due?new Date(g.due):null;
@@ -1348,7 +1466,7 @@ document.addEventListener('click',ev=>{if(!ev.target.closest('.dd'))document.que
 $('#bdPeriod').addEventListener('change',e=>{if(e.target.value!==period){period=e.target.value;renderOverview()}});
 
 /* ---------- shell ---------- */
-function go(v){if(v==='add'&&view!=='add')addBack=view;view=v;catPage=null;logoutArm=false;if(v!=='cats'){catArm=null;catEdit=false;catColor=null}if(v!=='profile')delReset();if(v!=='goals'){gArm=null;gDelArm=false}for(const k of['overview','add','history','cats','profile','goals'])$('#v-'+k).hidden=k!==v;
+function go(v){if(v==='add'&&view!=='add')addBack=view;view=v;catPage=null;logoutArm=false;if(v!=='cats'){catArm=null;catEdit=false;catColor=null}if(v!=='profile')delReset();if(v!=='goals'){gArm=null;gDelArm=false;lbDelArm=false}for(const k of['overview','add','history','cats','profile','goals'])$('#v-'+k).hidden=k!==v;
   $('#avBtn').setAttribute('aria-current',v==='profile');
   document.querySelectorAll('nav [data-act=nav]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));window.scrollTo(0,0);render()}
 function render(){if(view==='overview')renderOverview();else if(view==='add')renderAdd();else if(view==='history')renderHistory();else if(view==='profile')renderProfile();else if(view==='goals')renderGoals();else renderCats()}
@@ -1356,7 +1474,7 @@ let tt=null,undoFn=null,addBack='overview';
 function toast(t,undo){$('#toastT').textContent=t;undoFn=undo||null;$('#toastB').hidden=!undo;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),undo?5000:2400)}
 $('#toastB').addEventListener('click',()=>{if(undoFn)undoFn();undoFn=null;$('#toast').classList.remove('on')});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;if(window.__cardSwiped&&b.closest('#v-overview .net'))return;const a=b.dataset.act,v=b.dataset.v;
-  if(a==='nav'){if(v==='add')openAdd();else if(v==='profile'&&view!=='profile'){editing=null;toProfileWater()}else{editing=null;if(v==='history')hDay=null;go(v)}}
+  if(a==='nav'){if(v==='add')openAdd();else if(v==='profile'&&view!=='profile'){editing=null;toProfileWater()}else{editing=null;if(v==='history')hDay=null;if(v==='goals'){plSec=null;lbOpen=null}go(v)}}
   else if(a==='wk'){weekOff=Math.max(minWeekOff(),Math.min(0,weekOff+ +b.dataset.d));selDay=null;renderOverview()}
   else if(a==='day'){const d=+v;selDay=selDay===d?null:d;renderOverview();if(selDay!=null)setTimeout(()=>{try{$('#dayCard').scrollIntoView({behavior:'smooth',block:'nearest'})}catch(_){}},30)}
   else if(a==='day-close'){selDay=null;renderOverview()}
@@ -1367,6 +1485,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='bd-open'){openBd()}
   else if(a==='bd-pick'){if(!v)return;if(bdSel===v){if(flow==='out'&&v!=='more'&&!v.startsWith('in:'))openBdCat(v)}else{bdSel=v;renderOverview();if(v==='more')setTimeout(()=>{const r=document.querySelector('#catRows .crow.sel');if(r)r.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'nearest'})},60)}}
   else if(a==='bdcat-back'){closeBdCat()}
+  else if(a==='pl-sec'){plSec=v;lbOpen=null;lbDelArm=false;window.scrollTo(0,0);render()}
+  else if(a==='pl-back'){if(plSec==='lb'&&lbOpen){lbOpen=null;lbDelArm=false}else{plSec=null;closeGoalForm&&$('#goalForm')&&!$('#goalForm').hidden&&closeGoalForm(true)}window.scrollTo(0,0);render()}
+  else if(a==='lb-new'){openLbNew()}
+  else if(a==='lb-open'){plSec='lb';lbOpen=v;lbDelArm=false;if(view!=='goals')go('goals');else{window.scrollTo(0,0);render()}}
+  else if(a==='lb-dir'){lbSetDir(v)}
+  else if(a==='lb-sw'){lbCol=v;lbSw()}
+  else if(a==='lb-act'){openLbAct(v)}
+  else if(a==='lb-close'){closeLb()}
+  else if(a==='lb-del'){const o=S.owes.find(x=>x.id===lbOpen);if(!o)return;if(!lbDelArm){lbDelArm=true;render();return}dropOwe(o);toast('Deleted')}
   else if(a==='wk-menu'){if($('#wkMenu').hidden)openWkMenu();else closeWkMenu()}
   else if(a==='wk-go'){closeWkMenu();weekOff=+v;selDay=null;renderOverview()}
   else if(a==='av'){if(window.__avSwiped)return;const multi=user&&!user.isAnonymous&&SPACES.length>0;if(multi&&$('#spTray').hidden&&view!=='profile'){openSpTray()}else{closeSpTray();if(view!=='profile'){editing=null;toProfileWater()}}}
@@ -1585,7 +1712,7 @@ $('#delForm').addEventListener('submit',async e=>{e.preventDefault();const err=$
   try{
     if(!g)await F.reauthenticateWithCredential(u,F.EmailAuthProvider.credential(u.email,$('#delPass').value));
     for(const sp of SPACES.slice()){try{await deleteSpace(sp.id)}catch(e){}}
-    for(const c of ['entries','goals','recurring','limits']){try{const snap=await F.getDocs(F.collection(F.db,'users',u.uid,c));const ids=snap.docs.map(d=>d.id);
+    for(const c of ['entries','goals','recurring','limits','owes']){try{const snap=await F.getDocs(F.collection(F.db,'users',u.uid,c));const ids=snap.docs.map(d=>d.id);
       for(let i=0;i<ids.length;i+=400){const bt=F.writeBatch(F.db);for(const id of ids.slice(i,i+400))bt.delete(F.doc(F.db,'users',u.uid,c,id));await bt.commit()}}catch(e){}}
     await F.deleteDoc(F.doc(F.db,'profiles',u.uid)).catch(()=>{});
     await F.deleteDoc(F.doc(F.db,'users',u.uid)).catch(()=>{});
@@ -2029,7 +2156,7 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 
 
 /* ---------- History icons: matched to the category name, first letter otherwise ---------- */
-const EIC={
+const EIC={'lent & borrowed':'<path d="M7 7h11l-3-3M17 17H6l3 3"/>',
   food:'<path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8M7 7h4M17 3c-2 2-2 6 0 8v10"/>',
   drink:'<path d="M6 8h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM17 9h1.5a2.5 2.5 0 0 1 0 5H17M9 3v2M13 3v2"/>',
   groceries:'<path d="M4 9h16l-2 11H6zM8 9l3-5M16 9l-3-5"/>',

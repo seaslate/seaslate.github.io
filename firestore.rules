@@ -29,7 +29,7 @@ service cloud.firestore {
 
     function validEntry() {
       let d = request.resource.data;
-      return d.keys().hasOnly(['type', 'amount', 'cat', 'note', 'ts', 'goal', 'rec'])
+      return d.keys().hasOnly(['type', 'amount', 'cat', 'note', 'ts', 'goal', 'rec', 'owe'])
         && d.type in ['in', 'out', 'save', 'take']
         && d.amount is number && d.amount > 0 && d.amount < 1000000000
         && d.cat is string && d.cat.size() <= 40
@@ -37,6 +37,7 @@ service cloud.firestore {
         && d.ts is number
         && (!('goal' in d) || (d.goal is string && d.goal.size() <= 60))
         && (!('rec' in d) || (d.rec is string && d.rec.size() <= 60))
+        && (!('owe' in d) || (d.owe is string && d.owe.size() <= 60))
         && (!(d.type in ['save', 'take']) || !isGuest());
     }
 
@@ -81,6 +82,17 @@ service cloud.firestore {
         && d.amount is number && d.amount > 0 && d.amount < 1000000000
         && d.per in ['week', 'month']
         && d.created is number;
+    }
+
+    // Lent & borrowed: who, which way, a colour, and notes of money borrowed.
+    function validOwe() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['who', 'dir', 'color', 'created', 'log'])
+        && d.who is string && d.who.size() > 0 && d.who.size() <= 40
+        && d.dir in ['lent', 'borrowed']
+        && d.color is string && d.color.size() <= 9
+        && d.created is number
+        && d.log is list && d.log.size() <= 300;
     }
 
     // Extra spaces: a name, type, look and their own categories.
@@ -142,6 +154,12 @@ service cloud.firestore {
         allow create, update: if isOwner(userId) && !isGuest() && validLimit();
       }
 
+      // Lent & borrowed (accounts only, not guests)
+      match /owes/{oweId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && !isGuest() && validOwe();
+      }
+
       // Recurring entries (weekly pay, monthly bills), guests included
       match /recurring/{recId} {
         allow read, delete: if isOwner(userId);
@@ -167,6 +185,10 @@ service cloud.firestore {
         match /recurring/{recId} {
           allow read, delete: if isOwner(userId);
           allow create, update: if isOwner(userId) && !isGuest() && validRecurring();
+        }
+        match /owes/{oweId} {
+          allow read, delete: if isOwner(userId);
+          allow create, update: if isOwner(userId) && !isGuest() && validOwe();
         }
       }
     }

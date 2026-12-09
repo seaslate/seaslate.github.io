@@ -2,6 +2,17 @@
   "repo": "seaslate/seaslate.github.io",
   "versions": [
     {
+      "v": "1.38",
+      "date": "2026-12-09",
+      "commit": null,
+      "match": "1.38:",
+      "user": [
+        "Plans is now three shapes: Limits, Saving for, and Lent & borrowed",
+        "Lent & borrowed: keep track of money you lent or borrowed, note every bit paid back, and pick a colour for each",
+        "What's still owed shows on the Overview under your goals"
+      ]
+    },
+    {
       "v": "1.37",
       "date": "2026-12-08",
       "commit": null,
