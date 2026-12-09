@@ -444,6 +444,24 @@ body{-webkit-tap-highlight-color:transparent}
 .spdots button.d{width:22px;height:22px;display:grid;place-items:center}.spdots button.d::after{content:"";width:7px;height:7px;border-radius:4px;background:color-mix(in srgb,var(--ink) 22%,transparent);transition:width .25s,background .25s}
 .spdots button.d[aria-current=true]::after{width:20px;background:var(--teal)}
 .spdots .add{width:26px;height:26px;border-radius:50%;color:var(--mute);font-size:18px;line-height:1;display:grid;place-items:center;margin-left:2px}
+.ws .lvl svg.nws{top:-13px;width:1000px;max-width:none;height:40px;overflow:visible;animation:none}
+.ws .lvl .nws path{fill:#fff}
+.ws .lvl .nws .nb{animation:nbob ease-in-out infinite alternate}
+.ws .lvl .nws .b1{animation-duration:6s}.ws .lvl .nws .b2{animation-duration:4.5s;animation-delay:-2s}
+@keyframes nbob{from{transform:translateY(-2.5px)}to{transform:translateY(3px)}}
+.ws .lvl .nws .ns{animation:nslide linear infinite}
+.ws .lvl .nws .s1{animation-duration:10s;--d:-180px}.ws .lvl .nws .s2{animation-duration:7s;--d:-140px}
+@keyframes nslide{to{transform:translateX(var(--d))}}
+.ws .fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;border-radius:inherit}
+.ws .fx~.wtap,.ws .fx~*{position:relative;z-index:1}
+.fx .shine{position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgb(255 255 255/.2),transparent);animation:fxshine 4.5s ease-in-out infinite}
+@keyframes fxshine{0%{left:-60%}55%,100%{left:120%}}
+.fx .sb{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgb(255 255 255/.55),rgb(255 255 255/.14) 60%,transparent 72%)}
+.fx .fish{position:absolute;left:0;top:0}
+.fx .fish svg{display:block;overflow:visible}
+.fx .fish .tail{animation:fxwag .45s ease-in-out infinite alternate}
+@keyframes fxwag{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){.ws .lvl .nws *,.fx .shine{animation:none!important}}
 .ovgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;grid-auto-flow:dense}
 .ovgrid+.ovgrid{margin-top:22px}
 #plHome{margin-top:6px}#plHome .shape small{display:block;font-size:14px;font-weight:500;opacity:.85;margin-top:2px}
@@ -799,6 +817,7 @@ button:not(.ent):not(:disabled):active,button.press:not(.ent){transform:scale(.9
     </div>
     <div id="plLb" hidden><div id="lbList" class="wlist"></div><div id="lbItem" hidden></div></div>
   </section>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="fishG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></linearGradient></defs></svg>
   <div class="modal" id="lbNewM" hidden role="dialog" aria-modal="true" aria-labelledby="lbNewT"><form class="sheet lbsheet" id="lbNewF" autocomplete="off" novalidate>
     <div class="lbtop"><h2 id="lbNewT">New</h2><button type="button" class="xbtn" data-act="lb-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="odir" id="lbDir"><button type="button" data-act="lb-dir" data-v="lent" aria-pressed="true">I lent<small>Someone owes you</small></button><button type="button" data-act="lb-dir" data-v="borrowed" aria-pressed="false">I borrowed<small>You owe someone</small></button></div>
@@ -1042,6 +1061,41 @@ document.addEventListener('submit',e=>{
     if(!(a>0)){$('#lbActErr').textContent='Add an amount.';return}oweMove(o,lbAct,a,$('#lbActNote').value.trim().slice(0,80));closeLb();render();washFx();toast('Saved')}},true);
 ['lbNewM','lbActM'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{if(e.target.id===id)closeLb()}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(!$('#lbNewM').hidden||!$('#lbActM').hidden)){e.stopPropagation();closeLb()}},true);
+
+/* ---------- full shapes: shine, a few soft bubbles and the odd fish ---------- */
+const FR=(a,b)=>a+Math.random()*(b-a),FPICK=a=>a[Math.floor(Math.random()*a.length)];
+const FEYE=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#000" fill-opacity=".18"/><circle cx="${x+.4}" cy="${y-.4}" r="${r*.35}" fill="#fff" fill-opacity=".7"/>`;
+const FISH=[
+ {w:30,h:16,j:[8,8],tail:'<path d="M9 8 1 2.5Q3 8 1 13.5Z"/>',body:'<path d="M8 8C11 2.5 20 1.5 26 5.5Q29.5 8 26 10.5C20 14.5 11 13.5 8 8Z"/><path d="M14 3.6Q17 0 21 2.6L19 3.4Z"/><path d="M17 9.5Q16 12.5 13.5 12.2L15.6 10Z" fill-opacity=".7"/>',eye:[24,6.8,1.1]},
+ {w:24,h:20,j:[6,10],tail:'<path d="M7 10 0.5 5.5Q2.5 10 0.5 14.5Z"/>',body:'<ellipse cx="14" cy="10" rx="9.5" ry="8"/><path d="M10 2.6Q13 -1 17 2.4Z"/><path d="M10 17.4Q13 21 17 17.6Z"/>',eye:[19.5,8,1.2]},
+ {w:36,h:10,j:[8,5],tail:'<path d="M9 5 1 0.8Q3.2 5 1 9.2Z"/>',body:'<path d="M8 5C13 1.2 24 0.6 33 4Q35.5 5 33 6C24 9.4 13 8.8 8 5Z"/><path d="M18 1.8Q20.5 -0.6 23 1.4Z"/>',eye:[30.5,4.4,.9]},
+ {w:26,h:30,j:[7,15],tail:'<path d="M8 15 2 11Q3.8 15 2 19Z"/>',body:'<path d="M7 15C10 9 16 8 22 12.5Q25 15 22 17.5C16 22 10 21 7 15Z"/><path d="M11 11 9 1 18 10.5Z"/><path d="M11 19 9 29 18 19.5Z"/>',eye:[19.8,13.8,1.1]}];
+const fishSvg=(T,sc)=>`<svg width="${T.w*sc}" height="${T.h*sc}" viewBox="0 0 ${T.w} ${T.h}" fill="url(#fishG)"><g class="tail" style="transform-origin:${T.j[0]}px ${T.j[1]}px">${T.tail}</g>${T.body}${FEYE(...T.eye)}</svg>`;
+const FXL=new Map();let fxRaf=0;
+function syncFx(){const seen=new Set();
+  document.querySelectorAll('.ws .lvl.full').forEach(l=>{const t=l.closest('.ws');if(!t||t.classList.contains('over')||!t.offsetParent)return;const b=t.querySelector(':scope>.wtap');if(!b||!['pin-open','goal-tap','lb-open'].includes(b.dataset.act))return;
+    const k=b.dataset.act+'|'+b.dataset.v+'|'+(t.closest('section')||{}).id;seen.add(k);let st=FXL.get(k);
+    if(!st){const fx=document.createElement('div');fx.className='fx';fx.innerHTML='<i class="shine"></i>';st={fx,bubbles:[],fish:[],nextB:FR(1,3),nextF:FR(.8,3),last:performance.now()};FXL.set(k,st)}
+    if(st.fx.parentNode!==t)t.insertBefore(st.fx,b);st.W=t.offsetWidth;st.H=t.offsetHeight;st.max=st.W>250?2:1});
+  FXL.forEach((st,k)=>{if(!seen.has(k)){st.fx.remove();FXL.delete(k)}});
+  if(FXL.size&&!RM.matches&&!fxRaf)fxRaf=requestAnimationFrame(fxStep)}
+function fxBubble(st,x,y,small){const el=document.createElement('i');el.className='sb';const z=small?FR(2.5,4):FR(4,8);el.style.width=el.style.height=z+'px';st.fx.appendChild(el);
+  st.bubbles.push({el,x:x??FR(10,st.W-14),y:y??st.H+6,vy:FR(14,26)*(z/7+.6),ph:FR(0,6),amp:FR(1.5,4.5)})}
+function fxFish(st){const T=FPICK(FISH),sc=FR(.75,1.05),el=document.createElement('i');el.className='fish';el.innerHTML=fishSvg(T,sc);st.fx.appendChild(el);
+  const dir=Math.random()<.5?1:-1,w=T.w*sc,h=T.h*sc;st.fish.push({el,w,h,dir,x:dir>0?-w-4:st.W+4,y0:FR(st.H*.3,Math.max(st.H*.3,st.H-h-12)),ph:FR(0,6),base:FR(24,42),sp:FR(15,30),tgt:0,chg:0,bub:FR(6,14)})}
+function fxStep(now){fxRaf=0;if(!FXL.size||RM.matches||document.hidden)return;
+  FXL.forEach(st=>{const dt=Math.min(.05,(now-st.last)/1000);st.last=now;if(!st.fx.isConnected)return;
+    st.nextB-=dt;if(st.nextB<=0){fxBubble(st);if(Math.random()<.12)fxBubble(st,undefined,st.H+16);st.nextB=FR(2.2,6)}
+    st.nextF-=dt;if(st.nextF<=0){if(st.fish.length<st.max)fxFish(st);st.nextF=FR(3,9)}
+    st.bubbles=st.bubbles.filter(b=>{b.y-=b.vy*dt;b.ph+=dt*2;b.el.style.opacity=Math.max(0,Math.min(.9,b.y/st.H*2.2));b.el.style.transform=`translate(${b.x+Math.sin(b.ph)*b.amp}px,${b.y}px)`;if(b.y<-10){b.el.remove();return false}return true});
+    st.fish=st.fish.filter(f=>{f.chg-=dt;if(f.chg<=0){const r=Math.random();f.tgt=r<.2?f.base*FR(2.6,3.6):r<.35?f.base*FR(.35,.5):f.base*FR(.85,1.3);f.chg=FR(.7,2.2)}
+      f.sp+=(f.tgt-f.sp)*Math.min(1,dt*2);f.x+=f.dir*f.sp*dt;f.ph+=dt*(1+f.sp/40);const y=f.y0+Math.sin(f.ph*.9)*4;
+      f.bub-=dt;if(f.bub<=0){fxBubble(st,f.dir>0?f.x+f.w:f.x,y+f.h*.35,true);f.bub=FR(8,16)}
+      f.el.style.transform=`translate(${f.x}px,${y}px)${f.dir<0?' scaleX(-1)':''}`;f.el.querySelector('.tail').style.animationDuration=(f.sp>60?.15:f.sp>25?.35:.65)+'s';
+      if(f.x<-f.w-8||f.x>st.W+8){f.el.remove();return false}return true})});
+  fxRaf=requestAnimationFrame(fxStep)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){FXL.forEach(st=>st.last=performance.now());syncFx()}});
+addEventListener('resize',()=>syncFx());
 function spHintDone(){try{localStorage.setItem('seaslate-sphint','1')}catch(e){}$('#spHint').hidden=true}
 function spView(){return document.getElementById('v-'+view)}
 function spSlideTo(id,dir){const el=spView(),done=()=>setSpace(id);if(!el||RM.matches){done();return}
@@ -1320,7 +1374,8 @@ function planText(g,saved){const left=g.target-saved;
     const wk=Math.max(1,Math.ceil((g.due-now)/(7*DAY)));return`Save ${money(Math.ceil(left/wk))} a week to reach it by ${fd(g.due,{month:'short',year:'numeric'})}.`}
   return`${money(left)} to go.`}
 const DROP_P='<path d="M12 3c3.5 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.5 6-11z"/>',TICK_P='<path d="M5 12l5 5L20 7"/>';
-function wLevel(f){f=Math.max(0,Math.min(1,f));return`<div class="lvl" style="height:${(f*100).toFixed(1)}%" aria-hidden="true">${f>0&&f<1?'<svg viewBox="0 0 800 14" preserveAspectRatio="none"><path d="M0 9 Q50 2 100 9 T200 9 T300 9 T400 9 T500 9 T600 9 T700 9 T800 9 V14 H0Z"/></svg>':''}<i></i></div>`}
+const NW_SVG='<svg class="nws" viewBox="0 0 1000 40" width="1000" height="40" aria-hidden="true"><g class="nb b1"><path class="ns s1" d="M0 13 Q22.5 -1 45 13 T90 13 T135 13 T180 13 T225 13 T270 13 T315 13 T360 13 T405 13 T450 13 T495 13 T540 13 T585 13 T630 13 T675 13 T720 13 T765 13 T810 13 T855 13 T900 13 T945 13 T990 13 T1035 13 T1080 13 T1125 13 T1170 13 T1215 13 T1260 13 T1305 13 V3000 H0Z" opacity=".09"/></g><g class="nb b2"><path class="ns s2" d="M0 26 Q17.5 15 35 26 T70 26 T105 26 T140 26 T175 26 T210 26 T245 26 T280 26 T315 26 T350 26 T385 26 T420 26 T455 26 T490 26 T525 26 T560 26 T595 26 T630 26 T665 26 T700 26 T735 26 T770 26 T805 26 T840 26 T875 26 T910 26 T945 26 T980 26 T1015 26 T1050 26 T1085 26 T1120 26 T1155 26 T1190 26 T1225 26 T1260 26 T1295 26 T1330 26 V3000 H0Z" opacity=".10"/></g></svg>';
+function wLevel(f){f=Math.max(0,Math.min(1,f));return`<div class="lvl${f>=1?' full':''}" style="height:${(f*100).toFixed(1)}%" aria-hidden="true">${f>0&&f<1?NW_SVG:''}${f>=1?'<i></i>':''}</div>`}
 function entIconSvg(name){const m=entIcon(name,'#fff').match(/<svg[\s\S]*?<\/svg>/);return m?m[0]:''}
 function earlyText(g){if(!g.due)return'';const m=Math.round((g.due-Date.now())/(30.4*DAY));return m>=1?` · ${m} month${m>1?'s':''} early`:''}
 function goalCard(g){const saved=goalSaved(g.id),pct=g.target>0?saved/g.target*100:0,open=gOpen===g.id,reached=saved>=g.target&&g.target>0;
@@ -1469,7 +1524,7 @@ $('#bdPeriod').addEventListener('change',e=>{if(e.target.value!==period){period=
 function go(v){if(v==='add'&&view!=='add')addBack=view;view=v;catPage=null;logoutArm=false;if(v!=='cats'){catArm=null;catEdit=false;catColor=null}if(v!=='profile')delReset();if(v!=='goals'){gArm=null;gDelArm=false;lbDelArm=false}for(const k of['overview','add','history','cats','profile','goals'])$('#v-'+k).hidden=k!==v;
   $('#avBtn').setAttribute('aria-current',v==='profile');
   document.querySelectorAll('nav [data-act=nav]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));window.scrollTo(0,0);render()}
-function render(){if(view==='overview')renderOverview();else if(view==='add')renderAdd();else if(view==='history')renderHistory();else if(view==='profile')renderProfile();else if(view==='goals')renderGoals();else renderCats()}
+function render(){if(view==='overview')renderOverview();else if(view==='add')renderAdd();else if(view==='history')renderHistory();else if(view==='profile')renderProfile();else if(view==='goals')renderGoals();else renderCats();if(typeof syncFx==='function')try{syncFx()}catch(e){}}
 let tt=null,undoFn=null,addBack='overview';
 function toast(t,undo){$('#toastT').textContent=t;undoFn=undo||null;$('#toastB').hidden=!undo;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),undo?5000:2400)}
 $('#toastB').addEventListener('click',()=>{if(undoFn)undoFn();undoFn=null;$('#toast').classList.remove('on')});
